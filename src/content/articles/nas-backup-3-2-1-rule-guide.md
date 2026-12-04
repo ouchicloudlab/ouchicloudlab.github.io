@@ -3,7 +3,7 @@ title: NASバックアップの3-2-1ルール実践ガイド｜外付けHDDと�
 slug: nas-backup-3-2-1-rule-guide
 description: 自宅NASのデータを守る3-2-1ルールを、RAIDがバックアップにならない理由から解説。外付けHDD・2台目NAS・持ち出しHDD・クラウドの予算別の組み合わせと、Hyper Backupやrsyncでの自動化手順をまとめました。
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-05
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -228,6 +228,8 @@ RAIDは「止まらないための仕組み」、バックアップは「戻す�
 <!-- PRODUCTS -->
 
 ※価格は2026年11月28日時点のAmazon.co.jpの目安です。購入前にリンク先で最新価格をご確認ください。
+
+ミニPCに複数台入るUSB接続のHDDケースをつないでバックアップ先にする方法もあります。その場合のUSB帯域や電源連動の確認点は [複数台用の外付けHDDケースはNAS代わりになる？](/articles/usb-hdd-enclosure-multi-bay-nas-alternative/) を参照してください。
 
 NAS本体をこれから選ぶ場合は [自宅NASおすすめ比較2026｜Synology・QNAP・自作の選び方](/articles/home-nas-comparison-2026-synology-qnap-diy/) を、NAS用HDDの回転数や方式の違いは [NAS用HDDおすすめ比較2026](/articles/nas-hdd-comparison-wd-red-ironwolf/) を参考にしてください。
 

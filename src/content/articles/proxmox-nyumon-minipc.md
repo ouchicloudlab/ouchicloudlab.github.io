@@ -3,7 +3,7 @@ title: Proxmox入門｜ミニPC1台で始める自宅仮想化のはじめ方【
 slug: proxmox-nyumon-minipc
 description: 自宅サーバーの定番、無料の仮想化基盤Proxmox VEをミニPC1台で始める手順を初心者向けに解説。インストールから最初のVM・LXCコンテナ作成、バックアップまで、つまずきやすい点も含めて紹介します。
 date: 2026-07-09
-updated: 2026-11-28
+updated: 2026-12-05
 category: guide
 type: guide
 tags: [Proxmox, 仮想化, homelab, ミニPC, 入門]
@@ -169,7 +169,7 @@ apt update && apt full-upgrade -y
 
 Proxmox の最大の利点は、**VM/コンテナを丸ごとバックアップ・復元できる**ことです。ただし初期状態ではバックアップ先がローカルディスクのみで、本体が壊れたら一緒に失われます。
 
-「データセンター → ストレージ」で、NASや外付けディスクを **NFS** または **SMB/CIFS** で追加し、そこをバックアップ先に指定してください。
+「データセンター → ストレージ」で、NASや外付けディスクを **NFS** または **SMB/CIFS** で追加し、そこをバックアップ先に指定してください。世代を長く残したい場合は、[Proxmox Backup Serverの構築手順](/articles/proxmox-backup-server-home-setup/) も参考にしてください。
 
 ### 3. 定期バックアップのスケジュールを組む
 
