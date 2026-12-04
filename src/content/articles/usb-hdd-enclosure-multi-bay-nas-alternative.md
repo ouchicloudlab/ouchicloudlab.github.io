@@ -3,7 +3,7 @@ title: 複数台用の外付けHDDケースはNAS代わりになる？USB接続�
 slug: usb-hdd-enclosure-multi-bay-nas-alternative
 description: 2〜4台用のUSB外付けHDDケースをミニPCにつないでNAS代わりにできるかを解説。市販NASとの違い、HDD台数別の総額、USB Gen1/Gen2の帯域計算、電源連動やZFS・RAIDの注意点、Linuxでの設定例まで5製品で比較します。
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-05
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -279,7 +279,9 @@ ls -l /dev/disk/by-id/ | grep usb-
 ### 2. フォーマットとfstabへの登録
 
 ```bash
-# 中身はすべて消える。/dev/sdX は lsblk で確認したものに置き換える
+# 実行の直前にもう一度確認する。FSTYPEが空、SIZEとSERIALが想定どおりのときだけ進む
+lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE /dev/sdX
+# 中身はすべて消える。/dev/sdX は上で確認したものに置き換える
 sudo parted /dev/sdX --script mklabel gpt mkpart primary ext4 0% 100%
 sudo mkfs.ext4 -L data1 /dev/sdX1
 sudo mkdir -p /srv/data1

@@ -3,7 +3,7 @@ title: アイドル10W前後を狙える省電力ミニPC4選｜おうちサー�
 slug: low-power-mini-pc-idle-under-10w-home-server
 description: 24時間稼働のおうちサーバー向けに、アイドル時消費電力10W前後を狙える省電力ミニPCを4機種厳選。電気代シミュレーションと選び方も解説。
 date: 2026-07-13
-updated: 2026-11-28
+updated: 2026-12-05
 category: mini-pc
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -15,7 +15,7 @@ products:
     spec: "Broadcom BCM2712（4コア）/ 8GB RAM / アイドル3〜4W前後（公式値ではなく第三者レビューの目安）"
     pros:
       - 今回の4機種で最も消費電力が小さく、第三者レビューではアイドル3〜4W前後とされる
-      - 情報量が圧倒的に多く、詰まったときに解決策が見つかりやすい
+      - 情報量が多く、詰まったときに解決策が見つかりやすい
       - 手のひらサイズで、置き場所をほとんど選ばない
     cons:
       - x86ではないため、動かないDockerイメージがある
@@ -40,7 +40,7 @@ products:
       rakuten: ""
   - name: Beelink Mini S12 Pro（Intel N100）
     price: "¥51,900前後"
-    rating: 4.4
+    rating: 4.3
     spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 2.5GbE（商品ページ表記）"
     pros:
       - N100搭載機の中では出荷数が多く、動作報告を見つけやすい

@@ -11,7 +11,7 @@ tags: [Proxmox, Proxmox Backup Server, バックアップ, homelab, ミニPC]
 products:
   - name: Beelink Mini S12 Pro（Intel N100・16GB/512GB）
     price: "¥51,900前後"
-    rating: 4.1
+    rating: 4.3
     spec: "Intel N100 / 16GB DDR4 / 512GB SSD / 2.5GbE（商品ページ表記）"
     pros:
       - メモリ16GBがあり、PBSの公式要件（OS等に4GiB＋データ1TiBあたり1GiB以上）を数TBのデータストアまで満たせる
@@ -53,7 +53,7 @@ products:
       rakuten: ""
   - name: 東芝 N300 8TB（HDWG780）
     price: "¥52,750前後"
-    rating: 4.1
+    rating: 4.2
     spec: "CMR方式 / 7,200rpm / 8TB / NAS向け"
     pros:
       - VMの実データが2TBを超える、または保持世代を長く取りたい場合に余裕を持たせられる

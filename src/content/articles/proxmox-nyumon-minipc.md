@@ -10,7 +10,7 @@ tags: [Proxmox, 仮想化, homelab, ミニPC, 入門]
 products:
   - name: Beelink MINI-S13 Pro（Intel N150・16GB/512GB）
     price: "¥53,900前後"
-    rating: 4.3
+    rating: 4.4
     spec: "Intel N150（4コア）/ 16GB DDR4 / 512GB SSD / 2.5GbE×2"
     pros:
       - メモリ16GBとSSD 512GBが最初から載っており、届いたらすぐProxmoxを入れられる
@@ -24,7 +24,7 @@ products:
       rakuten: ""
   - name: Beelink Mini S12 Pro（Intel N100・16GB/512GB）
     price: "¥51,900前後"
-    rating: 4.1
+    rating: 4.3
     spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 2.5GbE（商品ページ表記）"
     pros:
       - 3機種の中で最も安く、Proxmoxを試す最初の1台にしやすい

@@ -10,7 +10,7 @@ tags: [NAS, Synology, QNAP, 自作NAS, ホームサーバー]
 products:
   - name: Synology DS223j
     price: "¥33,000前後"
-    rating: 4.0
+    rating: 4.1
     spec: "2ベイ / ARMクアッドコア / 1GB RAM / 1GbE×1 ※ドライブ別売"
     pros:
       - DSMの完成度が高く、設定を最後まで迷わず進められる
