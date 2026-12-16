@@ -3,7 +3,7 @@ title: 自宅NASおすすめ比較2026｜Synology・QNAP・自作の選び方
 slug: home-nas-comparison-2026-synology-qnap-diy
 description: 2026年版の自宅NAS比較。Synology・QNAPの完成品モデルと自作NASのメリット・デメリットを整理し、用途別に最適な1台を提案します。
 date: 2026-07-07
-updated: 2026-12-05
+updated: 2026-12-16
 category: nas
 type: comparison
 tags: [NAS, Synology, QNAP, 自作NAS, ホームサーバー]
@@ -161,7 +161,7 @@ RAID構成によって、搭載した容量のうち実際に使える量が変�
 | RAID6 | 4台 | 8TB | 2台 |
 | SHR（Synology） | 可変 | 構成による | 1台〜 |
 
-**2ベイのNASでRAID1を組むと、使える容量は搭載量の半分**です。「4TB×2台買ったのに4TBしか使えない」と後から気づくケースが多いので、購入前に計算しておきましょう。
+**2ベイのNASでRAID1を組むと、使える容量は搭載量の半分**です。「4TB×2台買ったのに4TBしか使えない」と後から気づくケースが多いので、購入前に計算しておきましょう。2ベイに入れる容量で迷ったら、[NAS用HDDは4TBと8TBのどっちを買うか](/articles/nas-hdd-4tb-8tb-docchi/)も参考にしてください。
 
 ## 比較早見表
 

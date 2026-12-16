@@ -3,7 +3,7 @@ title: Immichで自宅サーバーにGoogleフォト代替を構築する完全�
 slug: immich-selfhosted-google-photos-alternative-guide
 description: 無料の写真管理ツールImmichをセルフホストし、Googleフォトの容量制限や有料化から脱却する方法をDocker導入手順とともに解説します。
 date: 2026-07-27
-updated: 2026-12-05
+updated: 2026-12-16
 category: guide
 type: guide
 tags: [Immich, セルフホスト, Googleフォト代替, Docker, 自宅サーバー]
@@ -159,7 +159,7 @@ Immichは写真のサムネイル生成やAI解析でそれなりにCPU・メモ
 
 ※価格は2026年11月28日時点のAmazon.co.jpの目安です。購入前にリンク先で最新価格をご確認ください。
 
-HDDの方式や回転数の違いは [NAS用HDDおすすめ比較2026 WD RedとIronWolfの違いと選び方](/articles/nas-hdd-comparison-wd-red-ironwolf/) で詳しく比べています。HDDをミニPCに外付けするか、NASに入れるかで迷う場合は [自宅NASおすすめ比較2026｜Synology・QNAP・自作の選び方](/articles/home-nas-comparison-2026-synology-qnap-diy/) を、24時間動かす本体の電気代を抑えたい場合は [アイドル10W前後を狙える省電力ミニPC4選](/articles/low-power-mini-pc-idle-under-10w-home-server/) も参考にしてください。
+HDDの方式や回転数の違いは [NAS用HDDおすすめ比較2026 WD RedとIronWolfの違いと選び方](/articles/nas-hdd-comparison-wd-red-ironwolf/) で詳しく比べています。HDDをミニPCに外付けするか、NASに入れるかで迷う場合は [自宅NASおすすめ比較2026｜Synology・QNAP・自作の選び方](/articles/home-nas-comparison-2026-synology-qnap-diy/) を、24時間動かす本体の電気代を抑えたい場合は [アイドル10W前後を狙える省電力ミニPC4選](/articles/low-power-mini-pc-idle-under-10w-home-server/) も参考にしてください。4TBと8TBで迷う場合は、[何年で埋まるかの計算](/articles/nas-hdd-4tb-8tb-docchi/)から決められます。
 
 ## 構築手順（Docker Compose）
 
