@@ -68,20 +68,20 @@ products:
 chart:
   title: "NAS本体とHDDを合わせた総額（RAID構成別）"
   rows:
-    - label: "4TB×2台＋2ベイ（使えるのは4TB）"
+    - label: "4TB×2台＋2ベイ"
       value: 92980
-      display: "約9.3万円"
+      display: "約9.3万円（使えるのは4TB）"
       highlight: false
-    - label: "8TB×2台＋2ベイ（使えるのは8TB）"
+    - label: "8TB×2台＋2ベイ"
       value: 138500
-      display: "約13.9万円"
+      display: "約13.9万円（使えるのは8TB）"
       highlight: true
-    - label: "4TB×3台＋4ベイ（使えるのは8TB）"
+    - label: "4TB×3台＋4ベイ"
       value: 197970
-      display: "約19.8万円"
+      display: "約19.8万円（使えるのは8TB）"
       highlight: false
-  caption: "使える容量を8TBにしたいとき、HDD代だけなら4TB×3台のほうが約1.6万円安くなります。しかし4ベイのNASが必要になるため、本体まで含めると8TB×2台のほうが約5.9万円安い計算です。"
-  note: "※2026年11月28日時点のAmazon.co.jpの価格目安による試算。2ベイはSynology DS223j（約33,000円）、4ベイはDS425+（約108,000円）、4TBはWD Red Plus（29,990円）、8TBは東芝 N300（52,750円）。4TB×3台はRAID5、ほかはRAID1。"
+  caption: "使える容量を8TBにしたいとき、HDD代だけなら4TB×3台のほうが約1.6万円安くなります。しかし4ベイのNASが必要になるため、本体まで含めると8TB×2台のほうが約5.9万円安い計算です。2ベイはSynology DS223j（約33,000円）、4ベイはDS425+（約108,000円）、4TBはWD Red Plus（29,990円）、8TBは東芝 N300（52,750円）で計算しています。4TB×3台はRAID5、ほかはRAID1です。"
+  note: "※2026年11月28日時点のAmazon.co.jpの価格目安による試算"
 ---
 
 ## 結論：5年後の使用量が3.2TBを超えそうなら8TB
