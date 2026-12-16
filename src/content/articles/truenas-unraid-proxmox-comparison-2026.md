@@ -134,6 +134,8 @@ ZFSは「メモリを大量に使う」と言われがちだが、これは積�
 
 <!-- PRODUCTS -->
 
+どのOSを選んでも、データを置くHDDは別に必要になる。まず4TBクラスから始めるなら、NAS向けでCMR方式の [WD Red Plus 4TB](amazon:B0FY2N485X) と [Seagate IronWolf 4TB](amazon:B0D8KTQBYS) が候補になる。容量や回転数の違いは [NAS用HDDおすすめ比較](/articles/nas-hdd-comparison-wd-red-ironwolf/) にまとめている。
+
 ## コンテナ運用の違いを設定例で見る
 
 3製品ともDockerコンテナを扱えるが、設定の“作法”が異なる。TrueNAS Community Edition（旧SCALE）とUnraidはGUIから`docker-compose`相当のYAMLを読み込む運用が一般的で、例えばJellyfinを立てる場合は次のような構成になる。

@@ -7,6 +7,17 @@ updated: 2026-12-05
 category: guide
 type: guide
 tags: [Raspberry Pi 5, 自宅サーバー, homelab, Docker, 省電力]
+products:
+  - name: Raspberry Pi 5（8GBモデル）
+    spec: "メモリ8GB / 4コアCPU（Broadcom BCM2712）/ PCIe接続に対応"
+    pros:
+      - 上のモデル別の表で、Dockerの複数コンテナやHome Assistantの目安にしている8GB版
+    cons:
+      - 電源・ケース・ストレージは別に用意する必要がある
+      - x86ではないため、動かないDockerイメージがある
+    affiliate:
+      amazon: "B0CQZHN2K4"
+      rakuten: ""
 ---
 
 ## Raspberry Pi 5は自宅サーバーに向いているのか
@@ -30,6 +41,10 @@ Pi 5にはメモリ容量違いで複数モデルがあります。自宅サー�
 公式の希望小売価格（米ドル）は、2025年12月以降にメモリ容量の大きいモデルほど大きく引き上げられています。国内の販売価格も為替や在庫で大きく動くため、上の表はあくまで目安として、購入前に販売店で最新価格を確認してください。
 
 本体だけでなく、電源(公式PD対応27W USB-C推奨)、ケース、ストレージ(microSDまたはNVMe HAT)、必要に応じてPoE HATやアクティブクーラーを揃えると、実質の予算は本体価格の1.5〜2倍程度になることが多いです。
+
+8GB版を選ぶ場合の商品ページはこちらです。
+
+<!-- PRODUCTS -->
 
 ## 用途別おすすめ構成
 

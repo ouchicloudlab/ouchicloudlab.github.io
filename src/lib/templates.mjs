@@ -44,6 +44,12 @@ function amazonUrl(ref, name) {
   return url;
 }
 
+// 本文中の商品リンク。Markdown に [商品名](amazon:ASIN) と書くと、
+// トラッキングIDと rel（sponsored）を付けた商品ページへのリンクにする。
+export function amazonTextLink(text, asin) {
+  return `<a href="${esc(amazonUrl(asin))}" rel="${affiliate.rel}" target="_blank">${esc(text)}（Amazon）</a>`;
+}
+
 function rakutenUrl(ref) {
   if (!ref) return null;
   return ref; // 楽天は生成URLをそのまま貼る運用
@@ -137,10 +143,11 @@ export function productCard(p, rank) {
   <div class="pc-rank">${rank}</div>
   <div class="pc-body">
     <h3 class="pc-name">${esc(p.name)}</h3>
-    <div class="pc-meta">
-      ${stars}
-      ${p.price ? `<span class="price">${esc(p.price)}</span>` : ""}
-    </div>
+    ${
+      stars || p.price
+        ? `<div class="pc-meta">${stars}${p.price ? ` <span class="price">${esc(p.price)}</span>` : ""}</div>`
+        : ""
+    }
     ${
       p.spec
         ? `<p class="pc-spec">${esc(p.spec)}</p>`

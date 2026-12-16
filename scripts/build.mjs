@@ -12,6 +12,7 @@ import { site, categories, ads } from "../src/lib/config.mjs";
 import {
   layout,
   productCard,
+  amazonTextLink,
   comparisonTable,
   adSlot,
   absUrl,
@@ -99,19 +100,30 @@ function loadPages() {
 let buildProblems = 0;
 let knownSlugs = new Set();
 
+// 部品のHTMLから空白だけの行を取り除く。Markdown は空白行で HTML のかたまりを
+// 終わりとみなすため、残っていると続きのHTMLが文字のまま表示されてしまう。
+const compact = (h) => h.replace(/\n[ \t]*(?=\r?\n)/g, "");
+
 function renderArticleBody(article) {
   let md = article.markdown;
 
   const cardsHtml = (article.products || [])
-    .map((p, i) => productCard(p, i + 1))
+    .map((p, i) => compact(productCard(p, i + 1)))
     .join("\n");
-  const tableHtml = comparisonTable(article.products, article.priceCheckedOn);
+  const tableHtml = compact(comparisonTable(article.products, article.priceCheckedOn));
 
   md = md
     .replace(/<!--\s*PRODUCTS\s*-->/g, `\n<div class="products">${cardsHtml}</div>\n`)
     .replace(/<!--\s*COMPARE\s*-->/g, `\n${tableHtml}\n`)
     .replace(/<!--\s*AD\s*-->/g, `\n${adSlot("inArticle")}\n`)
     .replace(/<!--\s*FIGURE\s*-->/g, `\n${chartFigure(article.chart)}\n`);
+
+  // 本文中の商品リンク [商品名](amazon:ASIN)
+  md = md.replace(/\[([^\]\n]+)\]\(amazon:([A-Z0-9]{10})\)/g, (m, text, asin) => amazonTextLink(text, asin));
+  if (/\]\(amazon:/.test(md)) {
+    buildProblems++;
+    console.warn(`⚠️  ${article.slug}: [商品名](amazon:ASIN) の書き方が正しくありません（ASIN は英大文字と数字の10桁）。`);
+  }
 
   let html = marked.parse(md);
 
@@ -142,6 +154,18 @@ function renderArticleBody(article) {
     buildProblems++;
     console.warn(
       `⚠️  ${article.slug}: 埋め込みHTMLがエスケープされています（${escaped.length}箇所）。図版ブロック内の空行を削除してください。`
+    );
+  }
+
+  // 商品カードなどの部品のHTMLタグが、文字のまま本文に出ていないか。
+  // 記事のコード例に書いたHTMLで止まらないよう、部品のclass名が付いたものだけを見る。
+  const escapedTags = html.match(
+    /&lt;\w+ class=&quot;(?:pc-|product|btn|stars|price|table-|compare-|ct-|pro&|con&)/g
+  );
+  if (escapedTags) {
+    buildProblems++;
+    console.warn(
+      `⚠️  ${article.slug}: 部品のHTMLが文字として表示されています（${escapedTags.length}箇所）。部品の中の空白行を確認してください。`
     );
   }
 

@@ -7,6 +7,27 @@ updated: 2026-11-27
 category: mini-pc
 type: guide
 tags: [ミニPC, メモリ増設, SSD換装, 自宅サーバー, 分解]
+products:
+  - name: キオクシア EXCERIA BASIC 1TB（SSD-CK1.0N4B/R）
+    spec: "1TB / M.2 2280 / NVMe / PCIe 4.0 x4（メーカー公表）"
+    pros:
+      - M.2 2280・NVMeなので、上の表の「M.2 NVMe（Key M）」で2280に対応したスロットに合う
+      - メーカーはデスクトップPCとノートPCの両方に向くと案内している
+    cons:
+      - 2242までしか入らないスロットや、M.2 SATA専用のスロットでは使えない
+    affiliate:
+      amazon: "B0GVY2YM31"
+      rakuten: ""
+  - name: TEAMGROUP MP44 1TB
+    spec: "1TB / M.2 2280 / NVMe / PCIe 4.0 x4 / メーカー5年保証（メーカー公表）"
+    pros:
+      - M.2 2280・NVMeなので、上の表の「M.2 NVMe（Key M）」で2280に対応したスロットに合う
+      - 放熱シールの厚さは約1mmとメーカーが公表しており、上の空間が狭い機種でも寸法を確かめやすい
+    cons:
+      - 2242までしか入らないスロットや、M.2 SATA専用のスロットでは使えない
+    affiliate:
+      amazon: "B0C4KRMKFW"
+      rakuten: ""
 chart:
   title: "NVMe M.2 SSDの1GBあたり価格の目安（2026年11月前半の店頭価格例）"
   rows:
@@ -61,6 +82,10 @@ M.2 SSDには複数の規格が混在しており、見た目が似ていても�
 | 2.5インチSATA | 従来型 | 近年の小型機では省略されがちなので事前確認必須 |
 
 購入予定のSSDが「NVMe専用スロットにSATA M.2を挿そうとしている」というミスマッチは非常によくあるので、現物のスロット仕様をメーカー公式の分解動画やマニュアルで確認してから購入しましょう。
+
+スロットが「NVMe対応・2280」だと確認できた場合は、次の2つが候補になります。
+
+<!-- PRODUCTS -->
 
 ### 保証・分解可否
 

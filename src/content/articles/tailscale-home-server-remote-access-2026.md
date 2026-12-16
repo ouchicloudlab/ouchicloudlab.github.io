@@ -78,6 +78,8 @@ Tailscaleでは通信は登録済みデバイス間のみに限定され、外�
 
 ## 導入手順
 
+Tailscaleを入れる、常時動かしておくサーバーが1台必要です。まだない場合は、[自宅サーバー向けミニPCの比較](/articles/mini-pc-osusume-2026/) で候補を確認できます。
+
 ### 1. アカウント作成とサーバー側の設定
 
 Tailscaleの公式サイトでアカウントを作成し（Google/Microsoft/GitHubアカウント等でログイン可能）、自宅サーバー（Linux、Synology/QNAP NAS、Windows、Dockerコンテナなど）に対応クライアントをインストールします。Linuxの場合は公式スクリプトでワンライナー導入が可能です。

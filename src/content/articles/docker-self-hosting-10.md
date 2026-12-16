@@ -7,6 +7,17 @@ updated: 2026-11-27
 category: guide
 type: guide
 tags: [Docker, セルフホスト, Nextcloud, Pi-hole, homelab]
+products:
+  - name: WD Elements Portable 5TB（WDBU6Y0050BBK-WESN）
+    spec: "5TB / USB 3.0（USB 3.2 Gen 1と互換）/ USBバスパワー / メーカー2年保証"
+    pros:
+      - USBから電源を取るので、ACアダプターを増やさずにつなげる
+      - 5TBあり、写真や書類を含むデータディレクトリの同期先にしやすい
+    cons:
+      - 出荷時のフォーマットがWindows向けの場合があるため、Linuxで使う前に確認が必要（フォーマットすると中のデータは消える）
+    affiliate:
+      amazon: "B07X41PWTY"
+      rakuten: ""
 ---
 
 自宅サーバーを立てたら、次は「何を動かすか」です。2026年はほとんどのサービスが **Docker（コンテナ）** で動かせるようになり、設定ファイルを1枚書くだけで導入できます。
@@ -260,6 +271,10 @@ Plex との違いは [Jellyfin vs Plex 徹底比較](/articles/jellyfin-vs-plex-
 ### 2. バックアップは最初のサービスと同時に始める
 
 「あとでやる」と決めたバックアップは、たいてい設定されないまま数か月が過ぎます。**Uptime Kuma を入れるのと同じ日に、データディレクトリを外付けHDDへ同期する cron を書いてください**。バックアップのない自宅サーバーは、クラウドの代替にはなりません。
+
+同期先の外付けHDDがまだない場合は、次のようなUSB接続のポータブルHDDが候補になります。置き場所を分ける考え方は [NASバックアップの3-2-1ルール](/articles/nas-backup-3-2-1-rule-guide/) で説明しています。
+
+<!-- PRODUCTS -->
 
 ### 3. ポート番号の管理表を作る
 

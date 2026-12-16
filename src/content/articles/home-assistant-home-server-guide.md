@@ -7,6 +7,18 @@ updated: 2026-11-27
 category: guide
 type: guide
 tags: [Home Assistant, スマートホーム, 自宅サーバー, ミニPC, 入門]
+products:
+  - name: Beelink MINI-S13 Pro
+    spec: "Intel N150（4コア）/ メモリ16GB / SSD 512GB"
+    pros:
+      - N100と同じ省電力クラスのN150を積み、SSDも512GBあるので、上の表の推奨構成の目安を超える
+      - SSDで動かすので、microSDカードの劣化を避けられる
+    cons:
+      - 2026年の値上がりで、ミニPCの価格は下の費用表の目安より高くなっている。購入前にリンク先で確認が必要
+      - Home Assistantを少し試してみたいだけなら、性能も費用も余分になる。手持ちの機器で始めるほうが安い
+    affiliate:
+      amazon: "B0DPQ976XJ"
+      rakuten: ""
 chart:
   title: "常時稼働させた場合の年間電気代の目安（消費電力別）"
   rows:
@@ -65,6 +77,10 @@ Home Assistantを自宅サーバーで始めるにあたって、最低限必要
 なお、Home Assistant OS（HAOS）はDockerのコンテナではなく、Home Assistant専用のLinuxベースOSです。本体に直接インストールするか、Proxmoxなどの仮想マシンとして動かします。アドオン（追加機能）や設定画面からのバックアップ・更新が使えるのはHAOSの強みです。一方、既存のLinuxサーバーにDockerで入れる「Home Assistant Container」は軽量ですが、アドオン機能は使えません。
 
 最小構成であれば、Raspberry Piとmicro SDカードだけで数千円〜1万円台前半から始められます。一方で「常時稼働させてメインの自動化基盤にする」なら、SSD運用とZigbeeドングルの追加を推奨構成として考えておくと、後からの追加投資を減らせます。
+
+推奨構成の本体を新しく買う場合は、次の機種が条件に合います。
+
+<!-- PRODUCTS -->
 
 <!-- FIGURE -->
 
