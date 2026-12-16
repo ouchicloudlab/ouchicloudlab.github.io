@@ -377,13 +377,9 @@ ${items}
 }
 
 function buildRobots() {
-  // 同じドメインの別プロジェクト（/tools/ = サクッとツール）のサイトマップも
-  // ここに書く。robots.txt はサイトルートのものしか読まれないため、
-  // サブディレクトリ側に置いた robots.txt はクローラに無視される。
-  const sitemaps = [
-    absUrl("/sitemap.xml"),
-    `${site.url}/tools/sitemap.xml`,
-  ];
+  // 同じドメインの /tools/（サクッとツール）は noindex にするため、サイトマップを載せない（2026-12-16）。
+  // Disallow にはしない（クローラが noindex を読めなくなるため）。
+  const sitemaps = [absUrl("/sitemap.xml")];
   const txt =
     `User-agent: *\nAllow: /\n` +
     sitemaps.map((s) => `Sitemap: ${s}\n`).join("");
