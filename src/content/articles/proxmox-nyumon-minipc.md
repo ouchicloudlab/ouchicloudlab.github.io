@@ -3,35 +3,36 @@ title: Proxmox入門｜ミニPC1台で始める自宅仮想化のはじめ方【
 slug: proxmox-nyumon-minipc
 description: 自宅サーバーの定番、無料の仮想化基盤Proxmox VEをミニPC1台で始める手順を初心者向けに解説。インストールから最初のVM・LXCコンテナ作成、バックアップまで、つまずきやすい点も含めて紹介します。
 date: 2026-07-09
-updated: 2026-12-05
+updated: 2026-12-17
 category: guide
 type: guide
 tags: [Proxmox, 仮想化, homelab, ミニPC, 入門]
 products:
   - name: Beelink MINI-S13 Pro（Intel N150・16GB/512GB）
     price: "¥53,900前後"
-    rating: 4.4
-    spec: "Intel N150（4コア）/ 16GB DDR4 / 512GB SSD / 2.5GbE×2"
+    rating: 4.3
+    spec: "Intel N150（4コア）/ 16GB DDR4 / 512GB SSD / LANの口数・速度とM.2の本数は販売ページで要確認"
     pros:
       - メモリ16GBとSSD 512GBが最初から載っており、届いたらすぐProxmoxを入れられる
-      - 2.5GbEが2口あり、管理用とVM用などでネットワークを分けやすい
+      - N100の後継にあたるN150を搭載している
       - 低消費電力のCPUで、24時間稼働の入門機に向く
     cons:
       - CPU性能は控えめで、VMを何台も同時に回す用途には向かない
       - N150の公開仕様上、メモリを大きく積み増す前提の構成には向かない
+      - LANの口数・速度とM.2スロットの本数は、メーカー公式の製品ページで確認できていない。必要な人は購入前に販売ページで確かめる
     affiliate:
       amazon: "B0DPQ976XJ"
       rakuten: ""
   - name: Beelink Mini S12 Pro（Intel N100・16GB/512GB）
     price: "¥51,900前後"
     rating: 4.3
-    spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 2.5GbE（商品ページ表記）"
+    spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 有線LANの速度は販売ページで要確認"
     pros:
       - 3機種の中で最も安く、Proxmoxを試す最初の1台にしやすい
       - メモリ16GB・SSD 512GB構成で、LXC中心の運用なら買い足しが要らない
       - N100搭載機は情報が多く、設定で迷ったときに調べやすい
     cons:
-      - LANは1口のため、ネットワークを物理的に分けたい場合は不向き
+      - 有線LANが2口あるとは確認できていないため、ネットワークを物理的に分けたい構成には勧めにくい
       - N100の公開仕様上、メモリ増設による伸びしろは小さい
     affiliate:
       amazon: "B0BYYZGWGX"
@@ -81,7 +82,7 @@ Proxmox VE（Virtual Environment）は、Debian Linuxをベースにした**無�
 
 ## Proxmox用ミニPCの選び方：メモリ16GBで足りるかで決める
 
-ホスト用の2GBを引くと、16GB機で動かせるのは「LXCの軽量サービス5〜6個＋Docker用VM 1台（4GB前後）」程度が目安で、Pi-holeやUptime Kumaなどを中心に始めるならMINI-S13 ProかMini S12 Proで足ります。一方、Docker用VMに加えてHome Assistant OSやWindowsのVMを同時に常駐させ、ImmichやJellyfinも動かす構成になると16GBでは割り当てが窮屈になり、Intelの公開仕様で最大メモリが限られるN100/N150機では増設での解決も難しくなります。MS-02Uはメモリ（DDR5、最大256GB）とSSDが別売りのベアボーンで、本体価格にそれらを足すと総額は入門機の数倍になるため、10GbEでNASとつなぎたい人や、32GB以上のメモリでVMを何台も並べると決まっている人向けの選択肢です。2.5GbE×2口で回線を分けたいならMINI-S13 Pro、とにかく安く試したいならMini S12 Pro、という分け方が現実的です。
+ホスト用の2GBを引くと、16GB機で動かせるのは「LXCの軽量サービス5〜6個＋Docker用VM 1台（4GB前後）」程度が目安で、Pi-holeやUptime Kumaなどを中心に始めるならMINI-S13 ProかMini S12 Proで足ります。一方、Docker用VMに加えてHome Assistant OSやWindowsのVMを同時に常駐させ、ImmichやJellyfinも動かす構成になると16GBでは割り当てが窮屈になり、Intelの公開仕様で最大メモリが限られるN100/N150機では増設での解決も難しくなります。MS-02Uはメモリ（DDR5、最大256GB）とSSDが別売りのベアボーンで、本体価格にそれらを足すと総額は入門機の数倍になるため、10GbEでNASとつなぎたい人や、32GB以上のメモリでVMを何台も並べると決まっている人向けの選択肢です。入門機の2つは差額が2,000円前後なので、1世代新しいCPUを選びたいならMINI-S13 Pro、少しでも安く試したいならMini S12 Pro、という分け方が現実的です。管理用とVM用で有線LANを分けたい場合は、メーカー公式の製品ページに2口あると書かれた機種を選んでください（[ミニPCの比較記事](/articles/mini-pc-osusume-2026/) で紹介しています）。
 
 ※価格は2026年11月28日時点のAmazon.co.jpの目安です。購入前にリンク先で最新価格をご確認ください。
 

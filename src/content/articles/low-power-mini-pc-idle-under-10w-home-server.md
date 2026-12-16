@@ -3,7 +3,7 @@ title: アイドル10W前後を狙える省電力ミニPC4選｜おうちサー�
 slug: low-power-mini-pc-idle-under-10w-home-server
 description: 24時間稼働のおうちサーバー向けに、アイドル時消費電力10W前後を狙える省電力ミニPCを4機種厳選。電気代シミュレーションと選び方も解説。
 date: 2026-07-13
-updated: 2026-12-05
+updated: 2026-12-17
 category: mini-pc
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -41,14 +41,14 @@ products:
   - name: Beelink Mini S12 Pro（Intel N100）
     price: "¥51,900前後"
     rating: 4.3
-    spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 2.5GbE（商品ページ表記）"
+    spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 有線LANの速度は販売ページで要確認"
     pros:
       - N100搭載機の中では出荷数が多く、動作報告を見つけやすい
       - メモリ16GBとSSD 512GBが最初から載っており、買い足しが要らない
       - 省電力機の定番で、Proxmoxでの動作例も豊富
     cons:
-      - 有線LANは1口のみで、ネットワークを物理的に分けたい構成には向かない
-      - M.2スロットが1本で、システムとデータを分けにくい
+      - 有線LANが2口あるとは確認できていないため、ネットワークを物理的に分けたい構成には勧めにくい
+      - M.2スロットの本数は、メーカー公式の製品ページで確認できていない。システムとデータを分けたい人は、購入前に販売ページで確かめる
     affiliate:
       amazon: "B0BYYZGWGX"
       rakuten: ""

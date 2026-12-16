@@ -3,7 +3,7 @@ title: 複数台用の外付けHDDケースはNAS代わりになる？USB接続�
 slug: usb-hdd-enclosure-multi-bay-nas-alternative
 description: 2〜4台用のUSB外付けHDDケースをミニPCにつないでNAS代わりにできるかを解説。市販NASとの違い、HDD台数別の総額、USB Gen1/Gen2の帯域計算、電源連動やZFS・RAIDの注意点、Linuxでの設定例まで5製品で比較します。
 date: 2026-11-28
-updated: 2026-12-05
+updated: 2026-12-17
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -165,7 +165,7 @@ USBやThunderboltでPCに直接つなぐストレージは、DAS（Direct Attach
 
 計算から分かるのは、**HDDケースが安く済むのは「ミニPCがすでにある」場合だけ**だということです。HDD代は構成によらず同じなので、差が出るのは本体とケースの部分です。2台構成でいえば、既存のミニPCにケースを足すと4,000〜17,700円、DS223jは33,100円、ミニPCから買うと57,900〜71,600円です。
 
-ただし、新規ミニPCの構成を「割高なだけ」と見るのは早計です。MINI-S13 ProはIntel N150・メモリ16GB・2.5GbE×2の構成で、DS223j（メモリ1GB・1GbE×1）では難しいDockerコンテナや仮想マシンを動かせます。**ファイル置き場だけが目的なら市販NAS、サーバーとしていろいろ動かしたいならミニPC＋ケース**、というのが総額から見た分かれ目です。ミニPCの選び方は [自宅サーバー向けミニPCおすすめ5選](/articles/mini-pc-osusume-2026/) で比較しています。
+ただし、新規ミニPCの構成を「割高なだけ」と見るのは早計です。MINI-S13 ProはIntel N150・メモリ16GBの構成で、DS223j（メモリ1GB）では難しいDockerコンテナや仮想マシンを動かせます。**ファイル置き場だけが目的なら市販NAS、サーバーとしていろいろ動かしたいならミニPC＋ケース**、というのが総額から見た分かれ目です。ミニPCの選び方は [自宅サーバー向けミニPCおすすめ5選](/articles/mini-pc-osusume-2026/) で比較しています。
 
 <!-- AD -->
 

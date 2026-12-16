@@ -3,7 +3,7 @@ title: Immichで自宅サーバーにGoogleフォト代替を構築する完全�
 slug: immich-selfhosted-google-photos-alternative-guide
 description: 無料の写真管理ツールImmichをセルフホストし、Googleフォトの容量制限や有料化から脱却する方法をDocker導入手順とともに解説します。
 date: 2026-07-27
-updated: 2026-12-16
+updated: 2026-12-17
 category: guide
 type: guide
 tags: [Immich, セルフホスト, Googleフォト代替, Docker, 自宅サーバー]
@@ -53,7 +53,7 @@ products:
   - name: Beelink Mini S12 Pro（Intel N100・16GB/512GB）
     price: "¥51,900前後"
     rating: 4.3
-    spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 2.5GbE（商品ページ表記）"
+    spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 有線LANの速度は販売ページで要確認"
     pros:
       - Quick Sync対応の内蔵GPUで、動画のトランスコードをCPUから逃がせる
       - メモリ16GBが最初から載っており、写真数万枚規模の目安を満たす

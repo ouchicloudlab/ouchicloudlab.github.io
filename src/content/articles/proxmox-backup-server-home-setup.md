@@ -3,7 +3,7 @@ title: Proxmox Backup Serverの構築手順｜自宅のVMをバックアップ�
 slug: proxmox-backup-server-home-setup
 description: Proxmox VEのVM・LXCを、Proxmox Backup Server（PBS）で自宅にバックアップする手順を解説。標準のvzdumpとの違い、どの機材に入れるか、必要容量の計算、データストア作成からprune・GC・verifyの設定まで、つまずきやすい点も含めてまとめます。
 date: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-17
 category: guide
 type: guide
 priceCheckedOn: "2026年11月28日"
@@ -12,10 +12,9 @@ products:
   - name: Beelink Mini S12 Pro（Intel N100・16GB/512GB）
     price: "¥51,900前後"
     rating: 4.3
-    spec: "Intel N100 / 16GB DDR4 / 512GB SSD / 2.5GbE（商品ページ表記）"
+    spec: "Intel N100 / 16GB DDR4 / 512GB SSD / 有線LANの速度は販売ページで要確認"
     pros:
       - メモリ16GBがあり、PBSの公式要件（OS等に4GiB＋データ1TiBあたり1GiB以上）を数TBのデータストアまで満たせる
-      - 2.5GbE表記で、Proxmox VE側との転送が1GbEより詰まりにくい
       - PBS専用機にするとProxmox VE本体とは別の筐体になり、本体の故障と同時に失いにくい
     cons:
       - 内蔵は512GB SSDで、3.5インチHDDをデータストアにするならUSB接続で足す形になる
