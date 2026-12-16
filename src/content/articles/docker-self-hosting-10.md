@@ -229,7 +229,7 @@ Plex との違いは [Jellyfin vs Plex 徹底比較](/articles/jellyfin-vs-plex-
 
 **難易度：中〜高／メモリ：1〜2GB**
 
-**注意点**：Docker版（Home Assistant Container）では、アドオン機能が使えません。アドオンを含むフル機能が欲しい場合は、専用OS版（Home Assistant OS）を仮想マシンとして動かす構成になります。Proxmox 上の VM として立てるのが定番です。「Dockerで入れたのにアドオンのタブが無い」というのは、この違いによるものです。
+**注意点**：Docker版（Home Assistant Container）では、アドオン機能が使えません。アドオンを含むフル機能が欲しい場合は、専用OS版（Home Assistant OS）を仮想マシンとして動かす構成になります。Proxmox 上の VM として立てるのが定番です。「Dockerで入れたのにアドオンのタブが無い」というのは、この違いによるものです。必要な機材と費用の目安、Docker Composeでの始め方は [Home Assistantを自宅サーバーで始める方法](/articles/home-assistant-home-server-guide/) にまとめています。
 
 ## 9. Ollama — ローカルでLLMを動かす
 

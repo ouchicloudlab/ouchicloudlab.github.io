@@ -17,6 +17,8 @@ export const site = {
   author: "おうちクラウド Lab 編集部",
   // OGP / Twitter 用（任意）
   twitter: "@ouchi_cloud",
+  // 共有したときに出る画像（1200×630 の PNG を public/ に置く。空ならタグを出さない）。
+  ogImage: "/og.png",
   // 商品価格を最後に確認した日。比較表と商品カードの注記に出る。
   // 価格を見直したら必ずここも更新する。
   priceCheckedOn: "2026年9月13日",
