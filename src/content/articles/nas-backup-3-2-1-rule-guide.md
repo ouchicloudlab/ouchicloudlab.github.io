@@ -3,7 +3,7 @@ title: NASバックアップの3-2-1ルール実践ガイド｜外付けHDDと�
 slug: nas-backup-3-2-1-rule-guide
 description: 自宅NASのデータを守る3-2-1ルールを、RAIDがバックアップにならない理由から解説。外付けHDD・2台目NAS・持ち出しHDD・クラウドの予算別の組み合わせと、Hyper Backupやrsyncでの自動化手順をまとめました。
 date: 2026-11-28
-updated: 2026-12-05
+updated: 2026-12-21
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -12,14 +12,14 @@ products:
   - name: バッファロー HD-LE4U3-BB（外付けHDD 4TB）
     price: "¥33,000前後"
     rating: 4.0
-    spec: "4TB / USB 3.2(Gen 1)・3.0・2.0 / 114×33×171mm・約900g / Windows・Mac（Intel機のみ）対応"
+    spec: "4TB / USB 3.2(Gen 1)・3.0・2.0 / 114×33×171mm・約900g / Windows・Mac対応（メーカーの対応情報）"
     pros:
       - NASの横に置く「2つ目のコピー」用として、使用量3TB前後までのNASに合わせやすい容量
-      - 据え置き型で、NASのUSBポートにつなぎっぱなしにする使い方に向く
+      - 据え置き型で、NASのそばに置いたままにする使い方に向く
       - 今回の外付けHDD 2機種の価格目安では安いほうで、3-2-1の入口にしやすい
     cons:
+      - メーカーの対応機種はWindowsとMacで、NASは載っていない。出荷時はNTFSなので、NASで使うなら先にNASの互換性リストを確かめる。NAS側で初期化すると中身はすべて消えるため、データを入れる前に済ませる
       - 世代を残すと4TBは早めに埋まる。NASの使用量が3TBを超えるなら8TBを検討したい
-      - Macでの利用はIntel機のみの対応表記で、Apple シリコン搭載Macと共用する用途には向かない
     affiliate:
       amazon: "B092VCK3J8"
       rakuten: ""

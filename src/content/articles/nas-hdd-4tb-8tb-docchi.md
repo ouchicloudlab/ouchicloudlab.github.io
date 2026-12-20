@@ -3,7 +3,7 @@ title: NAS用HDDは4TBと8TBのどっちを買う？2ベイNASの総額・電気
 slug: nas-hdd-4tb-8tb-docchi
 description: NAS用HDDの4TBと8TBはどっちを選ぶ？2ベイNASでRAID1を組む前提で、何年で埋まるか、NAS本体とバックアップまで含めた総額、電気代、RAIDの再構築にかかる時間を計算。5年後の使用量から、買う容量を決める手順をまとめます。
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-21
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -184,6 +184,8 @@ HDD代だけを見ると、4TBを3台並べる構成が割安に見えます。�
 |---|---|---|
 | 4TB | バッファロー HD-LE4U3-BB（4TB） | 約33,000円 |
 | 8TB | WD Elements Desktop 8TB | 約48,300円 |
+
+どちらの外付けHDDも、NASにつなぐ前に、NASのメーカーの互換性リストを確かめてください。バッファロー HD-LE4U3-BB の[メーカーの対応機種](https://www.buffalo.jp/product/detail/hd-le4u3-bb.html)はWindowsとMacで、NASは載っていません（2026年12月21日確認）。
 
 バックアップまで含めると、8TBを選んだときの追加費用は、45,520円に15,300円を足して約6.1万円になります。全部をバックアップする必要がないなら、写真や書類など、なくすと困るものだけを対象にして容量を減らす方法もあります。構成の決め方は [NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/) で説明しています。
 
