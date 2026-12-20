@@ -3,7 +3,7 @@ title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlex選�
 slug: used-business-mini-pc-home-server-guide
 description: 中古法人ミニPC（ThinkCentre/OptiPlex/EliteDesk）で自宅サーバーを組む選び方を解説。CPU世代・電気代・つまずきポイントまで実用目線で比較。
 date: 2026-09-14
-updated: 2026-11-27
+updated: 2026-12-20
 category: mini-pc
 type: comparison
 tags: [中古ミニPC, ThinkCentre, OptiPlex, 自宅サーバー, Proxmox]
@@ -196,6 +196,8 @@ services:
       - "./etc-pihole:/etc/pihole"
     restart: unless-stopped
 ```
+
+`your_password_here` は、**必ず自分の長いパスワードに変えてから**起動してください。管理画面（8080番）とDNS（53番）は家のLANの中だけで使い、ルーターのポート開放でインターネットに公開しないでください。
 
 ## つまずきポイント
 

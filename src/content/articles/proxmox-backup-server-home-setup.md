@@ -3,7 +3,7 @@ title: Proxmox Backup Serverの構築手順｜自宅のVMをバックアップ�
 slug: proxmox-backup-server-home-setup
 description: Proxmox VEのVM・LXCを、Proxmox Backup Server（PBS）で自宅にバックアップする手順を解説。標準のvzdumpとの違い、どの機材に入れるか、必要容量の計算、データストア作成からprune・GC・verifyの設定まで、つまずきやすい点も含めてまとめます。
 date: 2026-12-05
-updated: 2026-12-17
+updated: 2026-12-20
 category: guide
 type: guide
 priceCheckedOn: "2026年11月28日"
@@ -113,7 +113,7 @@ Proxmox VE の標準バックアップ（vzdump）は、VMやLXCを丸ごと1つ
 
 この記事では、PBSを自宅に構築する手順を、標準のvzdumpとの違い、どの機材に入れるか、必要容量の見積もりとあわせて解説します。Proxmox VE本体のインストールや最初のVM作成は [Proxmox入門｜ミニPC1台で始める自宅仮想化](/articles/proxmox-nyumon-minipc/) を、NASを含めたバックアップ全体の方針は [NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/) を前提にしています。
 
-> **対象バージョン**：本記事は、2025年8月にリリースされた **PBS 4系（Debian 13 "trixie" ベース）** と Proxmox VE 9系を前提にしています。PBS 3系（Debian 12 "bookworm" ベース）は2026年8月にサポートが終了しているため、新規構築では4系を選んでください。既存の3系環境向けに、リポジトリ設定だけ3系の書式も併記しています。メニュー名は英語表記を基本とし、日本語表示では訳語が異なる場合があります。
+> **対象バージョン**：本記事は、2025年8月にリリースされた **PBS 4系（Debian 13 "trixie" ベース）** と Proxmox VE 9系を前提にしています。PBS 3系（Debian 12 "bookworm" ベース）は2026年8月にサポートが終了しているため（[公式FAQの表](https://pbs.proxmox.com/docs/faq.html)）、新規構築では4系を選んでください。既存の3系環境向けに、リポジトリ設定だけ3系の書式も併記しています。メニュー名は英語表記を基本とし、日本語表示では訳語が異なる場合があります。
 
 ## vzdumpとPBSの違い
 
