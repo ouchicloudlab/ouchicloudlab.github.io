@@ -3,7 +3,7 @@ title: Dockerで動かす自宅サーバーの人気サービス10選【2026年�
 slug: docker-self-hosting-10
 description: 自宅サーバー（homelab）で定番のセルフホストサービス10個を、必要メモリ・ストレージ・難易度と実際の docker compose 設定例つきで解説。導入順序とつまずきやすい点もまとめました。
 date: 2026-07-04
-updated: 2026-11-27
+updated: 2026-12-20
 category: guide
 type: guide
 tags: [Docker, セルフホスト, Nextcloud, Pi-hole, homelab]
@@ -293,7 +293,7 @@ Plex との違いは [Jellyfin vs Plex 徹底比較](/articles/jellyfin-vs-plex-
 必須ではありません。ミニPC1台にOSを直接入れて Docker だけ使う構成でも十分動きます。Proxmox を挟むメリットは、**環境を丸ごとスナップショットで戻せる**点と、Home Assistant OS のようなVM前提のソフトを同居させられる点です。詳しくは [Proxmox入門](/articles/proxmox-nyumon-minipc/) をご覧ください。
 
 **Q. コンテナは自動で更新される？**
-されません。放置するとセキュリティ更新が当たらないままになります。Watchtower などの自動更新ツールを入れるか、月1回 `docker compose pull && docker compose up -d` を実行する運用を決めておきましょう。ただし自動更新は**破壊的変更で壊れるリスク**もあるため、重要なサービスは手動更新をおすすめします。
+されません。放置するとセキュリティ更新が当たらないままになります。月1回 `docker compose pull && docker compose up -d` を実行する運用を決めておきましょう。自動更新ツールとして知られた Watchtower（containrrr）は、2025年12月に開発が終了しています。自動更新には**破壊的変更で壊れるリスク**もあるため、重要なサービスは手動更新をおすすめします。
 
 **Q. 全部入れたら電気代はどれくらい上がる？**
 アイドル10W級のミニPCで①〜⑧を常用した場合、負荷が上がって平均15W前後になることが多く、31円/kWh 換算で月あたりおよそ 335円です（15W × 24h × 30日 ÷ 1000 × 31円）。Ollama をGPUで常時使うと桁が変わるため、必要なときだけ起動する運用が現実的です。

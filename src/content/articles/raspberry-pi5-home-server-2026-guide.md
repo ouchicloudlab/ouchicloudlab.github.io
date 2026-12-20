@@ -3,7 +3,7 @@ title: Raspberry Pi 5で自宅サーバー構築｜2026年おすすめ構成と�
 slug: raspberry-pi5-home-server-2026-guide
 description: Raspberry Pi 5を使った自宅サーバーの構成例を用途別に紹介。電気代の試算やDocker構成、つまずきポイントまで実用的にまとめた2026年版ガイド。
 date: 2026-09-07
-updated: 2026-12-05
+updated: 2026-12-20
 category: guide
 type: guide
 tags: [Raspberry Pi 5, 自宅サーバー, homelab, Docker, 省電力]
@@ -118,7 +118,7 @@ Pi 5にはメモリ容量違いで複数モデルがあります。自宅サー�
 
 ## Docker Composeでの構成例
 
-Pi 5に64bit版のRaspberry Pi OSまたはUbuntu Serverを導入し、Dockerで複数サービスをまとめて動かす構成が定番です。以下はPi-hole(広告ブロック)とWatchtower(自動アップデート)を組み合わせた例です。
+Pi 5に64bit版のRaspberry Pi OSまたはUbuntu Serverを導入し、Dockerで複数サービスをまとめて動かす構成が定番です。以下はPi-hole(広告ブロック)の例です。自動更新ツールの Watchtower（containrrr）は2025年12月に開発が終了（GitHubでアーカイブ）したため、この例には入れていません。更新は、月1回ほど `docker compose pull && docker compose up -d` を手動で実行する運用がおすすめです。
 
 ```yaml
 services:
@@ -136,14 +136,6 @@ services:
       - "443:443/tcp"
     volumes:
       - "./etc-pihole:/etc/pihole"
-    restart: unless-stopped
-
-  watchtower:
-    image: containrrr/watchtower
-    container_name: watchtower
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    command: --interval 86400
     restart: unless-stopped
 ```
 
