@@ -3,7 +3,7 @@ title: NAS用HDDおすすめ比較2026 WD RedとIronWolfの違いと選び方
 slug: nas-hdd-comparison-wd-red-ironwolf
 description: 自宅サーバー・NAS向けHDDをWD Red PlusやSeagate IronWolfなど5製品で比較。CMR/SMRの違いや電気代試算、RAID構成の注意点まで解説。
 date: 2026-08-23
-updated: 2026-12-16
+updated: 2026-12-20
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -58,7 +58,7 @@ products:
     pros:
       - 8TBクラスでは価格が抑えられており、容量単価が良い
       - Proシリーズで保証が長く、多台数運用を想定している
-      - データ復旧サービスが付帯するモデルがある
+      - 3年間のデータ復旧サービスが付くとメーカーが案内している（無印のIronWolfも同じ。国により使えない場合がある）
     cons:
       - 7,200rpmのため動作音・発熱ともに大きめ
       - 在庫の変動が大きく、価格も動きやすい
@@ -183,7 +183,7 @@ NAS用HDDを複数台使う場合、RAIDレベルによって実際に使える�
 
 ### WD RedシリーズとIronWolfシリーズ、結局どちらが良いか
 
-WD Red PlusとSeagate IronWolf（無印）、WD Red ProとIronWolf Proは、それぞれほぼ同格のポジションにある製品です。スペック上の大きな性能差は小さく、選択の決め手は「同時期のセール価格」「保証期間」「過去の使用経験」になることが多いのが実情です。IronWolf Proにはモデルによってデータ復旧サービスが付帯する場合があるため、万一の際の安心感を重視するならチェックしておくとよいでしょう（対象モデル・条件はメーカー公表情報で要確認）。なお今回の価格目安では、8TBのProシリーズどうしでもWD Red ProがIronWolf Proより2.5万円前後高く、価格差が大きく開いている時期は安い方を選んで差し支えありません。
+WD Red PlusとSeagate IronWolf（無印）、WD Red ProとIronWolf Proは、それぞれほぼ同格のポジションにある製品です。スペック上の大きな性能差は小さく、選択の決め手は「同時期のセール価格」「保証期間」「過去の使用経験」になることが多いのが実情です。Seagate は、IronWolf シリーズのすべてのドライブに3年間のデータ復旧サービスが付くと案内しています（国によっては使えない場合があるため、日本での条件は購入前に販売元で確認してください）。なお今回の価格目安では、8TBのProシリーズどうしでもWD Red ProがIronWolf Proより2.5万円前後高く、価格差が大きく開いている時期は安い方を選んで差し支えありません。
 
 ## 用途別の選び方
 
