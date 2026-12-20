@@ -3,7 +3,7 @@ title: Immichで自宅サーバーにGoogleフォト代替を構築する完全�
 slug: immich-selfhosted-google-photos-alternative-guide
 description: 無料の写真管理ツールImmichをセルフホストし、Googleフォトの容量制限や有料化から脱却する方法をDocker導入手順とともに解説します。
 date: 2026-07-27
-updated: 2026-12-17
+updated: 2026-12-20
 category: guide
 type: guide
 tags: [Immich, セルフホスト, Googleフォト代替, Docker, 自宅サーバー]
@@ -185,17 +185,19 @@ wget -O .env https://github.com/immich-app/immich/releases/latest/download/examp
 # 写真・動画の保存先（大容量ストレージのパスを指定）
 UPLOAD_LOCATION=/mnt/photos/immich
 
-# データベースの保存先（できればSSD上に）
+# データベースの保存先（本体のローカルディスク。できればSSD上に。NFS/SMBの共有は不可）
 DB_DATA_LOCATION=/srv/docker/immich/postgres
 
 # タイムゾーン
 TZ=Asia/Tokyo
 
-# データベースのパスワード（必ず変更する）
-DB_PASSWORD=ここに強固なパスワード
+# データベースのパスワード（必ず変更する。記号と空白は使わず、英数字だけの長い値にする）
+DB_PASSWORD=ここに英数字の長いパスワード
 ```
 
 **重要な注意点**：`UPLOAD_LOCATION` を後から変更するのは非常に面倒です。**最初に「今後数年使えるパス」を決めてください**。また、ここをNFS/SMBでマウントしたネットワーク先にすると、パフォーマンスと安定性が落ちることがあります。可能な限り**ローカルディスクを指定**してください。
+
+**データベースの保存先（`DB_DATA_LOCATION`）は、NASの共有フォルダ（NFS/SMB）に置かないでください。** [Immichの公式](https://docs.immich.app/install/docker-compose)は、データベースをネットワーク共有に置くことに対応していないと明記しています（2026年12月20日確認）。写真をNASに置く場合も、データベースだけは、Immichを動かす本体のディスクに置きます。
 
 ### 4. コンテナ起動
 
@@ -283,13 +285,24 @@ Immich の魅力は自由度の高さですが、裏を返せば「壊れたら�
 
 ```bash
 # データベースのダンプを取得（毎日実行する例）
-docker exec -t immich_postgres pg_dumpall --clean --if-exists \
-  --username=postgres | gzip > /mnt/backup/immich-db-$(date +%F).sql.gz
+docker exec -t immich_postgres pg_dump --clean --if-exists \
+  --dbname=immich --username=postgres | gzip > /mnt/backup/immich-db-$(date +%F).sql.gz
 ```
 
-写真本体は `rsync` で外付けHDDへ同期します。3-2-1ルール（3つのコピー、2種類の媒体、1つは別の場所）を意識すると安心です。家の外のコピーをポータブルHDDとクラウドのどちらで用意するか、入れ替え間隔でどれだけ失うかは、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/) で数字を使って整理しています。
+データベース名とユーザー名を変えている場合は、`immich` と `postgres` を自分の値に直してください。復元の手順はバージョンで変わることがあるので、[公式のバックアップと復元のページ](https://docs.immich.app/administration/backup-and-restore)で、使っている版の手順を確かめます。
 
-**写真データだけを守ってDBを失うと、アルバムや共有設定は消えますが、写真そのものは残ります。** 逆にDBだけあっても写真は戻りません。優先順位は写真本体が上です。
+Immichには、**データベースの自動バックアップ**もあります。初期設定では毎日2:00に作られ、新しいものから14個が `UPLOAD_LOCATION/backups` に残ります（管理画面の Database Dump Settings で変えられます）。ただし、次の2点に注意してください。
+
+- 中身はデータベースの情報だけで、**写真や動画は入っていません**
+- 写真と同じディスクに保存されるので、ディスクが壊れると一緒に失います。`backups` フォルダも、写真と一緒に別のディスクへコピーしてください
+
+写真本体は `rsync` で外付けHDDへコピーします。ただし、元とそろえるだけの同期では、誤って消した写真がコピー先からも消えます。日付ごとの世代を残す方法は、次のガイドのスクリプトを使ってください。
+
+**バックアップの順番**も決まっています。いちばん確実なのは、`immich-server` のコンテナを止めてから取る方法です。止められないときは、**データベースを先に、写真を後に**します（公式の案内）。逆にすると、戻したときに、データベースにはあるのにファイルが無い写真が出ることがあります。
+
+3-2-1ルール（3つのコピー、2種類の媒体、1つは別の場所）を意識すると安心です。家の外のコピーをポータブルHDDとクラウドのどちらで用意するか、入れ替え間隔でどれだけ失うかは、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/) で数字を使って整理しています。
+
+**写真とデータベースは、必ず両方を守ってください。** データベースには、写真ファイルの場所や利用者の情報が入っています。公式によると、Immichは写真のフォルダを読み直して元に戻すことはしないため、データベースのバックアップは必須です。データベースを失うと、写真のファイルがディスクに残っていても、アルバム・共有・顔の情報は戻らず、写真の取り込みからやり直しになります。逆に、データベースだけあっても写真は戻りません。
 
 ### アップデートは慎重に
 
