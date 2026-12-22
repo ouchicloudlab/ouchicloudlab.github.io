@@ -3,7 +3,7 @@ title: Wi-Fi 7ルーターおすすめ5選2026｜自宅サーバー・NASは有�
 slug: wifi7-router-home-server-wired-wireless
 description: Wi-Fi 7ルーターに買い替えるべきかを、自宅サーバーやNASがある家の視点で解説。「10G対応」がWAN側だけのことが多い点をポート構成表で比べ、10GBのコピー時間の試算、有線と無線の使い分け、回線・予算別の選び方を5製品でまとめます。
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 category: network
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -174,7 +174,7 @@ iw dev wlan0 link   # wlan0 の部分は iw dev で確認したインターフ�
 | WXR9300BE6P | トライ（6GHz・5GHz・2.4GHz） | 10Gbps | 1Gbps×4（「INTERNETポートのみ10Gbps対応」と明記） | 作れない |
 | RT-BE92U | トライ（6GHz・5GHz・2.4GHz） | 10Gbps と 2.5Gbps が WAN/LAN 兼用 | 兼用ポートのうちWANにしなかった方＋2.5Gbps×3 | 作れる（10ギガ回線なら2.5Gbps×4をLANに） |
 
-この表から読み取れるのは、**ルーター単体でNAS用の高速LANを作れるのは、今回の5製品ではBE450とRT-BE92U**ということです。BE450で10ギガ回線を使う場合は、10GbpsポートをWANに、2.5GbpsポートをNASやメインPC向けのLANに割り当てます。RT-BE92Uは10GbpsポートをWANにしても2.5GbpsのLANが4つ残るため、NASとPCを複数台つなぐ構成に向きます（ポートの割り当て方は設定画面とマニュアルで確認してください）。
+この表から読み取れるのは、**ルーター単体でNAS用の高速LANを作れるのは、今回の5製品ではBE450とRT-BE92U**ということです。BE450で10ギガ回線を使う場合は、10GbpsポートをWANに、2.5GbpsポートをNASかメインPCのどちらか1台向けのLANに割り当てます。RT-BE92Uは10GbpsポートをWANにしても2.5GbpsのLANが4つ残るため、NASとPCを複数台つなぐ構成に向きます（ポートの割り当て方は設定画面とマニュアルで確認してください）。
 
 WXR9300BE6Pの10GbpsのINTERNETポートが無駄になるわけではありません。10ギガ回線の帯域を、6GHz帯でつながる複数の無線端末で分け合う使い方では効きます。ただ、有線でつないだ1台のPCが出せるインターネット速度は、そのLANポートの速度で止まります。
 
@@ -265,7 +265,7 @@ iperf3 -c 192.168.1.10 -t 20
 | 状況 | 候補 | 理由 |
 |---|---|---|
 | 1Gbps回線、NASは1GbE、予算1万円以内 | Archer BE220 | 全ポート1Gbpsでも、1Gbps回線・1GbEのNASなら足りる |
-| 10ギガ回線（または予定）、NASやPCを2.5GbEにしたい、予算2万円前後 | Archer BE450 | 10G・2.5Gの兼用ポートで、WANとNAS用LANを両立できる |
+| 10ギガ回線（または予定）、NASかPCの1台を2.5GbE以上でつなぎたい、予算2万円前後 | Archer BE450 | 10G・2.5Gの兼用ポートで、WANとNAS用LANを両立できる。NASとPCの両方を2.5GbEにするなら、2.5GbEスイッチを足すかRT-BE92U |
 | 1Gbpsを少し超える回線プラン、国内メーカーのアプリで設定したい | WSR6500BE6P | INTERNETが2.5Gbps。NASを速くするならスイッチを併用 |
 | 10ギガ回線、6GHz・320MHz対応の端末がある、無線の端末が多い | WXR9300BE6P | 6GHz・320MHzに対応。NAS用の高速LANはスイッチで作る |
 | 10ギガ回線、NASやPCを複数台2.5GbE以上でつなぎたい、セキュリティ機能と長い保証も重視 | RT-BE92U | 2.5Gbps以上のポートが5つ。AiProtectionと3年保証 |

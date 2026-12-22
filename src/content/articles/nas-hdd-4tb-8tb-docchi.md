@@ -3,7 +3,7 @@ title: NAS用HDDは4TBと8TBのどっちを買う？2ベイNASの総額・電気
 slug: nas-hdd-4tb-8tb-docchi
 description: NAS用HDDの4TBと8TBはどっちを選ぶ？2ベイNASでRAID1を組む前提で、何年で埋まるか、NAS本体とバックアップまで含めた総額、電気代、RAIDの再構築にかかる時間を計算。5年後の使用量から、買う容量を決める手順をまとめます。
 date: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-23
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -301,7 +301,7 @@ A. 5年後の使用量が3.2TBを少し超える程度なら候補になりま�
 A. 多くのNASはUSB接続の外付けHDDに対応していますが、内蔵のRAIDとは別の領域になります。主な使い道はバックアップです。足りない容量を外付けで補うと、その部分はRAIDで守られない点に注意してください。
 
 **Q. 写真をGoogleフォトから移すなら、どちらですか？**
-A. スマートフォンの写真が中心で、年100〜200GBほどの増え方なら、4TBで余裕があります。Immichを使う場合は、サムネイルなどの分として、元データの1〜2割を足して見積もってください。4K動画やRAWが多い場合の目安は [Immichの構築ガイド](/articles/immich-selfhosted-google-photos-alternative-guide/) にあります。
+A. スマートフォンの写真が中心で、年100〜200GBほどの増え方で、今の使用量と合わせた5年後が3.2TB以内なら、4TBで足ります。Immichを使う場合は、サムネイルなどの分として、元データの1〜2割を足して見積もってください。4K動画やRAWが多い場合の目安は [Immichの構築ガイド](/articles/immich-selfhosted-google-photos-alternative-guide/) にあります。
 
 ## まとめ
 
