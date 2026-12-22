@@ -3,7 +3,7 @@ title: Proxmox Backup Serverの構築手順｜自宅のVMをバックアップ�
 slug: proxmox-backup-server-home-setup
 description: Proxmox VEのVM・LXCを、Proxmox Backup Server（PBS）で自宅にバックアップする手順を解説。標準のvzdumpとの違い、どの機材に入れるか、必要容量の計算、データストア作成からprune・GC・verifyの設定まで、つまずきやすい点も含めてまとめます。
 date: 2026-12-05
-updated: 2026-12-20
+updated: 2026-12-23
 category: guide
 type: guide
 priceCheckedOn: "2026年11月28日"
@@ -31,7 +31,7 @@ products:
       - UASP対応で、細かいファイル（チャンク）を多く読み書きするPBSの用途と相性が良い
       - ツールレスでHDDを差し替えやすく、容量を増やすときも手間が少ない
     cons:
-      - 1台用のため、ZFSのミラーを組むなら2台分そろえる必要がある
+      - 1台用で、USB接続のZFSミラーは切断で劣化扱いになることがあるため、このケースではHDD1台をext4かxfsで使うのが無難
       - USB接続のため、ケーブルの抜けや接触不良でデータストアが見えなくなるリスクは内蔵より大きい
     affiliate:
       amazon: "B0DBVB6QXL"
@@ -274,7 +274,7 @@ proxmox-backup-manager disk list
 # HDD 1台を xfs でフォーマットし、データストア store1 として登録（中身はすべて消える）
 proxmox-backup-manager disk fs create store1 --disk sdb --filesystem xfs --add-datastore true
 
-# HDD 2台で ZFS ミラーを作り、データストアとして登録する場合
+# 内蔵HDD 2台で ZFS ミラーを作り、データストアとして登録する場合
 proxmox-backup-manager disk zpool create zpool1 --devices sdb,sdc --raidlevel mirror --add-datastore true
 
 # すでにマウント済みのディレクトリをデータストアにする場合
