@@ -3,7 +3,7 @@ title: Immichで自宅サーバーにGoogleフォト代替を構築する完全�
 slug: immich-selfhosted-google-photos-alternative-guide
 description: 無料の写真管理ツールImmichをセルフホストし、Googleフォトの容量制限や有料化から脱却する方法をDocker導入手順とともに解説します。
 date: 2026-07-27
-updated: 2026-12-20
+updated: 2026-12-22
 category: guide
 type: guide
 tags: [Immich, セルフホスト, Googleフォト代替, Docker, 自宅サーバー]
@@ -281,24 +281,100 @@ Immich の魅力は自由度の高さですが、裏を返せば「壊れたら�
 1. **写真データ本体**（`UPLOAD_LOCATION`）— 容量は大きいが、ファイルコピーで済む
 2. **データベース**（PostgreSQL）— アルバム構成・顔情報・共有設定がここにある
 
-データベースのバックアップは、ファイルをそのままコピーするのではなく、**dumpを取るのが正しい方法**です。
+データベースのバックアップは、ファイルをそのままコピーするのではなく、**ダンプ（中身の書き出し）を取るのが正しい方法**です。Immichの公式の手順では、次のコマンドで取ります。
 
 ```bash
-# データベースのダンプを取得（毎日実行する例）
+mkdir -p /srv/docker/immich/dumps
 docker exec -t immich_postgres pg_dump --clean --if-exists \
-  --dbname=immich --username=postgres | gzip > /mnt/backup/immich-db-$(date +%F).sql.gz
+  --dbname=immich --username=postgres | gzip > /srv/docker/immich/dumps/immich-db.sql.gz
 ```
 
-データベース名とユーザー名を変えている場合は、`immich` と `postgres` を自分の値に直してください。復元の手順はバージョンで変わることがあるので、[公式のバックアップと復元のページ](https://docs.immich.app/administration/backup-and-restore)で、使っている版の手順を確かめます。
+データベース名とユーザー名を変えている場合は、`immich` と `postgres` を自分の値に直してください。**ダンプを置いた場所も、外付けHDDへのコピーに含める**ことが大切です。本体のディスクに置いたままでは、ディスクが壊れたときに一緒に失います。
 
 Immichには、**データベースの自動バックアップ**もあります。初期設定では毎日2:00に作られ、新しいものから14個が `UPLOAD_LOCATION/backups` に残ります（管理画面の Database Dump Settings で変えられます）。ただし、次の2点に注意してください。
 
 - 中身はデータベースの情報だけで、**写真や動画は入っていません**
 - 写真と同じディスクに保存されるので、ディスクが壊れると一緒に失います。`backups` フォルダも、写真と一緒に別のディスクへコピーしてください
 
-写真本体は `rsync` で外付けHDDへコピーします。ただし、元とそろえるだけの同期では、誤って消した写真がコピー先からも消えます。日付ごとの世代を残す方法は、次のガイドのスクリプトを使ってください。
+### 写真とデータベースを、毎日まとめてコピーする
 
-**バックアップの順番**も決まっています。いちばん確実なのは、`immich-server` のコンテナを止めてから取る方法です。止められないときは、**データベースを先に、写真を後に**します（公式の案内）。逆にすると、戻したときに、データベースにはあるのにファイルが無い写真が出ることがあります。
+データベースのダンプと写真を、毎日まとめて外付けHDDへコピーするスクリプトの例です。公式の案内どおり、**データベースを先に、写真を後に**コピーします（逆にすると、戻したときに、データベースにはあるのにファイルが無い写真が出ることがあります）。いちばん確実なのは、`immich-server` のコンテナを止めてから取る方法です。動いているデータベースのフォルダ（`.env` の `DB_DATA_LOCATION`）はコピーせず、ダンプで守ります。日付ごとにフォルダを分けるので、誤って消した写真も30日以内なら戻せます。
+
+外付けHDDを `/mnt/usb-backup` に自動でマウントする設定は、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/)の手順を使ってください。そのうえで、次のスクリプトを `/usr/local/bin/backup-immich.sh` として保存します（`sudo nano /usr/local/bin/backup-immich.sh` で作れます）。`PHOTOS` は、上の `.env` で決めた写真の保存先（`UPLOAD_LOCATION`）と同じにします。[自宅サーバー入門](/articles/jitaku-server-nyumon/)の `backup-all.sh` をすでに使っている場合は、二重に登録せず、どちらか片方にしてください。
+
+```bash
+#!/bin/bash
+# /usr/local/bin/backup-immich.sh
+set -euo pipefail
+DEST=/mnt/usb-backup
+APP=/srv/docker/immich        # composeファイルとダンプを置く場所
+PHOTOS=/mnt/photos/immich     # .env の UPLOAD_LOCATION と同じにする
+TODAY=$(date +%F)
+KEEP=30
+
+mountpoint -q "$DEST" || { echo "backup disk is not mounted"; exit 1; }
+[ -n "$(ls -A "$PHOTOS")" ] || { echo "$PHOTOS is empty"; exit 1; }
+
+# 1. データベースを先にダンプする
+mkdir -p "$APP/dumps"
+docker exec -t immich_postgres pg_dump --clean --if-exists --dbname=immich --username=postgres | gzip > "$APP/dumps/immich-db.sql.gz"
+
+# 2. 設定とダンプ（app）、写真（photos）を、日付ごとのフォルダにコピーする
+#    動いているデータベースのフォルダ（postgres）は除く。24＝コピー中に消えたファイルがあった、は失敗にしない
+rsync -aH --delete --exclude=/postgres/ --link-dest="$DEST/latest/app" "$APP/" "$DEST/$TODAY/app/" || [ $? -eq 24 ]
+rsync -aH --delete --link-dest="$DEST/latest/photos" "$PHOTOS/" "$DEST/$TODAY/photos/" || [ $? -eq 24 ]
+ln -sfn "$DEST/$TODAY" "$DEST/latest"
+
+# 3. 古い世代を消す
+ls -1d "$DEST"/20??-??-?? | head -n -"$KEEP" | xargs -r rm -rf
+echo "backup finished: $DEST/$TODAY"
+```
+
+実行できるようにして、**一度手で動かして確かめます**。
+
+```bash
+sudo chmod +x /usr/local/bin/backup-immich.sh
+sudo /usr/local/bin/backup-immich.sh
+ls -lh /mnt/usb-backup/latest/app/dumps/   # ダンプのファイルがあるか
+ls /mnt/usb-backup/latest/photos/          # 写真のフォルダ（upload など）があるか
+```
+
+`backup finished` と表示されれば成功です。初回は `latest` がないという `--link-dest` の警告が出ますが、問題ありません。
+
+確かめられたら、`sudo crontab -e` で毎日動くように登録します。
+
+```
+0 4 * * * /usr/local/bin/backup-immich.sh >> /var/log/backup-immich.log 2>&1
+```
+
+crontab に `date +%F` のようなコマンドを直接書く場合は、`%` を `\%` と書かないと動きません。上のようにスクリプトの中に書けば、`%` のままで動きます。
+
+### 戻すときの手順
+
+公式は、管理画面（Administration の Maintenance）から戻す方法を、多くの人に勧めています。コマンドで戻す場合は、まず設定と写真のフォルダを元の場所へ戻し、そのあと、**新しく作り直したImmich**にデータベースを戻します。
+
+```bash
+# 1. composeファイル・.env・ダンプを戻す（日付は戻したい日に変える）
+sudo mkdir -p /srv/docker/immich /mnt/photos/immich
+sudo rsync -aH /mnt/usb-backup/2027-01-10/app/ /srv/docker/immich/
+
+# 2. 写真を戻す
+sudo rsync -aH /mnt/usb-backup/2027-01-10/photos/ /mnt/photos/immich/
+
+# 3. データベースを戻す（公式の手順。新しく作ったコンテナに対して行う）
+cd /srv/docker/immich
+docker compose down
+sudo mv postgres postgres.old   # 以前のデータベースのフォルダがある場合だけ（消さずに退避する）
+docker compose create
+docker start immich_postgres
+sleep 10
+gunzip --stdout /mnt/usb-backup/2027-01-10/app/dumps/immich-db.sql.gz \
+| sed "s/SELECT pg_catalog.set_config('search_path', '', false);/SELECT pg_catalog.set_config('search_path', 'public, pg_catalog', true);/g" \
+| docker exec -i immich_postgres psql --dbname=immich --username=postgres --single-transaction --set ON_ERROR_STOP=on
+docker compose up -d
+```
+
+コマンドで戻すときは、一度も起動していない、まっさらなImmichに戻す必要があります（公式の注意）。一度起動したImmichでは、データベースのフォルダを作り直すよう案内されているので、上では古いフォルダを退避しています。手順はバージョンで変わることがあるので、[公式のバックアップと復元のページ](https://docs.immich.app/administration/backup-and-restore)で、使っている版の手順を確かめてください（2026年12月22日確認）。**設定したら一度、本番とは別のマシン（または使い捨ての仮想マシン）で戻せるかを試しておく**と安心です。同じマシンで試すと、コンテナ名が同じなので本番のImmichとぶつかります。
 
 3-2-1ルール（3つのコピー、2種類の媒体、1つは別の場所）を意識すると安心です。家の外のコピーをポータブルHDDとクラウドのどちらで用意するか、入れ替え間隔でどれだけ失うかは、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/) で数字を使って整理しています。
 

@@ -3,7 +3,7 @@ title: 自宅サーバーとは？初心者向け完全ガイド【2026年版】
 slug: jitaku-server-nyumon
 description: 自宅サーバー（homelab）を始めたい初心者向けに、何ができるのか・必要な機材・初期費用と電気代の実際の計算・始め方の手順・やめておいた方がいいケースまで2026年の最新事情で解説します。
 date: 2026-07-06
-updated: 2026-12-21
+updated: 2026-12-22
 category: guide
 type: guide
 tags: [自宅サーバー, homelab, 初心者, Proxmox, Docker]
@@ -255,23 +255,85 @@ products:
 
 ### ステップ5：バックアップを設定する（省略しない）
 
-**ここまでやって初めて「サーバー」になります。** 最低限、以下の2つを決めてください。
+**ここまでやって初めて「サーバー」になります。** 決めることは2つです。
 
-1. **何を守るか**：各サービスのデータディレクトリ（`/srv/docker/` 以下にまとめておくと楽です）
+1. **何を守るか**：各サービスのデータ（`/srv/docker/` 以下にまとめておくと楽です）と、写真など大きなデータを別の場所に置いたならその場所
 2. **どこへコピーするか**：外付けHDD、別のPC、またはクラウドストレージ
 
-Linux なら、`rsync` のスクリプトを cron で毎日動かします。大事なのは、**日付ごとの世代を残す**ことです。
+ここでは、外付けHDDに毎日コピーし、**日付ごとの世代を残す**例を示します。外付けHDDを `/mnt/usb-backup` に自動でマウントする設定は、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/)の手順を使ってください。
+
+まず、次のスクリプトを `/usr/local/bin/backup-all.sh` として保存します（`sudo nano /usr/local/bin/backup-all.sh` で作れます）。Immichを入れていない場合は、手順1の2行を消してから保存します。消さないと、そこで止まります。なお、[Immichの構築ガイド](/articles/immich-selfhosted-google-photos-alternative-guide/)の `backup-immich.sh` をすでに使っている場合は、二重に登録せず、どちらか片方にしてください。
 
 ```bash
-# 毎日 4:00 に、世代を残すバックアップのスクリプトを動かす例
-0 4 * * * /usr/local/bin/backup-usb.sh >> /var/log/backup-usb.log 2>&1
+#!/bin/bash
+# /usr/local/bin/backup-all.sh
+set -euo pipefail
+DEST=/mnt/usb-backup                 # 外付けHDDのマウント先
+SOURCES="/srv/docker"                # 守るフォルダ。写真を別に置いたら「/srv/docker /mnt/photos」のように空白で足す
+TODAY=$(date +%F)
+KEEP=30                              # 残す世代数
+
+# 外付けHDDがつながっていなければ中止（内蔵ディスクに書き込む事故を防ぐ）
+mountpoint -q "$DEST" || { echo "backup disk is not mounted"; exit 1; }
+
+# 1. データベースを先にダンプする（Immichの例。動かしていないなら、この2行は消す）
+mkdir -p /srv/docker/dumps
+docker exec -t immich_postgres pg_dump --clean --if-exists --dbname=immich --username=postgres | gzip > /srv/docker/dumps/immich-db.sql.gz
+
+# 2. フォルダを日付ごとにコピーする（変わっていないファイルは前回分を共有して容量を節約）
+for SRC in $SOURCES; do
+  [ -n "$(ls -A "$SRC")" ] || { echo "$SRC is empty"; exit 1; }
+  NAME=$(basename "$SRC")
+  # 動いているデータベースのフォルダはコピーしない（ダンプで守る）。24＝コピー中に消えたファイルがあった、は失敗にしない
+  rsync -aH --delete --exclude=/immich/postgres/ --link-dest="$DEST/latest/$NAME" "$SRC/" "$DEST/$TODAY/$NAME/" || [ $? -eq 24 ]
+done
+ln -sfn "$DEST/$TODAY" "$DEST/latest"
+
+# 3. 古い世代を消す（日付の名前で並べ、新しい $KEEP 個だけ残す）
+ls -1d "$DEST"/20??-??-?? | head -n -"$KEEP" | xargs -r rm -rf
+echo "backup finished: $DEST/$TODAY"
 ```
 
-スクリプトの中身は、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/)に載せています。`SRC` を `/srv/docker/` に変えて使ってください。外付けHDDがつながっていない日や、元のフォルダが空の日は、自動で中止します。
+データベースは、動いている間のファイルをそのままコピーすると、書き込みの途中の状態が保存されて戻せないことがあります。そのため、**先にダンプ（中身の書き出し）を取り、そのファイルをほかのデータと一緒にコピー**します。ダンプのコマンドはImmichの公式の手順と同じもので、データベース名とユーザー名を変えている場合は `immich` と `postgres` を直してください。Immich以外のデータベースを使うサービスは、そのサービスの公式の手順でダンプを取る行を足すか、コピーの間だけ `docker compose stop` で止めます。Immichのデータベースのフォルダ（`/srv/docker/immich/postgres`）はコピー対象から外し、ダンプで守ります。場所を変えている場合は `--exclude` も直してください。
 
-`rsync -a --delete 元/ 先/` の1行だけで済ませるのは避けてください。元とそっくり同じにそろえる「同期」なので、**元で誤って消したファイルが、次の実行でコピー先からも消えます**。
+次に、実行できるようにして、**一度手で動かして確かめます**。
 
-もう1つの注意は、**動いているデータベースのファイルを、そのままコピーしない**ことです。書き込みの途中の状態が保存され、戻せないことがあります。コピーの前にコンテナを止める（`docker compose stop`）か、データベースの書き出し（ダンプ）を取ってから、そのファイルをコピーします。
+```bash
+sudo chmod +x /usr/local/bin/backup-all.sh
+sudo /usr/local/bin/backup-all.sh
+# 今日の日付のフォルダに、守りたいフォルダとダンプがあるかを見る
+ls /mnt/usb-backup/latest/
+ls -lh /mnt/usb-backup/latest/docker/dumps/
+```
+
+`backup finished` と表示され、フォルダとダンプのファイルが見えれば成功です。初回は `latest` がないという `--link-dest` の警告が出ますが、問題ありません。エラーで止まった場合は、表示された理由（HDDがつながっていない、フォルダが空など）を直してから、もう一度動かします。
+
+確かめられたら、毎日動くように登録します。`/var/log` に書き込むため、**sudo を付けて root の予定表に登録**します。
+
+```bash
+sudo crontab -e
+```
+
+開いた画面の最後に、次の1行を足して保存します（毎日 4:00 に実行し、結果をログに残す）。
+
+```
+0 4 * * * /usr/local/bin/backup-all.sh >> /var/log/backup-all.log 2>&1
+```
+
+翌日に `sudo tail /var/log/backup-all.log` で `backup finished` が出ているかを確かめてください。crontab に直接コマンドを書く場合は、`%` を `\%` と書く必要があります（上の例のようにスクリプトの中に書けば、そのままで動きます）。
+
+**戻すとき**は、戻すサービスのコンテナをすべて止めてから、戻したい日付のフォルダから元の場所へコピーします。
+
+```bash
+cd /srv/docker/immich && docker compose stop     # 例：Immich。ほかのサービスも同じように止める
+sudo rsync -aH /mnt/usb-backup/2027-01-10/docker/ /srv/docker/   # 日付は戻したい日に変える
+# SOURCES に /mnt/photos を足した場合は、写真も戻す
+sudo rsync -aH /mnt/usb-backup/2027-01-10/photos/ /mnt/photos/
+```
+
+データベースは、ファイルを戻すだけでは元に戻りません。ダンプから戻す手順は、サービスごとの公式の手順に従います。Immichは[Immichの構築ガイド](/articles/immich-selfhosted-google-photos-alternative-guide/)の戻し方の手順3（データベースを戻す部分）だけを使い、ダンプの場所は `2027-01-10/docker/dumps/immich-db.sql.gz` に読み替えます。写真と `/srv/docker` を上のコマンドで戻したあとに、データベースを戻します。**設定したら一度、本番とは別のマシン（または使い捨ての仮想マシン）で戻せるかを試しておく**と安心です。
+
+`rsync -a --delete 元/ 先/` の1行だけで済ませるのは避けてください。元とそっくり同じにそろえる「同期」なので、**元で誤って消したファイルが、次の実行でコピー先からも消えます**。上のスクリプトは日付ごとにフォルダを分けているので、30日以内なら消す前の状態に戻せます。
 
 「RAIDを組んでいるから安心」も誤解です。**RAIDはディスク故障には強いですが、誤って削除したファイルは同時に消えます。** 別の場所へのコピーが必要です。
 
