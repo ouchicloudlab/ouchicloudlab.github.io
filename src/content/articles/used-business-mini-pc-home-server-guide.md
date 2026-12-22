@@ -3,7 +3,7 @@ title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlex選�
 slug: used-business-mini-pc-home-server-guide
 description: 中古法人ミニPC（ThinkCentre/OptiPlex/EliteDesk）で自宅サーバーを組む選び方を解説。CPU世代・電気代・つまずきポイントまで実用目線で比較。
 date: 2026-09-14
-updated: 2026-12-20
+updated: 2026-12-23
 category: mini-pc
 type: comparison
 tags: [中古ミニPC, ThinkCentre, OptiPlex, 自宅サーバー, Proxmox]
@@ -55,10 +55,10 @@ products:
       rakuten: ""
   - name: HP ProDesk 400 G5 Mini
     price: "¥9,000前後"
-    spec: "Core i3-9100T相当〜i5混在 / DDR4 / M.2 SATA中心"
+    spec: "Core i3-9100T相当〜i5混在 / DDR4 / M.2 2280 NVMe（PCIe x4、HPの公式仕様）"
     rating: 3.8
     pros: ["価格帯が最も安い部類", "軽量サーバー用途なら十分な性能", "電源が小型で消費電力も低め"]
-    cons: ["CPU性能に余裕がなく仮想化多重運用は厳しい", "NVMe非対応個体が多い"]
+    cons: ["CPU性能に余裕がなく仮想化多重運用は厳しい", "HPの公式仕様のM.2はNVMe。M.2 SATAのSSDは公式資料に記載がないため選ばない"]
     affiliate:
       amazon: "search"
       rakuten: ""
@@ -107,7 +107,7 @@ Raspberry Piと比べるとx86アーキテクチャなのでUbuntu ServerやProx
 第8世代（Coffee Lake）以降のTシリーズ（末尾T、TDP 35W）が自宅サーバー用途では定番です。第6〜7世代はやや非力になりつつあり、仮想化を複数動かすなら第9世代以降を選ぶと余裕が出ます。
 
 **2. ストレージ拡張性（M.2の種類に注意）**
-「M.2スロットがある」と書かれていても、実は**SATA接続限定でNVMeが刺さらない個体**があります。OptiPlex 3060 MicroやProDesk 400 G5 Miniの一部モデルがこれに該当するため、購入前に型番＋「M.2 NVMe対応」で検索して確認するのが安全です。
+「M.2スロットがある」と書かれていても、実は**SATA接続限定でNVMeが刺さらない個体**があります。対応は機種ごとに違うため、購入前にメーカー公式の仕様書で、型番ごとのM.2の接続方式（NVMeかSATAか）を確認するのが安全です。なお、ProDesk 400 G5 Desktop Miniは、HPの公式仕様ではM.2（PCIe x4）のNVMeです。
 
 **3. メモリ規格とスロット数**
 DDR4のSO-DIMMが主流ですが、スロット数が1〜2しかない機種が多く、増設の上限が16GB〜32GB程度に収まることが多いです。仮想マシンを複数立てたい場合は32GB対応個体を選びましょう。
