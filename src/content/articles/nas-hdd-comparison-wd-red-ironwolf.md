@@ -3,7 +3,7 @@ title: NAS用HDDおすすめ比較2026 WD RedとIronWolfの違いと選び方
 slug: nas-hdd-comparison-wd-red-ironwolf
 description: 自宅サーバー・NAS向けHDDをWD Red PlusやSeagate IronWolfなど5製品で比較。CMR/SMRの違いや電気代試算、RAID構成の注意点まで解説。
 date: 2026-08-23
-updated: 2026-12-20
+updated: 2026-12-23
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -80,6 +80,14 @@ products:
       amazon: "B0DJCP4KM1"
       rakuten: ""
 ---
+
+先に結論です。価格は2026年11月28日に確認した目安で、セールなどで変わります。
+
+| 使い方 | 選ぶ物 |
+|---|---|
+| 1〜2ベイで、4TBを安く始めたい | [WD Red Plus 4TB](amazon:B0FY2N485X)（約29,990円。Amazon限定パッケージ） |
+| キャッシュの大きさや、NASでの状態監視を重視したい | [Seagate IronWolf 4TB](amazon:B0D8KTQBYS)（約34,980円。キャッシュ256MB、IronWolf Health Management に対応） |
+| 8TBを安く、7,200rpmで | [東芝 N300 8TB](amazon:B0DJCP4KM1)（約52,750円。今回の5製品で容量単価が最も安い） |
 
 ## 自宅サーバー・NASにはなぜ専用HDDが必要なのか
 
@@ -187,9 +195,9 @@ WD Red PlusとSeagate IronWolf（無印）、WD Red ProとIronWolf Proは、そ�
 
 ## 用途別の選び方
 
-- **1〜2ベイの個人用NAS、静音重視** → WD Red Plus / IronWolf（無印）の4TB前後
-- **4ベイ以上でDocker・仮想化・複数ユーザー利用** → WD Red Pro / IronWolf Proの7,200rpmクラス
-- **予算を抑えつつ7,200rpmの速度も欲しい** → 東芝 N300 8TB を候補に加える（今回の価格目安では8TBクラスで容量単価が最も安い）
+- **1〜2ベイの個人用NAS、静音重視** → 5,400rpmクラスが目安。迷ったら [WD Red Plus 4TB](amazon:B0FY2N485X)（今回の価格目安では IronWolf 4TB より5,000円前後安い。キャッシュを重視するなら [IronWolf 4TB](amazon:B0D8KTQBYS)）
+- **4ベイ以上でDocker・仮想化・複数ユーザー利用** → [IronWolf Pro 8TB](amazon:B0BGSCF18W)（7,200rpm。今回の価格目安では [WD Red Pro 8TB](amazon:B0FGY6YW5D) より2.5万円前後安い）
+- **予算を抑えつつ7,200rpmの速度も欲しい** → [東芝 N300 8TB](amazon:B0DJCP4KM1) を候補に加える（今回の価格目安では8TBクラスで容量単価が最も安い）
 - **バックアップ専用機（低頻度アクセス）** → 通常のPC用HDDでも致命的な問題は出にくいが、24時間稼働ならNAS用が無難
 
 <!-- AD -->
