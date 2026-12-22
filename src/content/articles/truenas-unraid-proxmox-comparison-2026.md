@@ -3,7 +3,7 @@ title: "TrueNAS・Unraid・Proxmox比較2026｜自宅サーバーOSの選び方�
 slug: truenas-unraid-proxmox-comparison-2026
 description: "TrueNAS・Unraid・Proxmox VEの違いを費用・用途・必要スペックで比較。NAS用途かVM/コンテナ用途かで選び方が変わる理由を具体的な数字で解説する。"
 date: 2026-10-19
-updated: 2026-11-27
+updated: 2026-12-23
 category: guide
 type: comparison
 tags: [TrueNAS, Unraid, Proxmox, 自宅サーバー, NAS]
@@ -88,7 +88,7 @@ chart:
 | やりたいこと | おすすめ | 理由 |
 |---|---|---|
 | 写真・動画のバックアップ先を安定運用したい | TrueNAS | ZFSのスナップショット・チェックサムでデータ破損を検知しやすい |
-| 手持ちの容量バラバラなHDDを使い切りたい | Unraid | パリティ方式で異容量HDDを1本から追加・拡張できる |
+| 手持ちの容量バラバラなHDDを使い切りたい | Unraid | 異容量のHDDを1本ずつ追加できる。故障に備えるパリティ用には、手持ちでいちばん大きいHDDと同じか、それより大きい1本を回す（その分の容量は保存に使えない） |
 | Jellyfin/Immichなど自宅サービスをDockerで量産したい | Unraid or TrueNAS Community Edition（旧SCALE） | どちらもCommunity Apps的な仕組みでワンクリック導入しやすい |
 | Windows VM・Linux VMを複数同時に動かしたい | Proxmox VE | KVMベースでVM・LXCを多数同時運用でき、クラスタ構成にも対応 |
 | 自宅の検証環境（ラボ）を本格的に作りたい | Proxmox VE | スナップショット・バックアップ・ネットワーク仮想化が一通り揃う |

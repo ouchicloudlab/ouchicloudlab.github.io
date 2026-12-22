@@ -3,7 +3,7 @@ title: 自宅NASおすすめ比較2026｜Synology・QNAP・自作の選び方
 slug: home-nas-comparison-2026-synology-qnap-diy
 description: 2026年版の自宅NAS比較。Synology・QNAPの完成品モデルと自作NASのメリット・デメリットを整理し、用途別に最適な1台を提案します。
 date: 2026-07-07
-updated: 2026-12-22
+updated: 2026-12-23
 category: nas
 type: comparison
 tags: [NAS, Synology, QNAP, 自作NAS, ホームサーバー]
@@ -225,7 +225,7 @@ NAS運用が初めての方は、UIの分かりやすさとコミュニティ情
 ## 用途別おすすめまとめ
 
 - **とにかく簡単に始めたい人** → Synology のエントリー2ベイモデル
-- **家族写真・動画のバックアップ拠点にしたい人** → Synology の上位モデル（スナップショット対応）
+- **家族写真・動画のバックアップ拠点にしたい人** → Synology（スナップショットだけなら、2ベイのDS223jもBtrfsで作れば対応。容量をあとから増やしたい・4台で組みたいなら4ベイのDS425+）
 - **Plex/Jellyfin サーバー兼NASとして使いたい人** → Intel CPU搭載の QNAP
 - **コストと自由度を両立させたい自作派** → ミニPC + TrueNAS SCALE / Unraid
 
