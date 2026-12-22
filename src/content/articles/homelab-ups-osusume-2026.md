@@ -3,7 +3,7 @@ title: 自宅サーバーのUPS（無停電電源）おすすめと選び方【2
 slug: homelab-ups-osusume-2026
 description: 24時間稼働の自宅サーバーやNASを停電・瞬電から守るUPSの選び方を解説。必要な容量（VA/W）の計算、常時商用給電と正弦波の違い、自動シャットダウン連携までまとめました。
 date: 2026-07-10
-updated: 2026-12-20
+updated: 2026-12-22
 category: network
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -244,9 +244,9 @@ UPSで見落とされがちなのがランニングコストです。**内蔵バ
 |---|---|
 | バッテリー寿命 | 2〜5年（設置環境の温度に大きく依存） |
 | 交換バッテリー価格（交換できる機種の場合） | 機種により異なる（例：オムロン BW55T 用の BWB55T は希望小売価格18,590円・税込） |
-| UPS自体の消費電力 | 常時商用給電方式で 3〜8W |
+| UPS自体の消費電力 | オムロンの公表値（無負荷・通常時）で BW55T は10W、BY50S は12W |
 
-**UPS自体も電気を消費する**点は覚えておいてください。5Wなら年間約1,358円（31円/kWh換算）です。
+**UPS自体も電気を消費する**点は覚えておいてください。オムロンの公表値では、無負荷の通常時で10〜12W（[BW55T](https://socialsolution.omron.com/jp/ja/products_service/ups/product/bw40-120t/bw40-120t_spec.html)・[BY50S](https://socialsolution.omron.com/jp/ja/products_service/ups/product/by35-120s/by35-120s_spec.html)）。10Wなら年間約2,720円（31円/kWh換算）です。
 
 寿命を延ばすコツは**温度管理**です。鉛蓄電池は高温で急速に劣化するため、直射日光の当たる場所や、機器の排気が直接当たる場所は避けてください。目安として、周囲温度が10℃上がると寿命はおよそ半分になると言われています。
 
