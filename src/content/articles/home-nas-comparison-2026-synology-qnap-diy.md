@@ -3,7 +3,7 @@ title: 自宅NASおすすめ比較2026｜Synology・QNAP・自作の選び方
 slug: home-nas-comparison-2026-synology-qnap-diy
 description: 2026年版の自宅NAS比較。Synology・QNAPの完成品モデルと自作NASのメリット・デメリットを整理し、用途別に最適な1台を提案します。
 date: 2026-07-07
-updated: 2026-12-21
+updated: 2026-12-22
 category: nas
 type: comparison
 tags: [NAS, Synology, QNAP, 自作NAS, ホームサーバー]
@@ -32,7 +32,7 @@ products:
       - Synologyのアプリ群がそのまま使え、運用の手間が少ない
     cons:
       - 本体だけで10万円を超え、HDD代が別に必要になる
-      - ハードウェアでの動画変換には対応していない
+      - 公式の仕様に、ハードウェアでの動画変換の記載が見当たらない
     affiliate:
       amazon: "B0FGPXFW1B"
       rakuten: ""
