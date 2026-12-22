@@ -20,6 +20,7 @@ products:
       - 同容量の汎用SSDより価格が高い
       - ピーク速度は汎用のGen4製品に及ばない
       - Synology DS425+の互換性リストには載っていない（2026年12月23日確認）
+      - メーカー公式ページは、新世代の「SANDISK NAS 800」を案内している（2026年12月23日確認）
     affiliate:
       amazon: "B09H1SCQFQ"
       rakuten: ""
