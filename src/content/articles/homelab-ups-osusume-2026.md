@@ -3,7 +3,7 @@ title: 自宅サーバーのUPS（無停電電源）おすすめと選び方【2
 slug: homelab-ups-osusume-2026
 description: 迷ったら交換用の電池があるオムロン BW55T。必要な容量の計算、正弦波と矩形波の違い、NASとの自動シャットダウンの対応表の見方までまとめました。
 date: 2026-07-10
-updated: 2026-12-23
+updated: 2026-12-24
 category: network
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -106,12 +106,14 @@ UPSは「大きな充電池付きの電源タップ」のようなもの。停�
 
 <!-- COMPARE -->
 
-| 機種 | 大きさ（幅×奥行×高さ） | 重さ | 電池の交換 | 給電できる時間（公式の目安） |
-|---|---|---|---|---|
-| APC BE425M-JP | 253.5×105×140.2mm | 2.95kg | できない | 商品ページで確認 |
-| CyberPower CPJ500 | 92×279.5×166.5mm | 4.1kg | 公式で確認できず | 150Wで約11分 |
-| オムロン BW55T | 90×291×165mm | 約4.5kg | できる（BWB55T） | 100Wで約22分、200Wで約8分 |
-| APC BR1000S-JP | 100×382×250mm | 11.3kg | できる | 商品ページで確認 |
+| 機種 | 給電できる時間（公式の目安） | 重さ／電池の交換 |
+|---|---|---|
+| APC BE425M-JP | 商品ページで確認 | 2.95kg／できない |
+| CyberPower CPJ500 | 150Wで<br>約11分 | 4.1kg／<br>公式で確認できず |
+| オムロン BW55T | 100Wで約22分、<br>200Wで約8分 | 約4.5kg／できる<br>(BWB55T) |
+| APC BR1000S-JP | 商品ページで確認 | 11.3kg／できる |
+
+大きさ（幅×奥行×高さ）は、BE425M-JPが253.5×105×140.2mm、CPJ500が92×279.5×166.5mm、BW55Tが90×291×165mm、BR1000S-JPが100×382×250mmです。
 
 2026年12月23日にメーカー公式のページで確認しました（[BW55Tの仕様](https://socialsolution.omron.com/jp/ja/products_service/ups/product/bw40-120t/bw40-120t_spec.html)と[データシート](https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/datasheet/DS-013F_BW_250612-S.pdf)、[CPJ500の仕様](https://www.cyberpower.com/jp/ja/product/sku/cpj500)、[APCの寸法の一覧](https://www.se.com/jp/ja/faqs/FAQ000240766/)）。
 

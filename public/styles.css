@@ -289,3 +289,19 @@ a:hover { text-decoration: underline; }
   .qp-row { grid-template-columns: 1fr; }
   .qp-cta { justify-content: flex-start; }
 }
+
+/* スマホ：本文の表を詰める（1列目の固定はそのまま） */
+@media (max-width: 600px) {
+  .article-body table:not(.compare-table) th,
+  .article-body table:not(.compare-table) td { min-width: 4em; padding: 6px 5px; font-size: .82rem; }
+}
+
+/* スマホ：比較一覧の部品は1製品ずつ縦に積む */
+@media (max-width: 600px) {
+  .compare-table { display: block; min-width: 0; }
+  .compare-table thead { display: none; }
+  .compare-table tbody, .compare-table tr, .compare-table td { display: block; }
+  .compare-table tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .compare-table td { border-bottom: 0; padding: 3px 12px; }
+  .compare-table td:nth-child(3):nth-last-child(3)::before { content: "編集部スコア "; }
+}
