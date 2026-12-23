@@ -1,7 +1,7 @@
 ---
 title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlex選び方2026
 slug: used-business-mini-pc-home-server-guide
-description: 中古法人ミニPC（ThinkCentre/OptiPlex/EliteDesk）で自宅サーバーを組む選び方を解説。CPU世代・電気代・つまずきポイントまで実用目線で比較。
+description: "中古法人ミニPCは第8世代以降の「T」付きCPUが定番。M.2がSATA限定の個体に注意。アイドル6〜8Wなら電気代は年約1,629〜2,173円の試算。6機種を比較します。"
 date: 2026-09-14
 updated: 2026-12-23
 category: mini-pc
@@ -87,6 +87,16 @@ chart:
       highlight: false
   caption: "アイドル消費電力が1〜2W違うだけでも、24時間365日稼働させる自宅サーバーでは年間の電気代に数百円単位の差が出ます。購入価格の安さだけでなく、稼働時の消費電力も比較材料に入れましょう。"
   note: "※各機種のアイドル消費電力はメーカー公開の省電力仕様や一般的なレビュー傾向をもとにした編集部試算値です。実測ではなく、個体・BIOS設定・接続機器によって変動します。電気代は31円/kWhで計算。"
+quickPicks:
+  - label: 軽い用途で安く
+    product: 6
+    reason: Pi-holeや軽いDocker向き。中古なのでCPUは個体で違い、OSは自分で用意する
+  - label: 仮想マシンを複数
+    product: 4
+    reason: 第9世代のCPUで、Proxmoxに余裕がある。中古なので状態は出品ごとに確認。OSは自分で用意する
+  - label: 動画サーバー
+    product: 1
+    reason: 軽い変換のJellyfinに向く。NVMeに対応する個体か、ACアダプタが付くかを確認。OSは自分で用意する
 ---
 
 ## 法人放出の中古ミニPCが自宅サーバーに向いている理由

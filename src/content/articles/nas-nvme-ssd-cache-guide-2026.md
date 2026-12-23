@@ -107,7 +107,7 @@ NASのSSDキャッシュには大きく分けて2種類があります。
 
 
 <figure class="figure">
-<svg viewBox="0 0 720 300" role="img" aria-labelledby="ch-t ch-d" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 308" role="img" aria-labelledby="ch-t ch-d" xmlns="http://www.w3.org/2000/svg">
   <title id="ch-t">NASのSSDキャッシュがヒットするときとしないとき</title>
   <desc id="ch-d">最近読んだデータはSSDから即座に返るが、キャッシュに載っていないデータはHDDまで取りに行く。毎回違う大きなファイルを読む使い方ではキャッシュはほとんど効かない。</desc>
   <g font-family="sans-serif">

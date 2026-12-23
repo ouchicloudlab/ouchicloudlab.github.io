@@ -82,6 +82,19 @@ chart:
       highlight: false
   caption: "使える容量を8TBにしたいとき、HDD代だけなら4TB×3台のほうが約1.6万円安くなります。しかし4ベイのNASが必要になるため、本体まで含めると8TB×2台のほうが約5.9万円安い計算です。2ベイはSynology DS223j（約33,000円）、4ベイはDS425+（約108,000円）、4TBはWD Red Plus（29,990円）、8TBは東芝 N300（52,750円）で計算しています。4TB×3台はRAID5、ほかはRAID1です。"
   note: "※2026年11月28日時点のAmazon.co.jpの価格目安による試算"
+quickPicks:
+  - label: 5年後も3.2TBまで
+    product: 1
+    reason: 4TBを2台（RAID1）で足りる。NASの互換性リストを先に確認する
+  - label: 6.4TBまでを安く
+    product: 3
+    reason: 8TBを2台（RAID1）。保証の条件は販売店で違い、消費電力の公表値は確認できていない
+  - label: 8TBで保証を長く
+    product: 4
+    reason: 保証5年。7,200rpmなので、4TBの5,400rpmより電力と音は大きめ
+  - label: 6.4TBを超える
+    name: 12TB以上か、4ベイのNAS
+    reason: 8TBを2台のRAID1では足りなくなる計算。この記事の4製品は選ばない
 ---
 
 ## 結論：5年後の使用量が3.2TBを超えそうなら8TB

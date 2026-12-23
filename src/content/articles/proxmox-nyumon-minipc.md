@@ -3,7 +3,7 @@ title: Proxmox入門｜ミニPC1台で始める自宅仮想化のはじめ方【
 slug: proxmox-nyumon-minipc
 description: 自宅サーバーの定番、無料の仮想化基盤Proxmox VEをミニPC1台で始める手順を初心者向けに解説。インストールから最初のVM・LXCコンテナ作成、バックアップまで、つまずきやすい点も含めて紹介します。
 date: 2026-07-09
-updated: 2026-12-20
+updated: 2026-12-23
 category: guide
 type: guide
 tags: [Proxmox, 仮想化, homelab, ミニPC, 入門]
@@ -52,6 +52,16 @@ products:
     affiliate:
       amazon: "B0H3TRTCF5"
       rakuten: ""
+quickPicks:
+  - label: 少しでも安く
+    product: 2
+    reason: LXCコンテナ中心で始める人向けの16GB機。メモリは16GBより増やせない
+  - label: 新しめのCPU
+    product: 1
+    reason: N150の16GB機。メモリは16GBより増やせず、VMを何台も動かすには向かない
+  - label: VMを何台も並べる
+    product: 3
+    reason: 32GB以上のメモリを積める10GbE機。メモリとSSDは別売りで、総額は大きく上がる
 ---
 
 自宅サーバーを本格的に楽しむなら、避けて通れないのが **仮想化** です。1台のミニPCの中に、複数の仮想マシン（VM）や軽量コンテナ（LXC）を同居させ、「NAS用」「メディアサーバー用」「実験用」と役割を分けて動かせます。
@@ -295,7 +305,7 @@ cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 
 `cpupower frequency-set` の設定は再起動で元に戻るため、恒久化したい場合は `crontab -e` に `@reboot /usr/bin/cpupower frequency-set -g powersave` を追記するなどの方法で起動時に実行させます。CPUとドライバ（intel_pstate / amd-pstate など）の組み合わせによって選べるgovernorや効果は異なるため、変更前後の消費電力をワットチェッカーで確認すると確実です。
 
-あわせてBIOSでC-Stateを有効にしてください。詳しくは [アイドル10W以下の省電力ミニPC5選](/articles/low-power-mini-pc-idle-under-10w-home-server/) の設定編にまとめています。
+あわせてBIOSでC-Stateを有効にしてください。詳しくは [アイドル10W以下の省電力ミニPC4選](/articles/low-power-mini-pc-idle-under-10w-home-server/) の設定編にまとめています。
 
 ## そのほかつまずきやすいポイント
 

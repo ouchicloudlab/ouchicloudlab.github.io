@@ -248,3 +248,34 @@ a:hover { text-decoration: underline; }
 /* 景品表示法（ステマ規制）対応のPR表記 */
 .pr-note { display: inline-block; margin: 8px 0 4px; padding: 2px 8px; font-size: .82rem; color: var(--muted); border: 1px solid currentColor; border-radius: 4px; }
 .ad-label { display: block; font-size: .72rem; color: var(--muted); margin-bottom: 4px; }
+
+/* 小さめボタン・枠だけのボタン */
+.btn-sm { padding: 7px 12px; font-size: .84rem; }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); }
+
+/* 結論ボックス */
+.quick-picks {
+  margin: 8px 0 32px; padding: 18px 18px 12px; border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(79, 209, 197, .12), rgba(99, 179, 237, .06));
+  border: 1px solid rgba(79, 209, 197, .45);
+}
+.qp-title { margin: 0 0 12px !important; font-weight: 800; font-size: 1.05rem; color: var(--accent); }
+.qp-list { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: 10px; }
+.qp-row {
+  display: grid; grid-template-columns: 8.5em 1fr auto; gap: 6px 14px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 0 !important;
+}
+.qp-label {
+  justify-self: start; background: var(--accent); color: #0b0e12; font-weight: 800;
+  font-size: .78rem; padding: 3px 10px; border-radius: 999px; line-height: 1.6;
+}
+.qp-main { display: flex; flex-direction: column; min-width: 0; }
+.qp-name { font-size: 1rem; background: none !important; }
+.qp-reason { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.qp-cta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.qp-foot { margin: 10px 0 0 !important; color: var(--muted); font-size: .8rem; }
+@media (max-width: 640px) {
+  .qp-row { grid-template-columns: 1fr; }
+  .qp-cta { justify-content: flex-start; }
+}

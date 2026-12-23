@@ -63,6 +63,19 @@ products:
       - メーカー保証とサポートは完成品NASより弱い
     affiliate:
       rakuten: ""
+quickPicks:
+  - label: はじめての1台
+    product: 1
+    reason: 設定を進めやすい2ベイ。HDDは別売り。動画の変換のような重い処理は苦手
+  - label: 4台まで増やしたい
+    product: 2
+    reason: 4ベイで、あとから容量を増やせる。HDDは別売り
+  - label: 動画を変換して見る
+    product: 3
+    reason: Intel CPUで、PlexやJellyfinに向く。HDDは別売り。管理画面はSynologyより慣れが要る
+  - label: 自作したい
+    product: 4
+    reason: 構成を自由に決められる。構築も故障の対応も自分で行う人向け
 ---
 
 ## はじめに：2026年の自宅NAS選びで悩むポイント
@@ -261,7 +274,7 @@ NAS運用が初めての方は、UIの分かりやすさとコミュニティ情
 - **RAIDはバックアップではない**。3-2-1ルールで別媒体・別の場所へコピーする
 - RAID1では実効容量が半分になる。購入前に計算する
 - HDDは CMR 方式のNAS用モデルを選ぶ。SMRはRAID再構築で問題になる
-- HDD4台で年間8,000円前後の電気代がかかる
+- HDD4台で年間5,400〜8,700円の電気代がかかる
 
 初めての方はSynologyから入り、運用に慣れてきたら自作NASへ、という流れは王道です。自作を検討する場合の母艦選びは [自宅サーバー向けミニPCおすすめ5選](/articles/mini-pc-osusume-2026/) を参考にしてください。
 

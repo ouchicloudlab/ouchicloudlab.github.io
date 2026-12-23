@@ -3,7 +3,7 @@ title: アイドル10W前後を狙える省電力ミニPC4選｜おうちサー�
 slug: low-power-mini-pc-idle-under-10w-home-server
 description: 24時間稼働のおうちサーバー向けに、アイドル時消費電力10W前後を狙える省電力ミニPCを4機種厳選。電気代シミュレーションと選び方も解説。
 date: 2026-07-13
-updated: 2026-12-17
+updated: 2026-12-23
 category: mini-pc
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -66,6 +66,19 @@ products:
     affiliate:
       amazon: "B0GS9DDK59"
       rakuten: ""
+quickPicks:
+  - label: 電力をいちばん小さく
+    product: 1
+    reason: 第三者レビューの目安でアイドル3〜4W前後。電源・ケースなどは別に必要で、動かないDockerイメージもある
+  - label: 買ってすぐ使う
+    product: 3
+    reason: 16GBメモリと512GB SSD付きのN100機。第三者の測定でアイドル約6〜9W
+  - label: 静かなNASを組む
+    product: 2
+    reason: NVMeのSSDを4枚積める。データ用のSSDは別に必要で、メモリは増やせない
+  - label: 保証を重視
+    product: 4
+    reason: 3年保証。メーカー公称でアイドル6W・負荷時15W。有線LANは1GbEまで
 ---
 
 ## はじめに：おうちサーバーこそ「アイドル電力」が重要
@@ -108,6 +121,15 @@ Jellyfin、Home Assistant、Pi-hole、自宅NASなど、24時間365日稼働さ�
 ## 比較早見表
 
 <!-- COMPARE -->
+
+| 機種 | アイドル電力の目安 | 年間の電気代 | 出どころ | 条件 |
+|---|---|---|---|---|
+| Raspberry Pi 5（8GB） | 3.0〜3.6W | 約815〜978円 | 第三者の実測（[CNX Software](https://www.cnx-software.com/2023/11/05/raspberry-pi-5-review-raspberry-pi-os-bookworm-benchmarks-power-consumption/)） | 壁の電力計、Raspberry Pi OS、公式クーラー。3.0Wは無線LANのみ、3.6Wは有線LAN・キーボード・マウス・画面あり |
+| Nest Disk（N150） | 約11W | 約2,987円 | 第三者レビュー（[Tao of Mac](https://taoofmac.com/space/reviews/2026/01/25/2000)） | 測り方の記載なし。OpenMediaVault、12GB、試用はSSD1枚 |
+| Beelink Mini S12 Pro（N100） | 約6〜9W | 約1,548〜2,390円 | 第三者の実測（[Notebookcheck](https://www.notebookcheck.net/Intel-N100-performance-debut-Beelink-Mini-S12-Pro-mini-PC-review.758950.0.html)、[個人の検証](https://windgate.net/beelink-s12-pro-intel-n100-powersave-optimization/)） | 8.8WはWindows 11・16GB・512GB。5.7WはUbuntu Serverで省電力の調整後 |
+| GEEKOM Air12 Lite（N95） | 約6W | 約1,630円 | [メーカー公称](https://www.geekom.ca/geekom-mini-air12-lite-mini-pc/) | 条件の記載なし（負荷時は15W） |
+
+Nest Disk は、SSDを4枚積むと11Wより増えると考えてください。測った構成はSSD1枚です。年間の電気代は「W × 24 × 365 ÷ 1000 × 31円」で計算しています。OS、つないだ機器、設定で数Wは変わります。
 
 
 <figure class="figure">
@@ -248,4 +270,4 @@ sudo hdparm -S 240 /dev/sda
 
 ---
 
-*※消費電力は各メーカーの公開仕様および一般的な構成での目安であり、当サイトが測定した値ではありません。電気代は電力量料金31円/kWhでの試算です。設定変更は自己責任で、必ずバックアップを取得のうえ実施してください。*
+*※消費電力はメーカー公称値と第三者レビューの値（出どころは比較表の下の表）であり、当サイトが測定した値ではありません。電気代は電力量料金31円/kWhでの試算です。設定変更は自己責任で、必ずバックアップを取得のうえ実施してください。*

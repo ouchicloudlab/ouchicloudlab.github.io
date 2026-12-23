@@ -122,6 +122,16 @@ chart:
       highlight: false
   caption: "3-2-1ルールを満たす最小の機材費は、外付けHDD 4TBと持ち出し用ポータブルHDD 5TBを組み合わせたBの約6.8万円です。Aより約3.5万円高いだけで、火災・盗難・落雷といった「家ごと失う事故」にも備えられます。2台目NASを実家に置くFは安く見えますが、コピーが2つしかなく、3-2-1を満たすには外付けHDDを足して約96,100円になります。"
   note: "※2026年11月28日時点のAmazon.co.jpの価格目安を合計した試算。NAS本体と内蔵HDDは含まない。"
+quickPicks:
+  - label: 家の中に1台
+    product: 1
+    reason: 必要な容量が約3.6TBまでの人向け。メーカーの対応表はWindowsとMacだけなので、NASの互換性リストを先に確認
+  - label: 3.6TBを超える
+    product: 2
+    reason: 家の中に置く8TB。NASで使うなら、最初に初期化が必要（中身は消える）
+  - label: 家の外に1台
+    product: 3
+    reason: 上のどちらかと組み合わせると、3-2-1になる。使用量4TB前後まで。紛失に備えて暗号化する
 ---
 
 ## 「RAIDを組んだから安心」が一番危ない
@@ -223,6 +233,8 @@ RAIDは「止まらないための仕組み」、バックアップは「戻す�
 
 外付けHDDは「NASの横につなぎっぱなしにする据え置き型」と「持ち出してローテーションするポータブル型」で役割が分かれます。据え置き型は容量単価の安さを、ポータブル型はUSBバスパワーで動き持ち運べることを優先して選びます。2台目のNASやNAS本体のディスクには、24時間稼働を前提にしたCMR方式のNAS向けHDDを使います。
 
+HD-LE4U3-BBは、[Synologyの互換性リスト](https://www.synology.com/en-us/compatibility?search_by=category&category=usb_3_0_storage_devices)に載っていません（2026年12月23日確認）。Synologyのヘルプでは、NTFSやext4の外付けドライブをHyper Backupの保存先にできますが、この機種の動作が確認されているわけではありません。確かさを優先するなら、リストに載っている機種を選んでください。
+
 <!-- COMPARE -->
 
 <!-- PRODUCTS -->
@@ -267,6 +279,8 @@ Hyper Backup の保存先には、元のファイルがそのままの形では�
 ### Linux（自作NAS・ミニPC）：rsync＋cron で世代管理
 
 UbuntuやDebianで組んだ自作NAS・ミニPCなら、`rsync` の `--link-dest` オプションを使うと、変更のないファイルをハードリンクで共有しながら日付ごとの世代を残せます（TrueNASやUnraidは /etc の手動編集が再起動で消えるため、TrueNASならGUIのRsync TasksとCron Jobs、Unraidならプラグインでの設定が前提になります）。変更のないファイルは容量をほとんど消費しないため、外付けHDDでも数十世代を持てます。
+
+バッファローのHD-LE4U3-BBはLinuxが対応機種に入っていません。使う場合は自分で確かめる前提で、下の手順のとおりext4で初期化します（中身はすべて消えます）。
 
 まず外付けHDDを決まった場所に自動でマウントします。`lsblk -f` でUUIDを確認し、`/etc/fstab` に追記します。
 

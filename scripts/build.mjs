@@ -18,6 +18,7 @@ import {
   absUrl,
   contactBlock,
   chartFigure,
+  quickPicksBox,
 } from "../src/lib/templates.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -117,6 +118,15 @@ function renderArticleBody(article) {
     .replace(/<!--\s*COMPARE\s*-->/g, `\n${tableHtml}\n`)
     .replace(/<!--\s*AD\s*-->/g, `\n${adSlot("inArticle")}\n`)
     .replace(/<!--\s*FIGURE\s*-->/g, `\n${chartFigure(article.chart)}\n`);
+
+  // 結論ボックス（置き場所の指定がなければ本文の先頭）。こうぐラボと同じ処理
+  if (article.quickPicks) {
+    const cards = /<!--\s*PRODUCTS\s*-->/.test(article.markdown) && (article.products || []).length > 0;
+    const box = `\n${compact(quickPicksBox(article.quickPicks, article.products, { cards }))}\n`;
+    md = /<!--\s*QUICKPICKS\s*-->/.test(md)
+      ? md.replace(/<!--\s*QUICKPICKS\s*-->/g, box)
+      : box + "\n" + md;
+  }
 
   // 本文中の商品リンク [商品名](amazon:ASIN)
   md = md.replace(/\[([^\]\n]+)\]\(amazon:([A-Z0-9]{10})\)/g, (m, text, asin) => amazonTextLink(text, asin));

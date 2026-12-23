@@ -50,6 +50,62 @@ export function amazonTextLink(text, asin) {
   return `<a href="${esc(amazonUrl(asin))}" rel="${affiliate.rel}" target="_blank">${esc(text)}（Amazon）</a>`;
 }
 
+// ---- 結論ボックス（こうぐラボから移植。2026-12-23）----------------------
+function findProduct(products = [], ref) {
+  if (ref == null || ref === "") return { p: null, rank: null };
+  if (typeof ref === "number") {
+    const p = products[ref - 1];
+    return { p: p || null, rank: p ? ref : null };
+  }
+  const i = products.findIndex((x) => x.name === ref);
+  return i >= 0 ? { p: products[i], rank: i + 1 } : { p: null, rank: null };
+}
+
+// 商品へのボタン（記事内の商品カードへのジャンプと、Amazon）
+// cards: 本文に商品カード（<!-- PRODUCTS -->）があるか。ない記事では飛び先がないので「詳しく見る」を出さない。
+function productButtons(p, rank, { small = false, cards = true } = {}) {
+  const out = [];
+  const cls = small ? " btn-sm" : "";
+  if (rank && cards) out.push(`<a class="btn btn-ghost${cls}" href="#p-${rank}">詳しく見る</a>`);
+  const amazon = p ? amazonUrl(p.affiliate?.amazon, p.name) : null;
+  if (amazon) {
+    const label = isAmazonSearchFallback(p.affiliate?.amazon) ? "Amazonで検索" : "Amazonで見る";
+    out.push(`<a class="btn btn-amazon${cls}" href="${esc(amazon)}" rel="${affiliate.rel}" target="_blank">${label}</a>`);
+  }
+  return out.join("");
+}
+
+// ---- 結論ボックス -----------------------------------------------------
+// 記事の冒頭に「急ぐ人はこれ」を3行前後で示す。長文を読まなくても選べるように。
+//   quickPicks:
+//     - label: 迷ったらこれ        # 誰向けか（短く）
+//       product: 1                 # products の番号（1始まり）か商品名。省略可
+//       name: 表示名               # product を指定しない場合だけ
+//       reason: 選ぶ理由を1文で
+export function quickPicksBox(picks, products = [], { cards = true } = {}) {
+  if (!Array.isArray(picks) || picks.length === 0) return "";
+  const rows = picks
+    .map((q) => {
+      const { p, rank } = findProduct(products, q.product);
+      const name = q.name || p?.name || "";
+      return `<li class="qp-row">
+  <span class="qp-label">${esc(q.label || "")}</span>
+  <div class="qp-main">
+    <strong class="qp-name">${esc(name)}</strong>
+    ${q.reason ? `<span class="qp-reason">${esc(q.reason)}</span>` : ""}
+  </div>
+  <div class="qp-cta">${productButtons(p, rank, { small: true, cards })}</div>
+</li>`;
+    })
+    .join("\n");
+  return `<aside class="quick-picks" aria-label="この記事の結論">
+<p class="qp-title">⏱ 先に結論（忙しい人向け）</p>
+<ul class="qp-list">
+${rows}
+</ul>
+</aside>`;
+}
+
 function rakutenUrl(ref) {
   if (!ref) return null;
   return ref; // 楽天は生成URLをそのまま貼る運用

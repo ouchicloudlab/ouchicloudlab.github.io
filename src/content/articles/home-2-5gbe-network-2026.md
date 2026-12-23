@@ -3,7 +3,7 @@ title: 【2026年】家庭内LANを2.5GbE化する機材まとめ｜スイッチ
 slug: home-2-5gbe-network-2026
 description: 自宅サーバーやNASの転送を速くしたい人向けに、家庭内LANを2.5GbE化する最小構成をまとめました。必要なスイッチ・NIC・ケーブルと費用の目安、10GbEとの使い分けを解説します。
 date: 2026-07-11
-updated: 2026-12-20
+updated: 2026-12-23
 category: network
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -51,6 +51,16 @@ products:
     affiliate:
       amazon: "B0CMXLSHGG"
       rakuten: ""
+quickPicks:
+  - label: スイッチ・迷ったら
+    product: 1
+    reason: 5ポート全部が2.5GbEで、ファンがなく静か。速くするには、NASとPCの側も2.5GbEであることが必要
+  - label: スイッチ・国内メーカー
+    product: 2
+    reason: 日本語の窓口がある5ポート。NASとPCの側も2.5GbEであることが必要
+  - label: PCを2.5GbEにする
+    product: 3
+    reason: PCIeスロットに空きがあるデスクトップ用。ノートPCや小型ミニPCでは使えず、USBアダプタを選ぶ
 ---
 
 自宅サーバーやNASを使い始めると、次に気になるのが「ファイル転送が遅い」問題です。多くの家庭内LANは今も **1GbE（1Gbps）** が上限で、これは実効で毎秒約110MB前後。大容量の動画やバックアップを扱うと、ここが確実にボトルネックになります。
@@ -99,9 +109,9 @@ iperf3 -c 192.168.1.10
 
 
 <figure class="figure">
-<svg viewBox="0 0 720 330" role="img" aria-labelledby="g25-t g25-d" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 348" role="img" aria-labelledby="g25-t g25-d" xmlns="http://www.w3.org/2000/svg">
   <title id="g25-t">50GBのファイルを転送するのにかかる時間の比較</title>
-  <desc id="g25-d">1GbEでは約7分半、2.5GbEでは約3分、10GbEでは約45秒。ただしHDD1台の環境では約180MB/sが上限になり、2.5GbEを超えても短縮しない。</desc>
+  <desc id="g25-d">1GbEでは約7分半、2.5GbEでは約3分、10GbEでは約45秒。ただしHDD1台の環境では約180MB/s（速いHDDの例）が上限になり、2.5GbEを超えても短縮しない。</desc>
   <g font-family="sans-serif">
     <text x="12" y="20" font-size="13" fill="#4fd1c5">50GBの動画フォルダを丸ごとコピーしたときの所要時間（理論帯域からの試算）</text>
     <g font-size="11.5">
@@ -125,6 +135,7 @@ iperf3 -c 192.168.1.10
     <text x="12" y="286" font-size="11" fill="#9aa4b2">・1GbE → 2.5GbE は所要時間が半分以下になり、体感がはっきり変わる</text>
     <text x="12" y="306" font-size="11" fill="#9aa4b2">・受け側がHDD 1台なら、10GbEにしても2.5GbEとほぼ同じ時間で終わる（＝投資が無駄になる）</text>
     <text x="12" y="324" font-size="10" fill="#9aa4b2">※各規格の理論帯域に一般的なプロトコル効率を掛けた試算です。当サイトの測定値ではありません。</text>
+    <text x="12" y="341" font-size="10" fill="#9aa4b2">※HDD 1台の壁の約180MB/sは、速いHDDの例です。本文の150MB/s前後のHDDなら、さらに遅くなります。</text>
   </g>
 </svg>
 <figcaption>50GBの転送にかかる時間。1GbEから2.5GbEへの変更は効果が大きい一方、その先は受け側のストレージが先に上限を作ります。NASがHDD1台構成なら、10GbEに投資しても2.5GbEとほとんど差が出ません。</figcaption>

@@ -1,7 +1,7 @@
 ---
 title: Wi-Fi 7ルーターおすすめ5選2026｜自宅サーバー・NASは有線か無線か
 slug: wifi7-router-home-server-wired-wireless
-description: Wi-Fi 7ルーターに買い替えるべきかを、自宅サーバーやNASがある家の視点で解説。「10G対応」がWAN側だけのことが多い点をポート構成表で比べ、10GBのコピー時間の試算、有線と無線の使い分け、回線・予算別の選び方を5製品でまとめます。
+description: "NASや自宅サーバーは有線が基本。「10G対応」はインターネット側だけのことがあります。Wi-Fi 7ルーター5製品で、ルーター単体で宅内を1Gbps超にできるのはBE450とRT-BE92Uです。"
 date: 2026-11-28
 updated: 2026-12-23
 category: network
@@ -109,6 +109,19 @@ chart:
       highlight: false
   caption: "Wi-Fi 7の端末が近くにあれば有線1GbEより速く終わる計算ですが、NASがルーターの1Gbpsポートにつながっていれば、無線をいくら速くしても有線1GbEと同じ約80秒で頭打ちになります。壁を隔てた部屋では無線の実効速度が大きく落ち、有線との差は数倍に広がります。"
   note: "※10GB＝10,000MBとして理論帯域・仮定の実効速度から計算。Wi-Fiは規格値の50%などの仮定で、当サイトの測定値ではない。"
+quickPicks:
+  - label: 1ギガ回線で安く
+    product: 1
+    reason: NASも1GbEの家なら、これで足りる。LANは全ポート1Gbpsで、6GHz帯は使えない
+  - label: 10ギガ回線で1台だけ速く
+    product: 2
+    reason: NASかPCの1台を2.5Gbpsでつなげる。残りのLANは1Gbpsで、6GHz帯は使えない
+  - label: 速いLANを何台分も
+    product: 5
+    reason: 2.5GbpsのLANを複数台で使え、6GHz帯にも対応。今回の5製品で最も高い
+  - label: NASの転送が遅いだけ
+    name: ルーターは買い替えない
+    reason: 端末がWi-Fi 7に非対応なら、先に2.5GbEスイッチと機器側の2.5GbE化を考える
 ---
 
 ## Wi-Fi 7ルーター、自宅サーバーがある家では何を見るべきか

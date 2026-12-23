@@ -80,6 +80,16 @@ chart:
       highlight: false
   caption: "ミニPCのほうが安く見えますが、内蔵SSDは512GBで、外付けHDDはバックアップ用です。NASは4TBを2台に重ねて保存できます。容量も役割も違うので、金額だけでは比べられません。"
   note: "※2026年11月28日時点のAmazon.co.jpの価格目安による試算。電気代は含まない"
+quickPicks:
+  - label: しまうならNAS
+    product: 1
+    reason: 写真やファイルをまとめる人向け。HDDは別売り。メモリ1GBで、重いアプリや仮想マシンには向かない
+  - label: 動かすならミニPC
+    product: 3
+    reason: Dockerや仮想マシンを使う人向け。共有とバックアップは自分で設定する。3.5インチHDDは中に入らない
+  - label: NASに入れるHDD
+    product: 2
+    reason: 2台買ってRAID1にすると、使える容量は4TB分
 ---
 
 ## 結論：「しまう」ならNAS、「動かす」ならミニPC
@@ -160,7 +170,7 @@ sudo smbpasswd -a $USER
 
 RAID1は、ディスク1台の故障に備えるものです。間違えて消したファイルや、落雷・盗難からは守れません。どちらを選んでも、外付けHDDは最初の予算に入れておいてください。考え方は [NASバックアップの3-2-1ルール](/articles/nas-backup-3-2-1-rule-guide/) にまとめています。
 
-紹介した外付けHDDの[メーカーの対応機種](https://www.buffalo.jp/product/detail/hd-le4u3-bb.html)は、WindowsとMacです（2026年12月21日確認）。NASにつなぐ場合は、NASのメーカーの互換性リストも確かめてください。初期化すると中身はすべて消えるので、データを入れる前に済ませます。
+紹介した外付けHDDは、[メーカーの対応機種](https://www.buffalo.jp/product/detail/hd-le4u3-bb.html)がWindowsとMacだけで、[Synologyの互換性リスト](https://www.synology.com/en-us/compatibility?search_by=category&category=usb_3_0_storage_devices)にも載っていません（2026年12月23日確認）。NASやLinuxのミニPCにつなぐのは、自分で動作を確かめる前提の使い方です（Linuxではext4で初期化すると扱いやすく、中身はすべて消えます）。それが不安な人は、NASならSynologyのリストに載っている機種を選んでください。
 
 ## 電気代で比べる：差は年に3,000円ほどまで
 
