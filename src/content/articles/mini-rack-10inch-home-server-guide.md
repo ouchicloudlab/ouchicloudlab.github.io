@@ -3,7 +3,7 @@ title: 10インチミニラックで自宅サーバーを自作する方法ま�
 slug: mini-rack-10inch-home-server-guide
 description: 10インチミニラックの規格・選び方・自作手順を解説。19インチとの違い、必要なU数の計算方法、フレームのタイプ別の選び方、電気代の目安まで自宅サーバー構築に必要な情報をまとめました。
 date: 2026-09-21
-updated: 2026-11-27
+updated: 2026-12-23
 category: network
 type: guide
 tags: [10インチラック, ミニラック, 自宅サーバー, 自作, ホームラボ]
@@ -157,7 +157,8 @@ chart:
 
 ```
 # ドライブ温度の確認例（対象デバイスは環境に合わせて変更）
-smartctl -a /dev/sda | grep -i temperature
+# 先に sudo apt install smartmontools
+sudo smartctl -a /dev/sda | grep -i temperature
 ```
 
 温度が高止まりする場合は、ラック上部にUSBファンを1つ追加するだけでも改善することが多いです。

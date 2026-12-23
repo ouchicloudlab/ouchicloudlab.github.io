@@ -3,7 +3,7 @@ title: 自宅サーバー静音化ガイド2026｜寝室に置くファン交換
 slug: bedroom-server-noise-reduction-fan
 description: 自宅サーバーを寝室に置いても眠れる静音化の実践法。ファン交換の選び方、HDD振動対策、設置距離によるdB減衰の計算、つまずきポイントまで解説します。
 date: 2026-11-16
-updated: 2026-11-27
+updated: 2026-12-23
 category: guide
 type: guide
 tags: [静音化, ファン交換, 自宅サーバー, 騒音対策, NAS]
@@ -118,13 +118,14 @@ Linuxサーバーであれば、`lm-sensors`と`fancontrol`で温度に応じた
 # センサーとファン制御ユーティリティを導入
 sudo apt install lm-sensors fancontrol
 
-# センサーを検出（対話式。基本はyesで進めてOK）
+# センサーを検出（対話式。迷ったら Enter で既定の答えを選ぶ。全部 yes にしない）
 sudo sensors-detect
 
 # 現在の温度とファン回転数を確認
 sensors
 
 # 対話形式でファンカーブを作成
+# 調べる間、ファンが1つずつ数秒止まる。負荷の低いときに実行し、終わったら回っているか確かめる
 sudo pwmconfig
 ```
 
@@ -134,7 +135,8 @@ IPMI対応のサーバーボードであれば、BMCのWeb管理画面や`ipmito
 
 ```bash
 # ファンの回転数・状態を確認
-ipmitool sdr type fan
+sudo apt install ipmitool
+sudo ipmitool sdr type fan
 ```
 
 ファンモードの変更には、メーカー・機種ごとに異なるベンダー独自のOEMコマンド（`ipmitool raw ...`）が使われます。値は機種によってまったく意味が異なるため、ネット上のコマンド例をそのまま流用せず、必ずメーカーのマニュアルやサポート情報に従ってください。特に自動ファン制御を無効化して手動の固定回転にすると、負荷が上がっても回転数が上がらず冷却不足になり、サーマルスロットリングや故障の原因になります。

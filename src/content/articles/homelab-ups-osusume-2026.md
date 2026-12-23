@@ -230,17 +230,39 @@ USBケーブルでUPSと接続すれば、管理画面から設定できます�
 
 ```bash
 sudo apt install nut
-# 接続されているUPSを検出
+# 接続されているUPSを検出する（driver と port の値を控える）
 sudo nut-scanner -U
 ```
 
-検出結果を `/etc/nut/ups.conf` に記載し、`upsmon` の設定でシャットダウン条件を決めます。
+次の4つのファイルを `sudo nano` で編集します（UPSをつないだ1台だけで使う場合の例です）。
 
+`/etc/nut/nut.conf`（初期値の `none` のままだと起動しません）
+```ini
+MODE=standalone
 ```
-# /etc/nut/upsmon.conf の例
-# バッテリー残量が低下したら（LOWBATT）シャットダウンする
-MONITOR myups@localhost 1 upsmon ここにパスワード master
+
+`/etc/nut/ups.conf` の末尾（driver と port は検出結果に合わせる）
+```ini
+[myups]
+    driver = usbhid-ups
+    port = auto
 ```
+
+`/etc/nut/upsd.users` の末尾
+```ini
+[upsmon]
+    password = ここにパスワード
+    upsmon primary
+```
+
+`/etc/nut/upsmon.conf` に追加
+```
+MONITOR myups@localhost 1 upsmon ここにパスワード primary
+```
+
+保存したら `sudo reboot` で再起動し、`upsc myups@localhost` でバッテリー残量などが表示されることを確かめます。
+
+この設定では、停電してすぐではなく、UPSのバッテリー残量が少なくなったときにシャットダウンします。停電から何分後かで止めたい場合は、upssched の設定が別に必要です。
 
 設定後は必ず**テストしてください**。UPSのコンセントを実際に抜いて、想定どおりシャットダウンが始まるかを確認します。**設定したつもりで動いていなかった、というのが最も多い失敗**です。
 

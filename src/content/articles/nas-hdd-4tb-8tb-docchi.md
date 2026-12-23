@@ -283,6 +283,7 @@ HDDはディスクの内側ほど遅くなり、再構築中も普段の読み�
 **届いてすぐデータを入れる。** 初期不良を早めに見つけるため、データを入れる前に検査をしておくと安心です。Linuxなら `smartctl` の長時間テストが使えます。デバイス名は `lsblk` で確認してください。
 
 ```bash
+# 先に sudo apt install smartmontools
 # 長時間テストを開始（容量によっては半日以上かかる）
 sudo smartctl -t long /dev/sdX
 

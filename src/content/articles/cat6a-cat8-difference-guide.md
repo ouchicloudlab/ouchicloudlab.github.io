@@ -3,7 +3,7 @@ title: CAT6AとCAT8の違いを徹底比較｜自宅LAN配線で失敗しない�
 slug: cat6a-cat8-difference-guide
 description: 自宅のLAN配線でCAT6AとCAT8のどちらを選ぶべきか、速度・価格・施工のしやすさを比較。10GbE環境構築で失敗しないケーブル選びのポイントをまとめました。
 date: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-23
 category: network
 type: guide
 tags: [LANケーブル, CAT6A, CAT8, 自宅配線, 10GbE]
@@ -124,6 +124,7 @@ ethtool eth0 | grep Speed
 リンク速度は出ているのにファイル転送が遅い場合は、実効スループットを計測します。
 
 ```bash
+# iperf3 は両方の機器に入れる（Ubuntu: sudo apt install iperf3）
 # 計測用サーバー側
 iperf3 -s
 

@@ -3,7 +3,7 @@ title: Jellyfin vs Plex 徹底比較｜自宅メディアサーバー構築に�
 slug: jellyfin-vs-plex-comparison
 description: JellyfinとPlexの違いを機能・料金・使いやすさで比較。自宅サーバーで動画や音楽を家族と共有したい人向けに、最適な選び方を解説します。
 date: 2026-08-16
-updated: 2026-12-20
+updated: 2026-12-23
 category: guide
 type: comparison
 tags: [Jellyfin, Plex, メディアサーバー, 自宅サーバー, NAS]
@@ -211,7 +211,7 @@ Plex は、2025年4月の料金改定以降、外出先から自宅サーバー�
 - **再生がカクつく／止まる** → トランスコードが発生していないか確認。管理画面の再生情報で「Direct Play」か「Transcode」かが分かります
 - **ライブラリに出てこない** → ファイル名の規則を確認。前述の命名ルールを守る
 - **テレビのアプリで一部の動画だけ再生できない** → そのテレビが対応していないコーデック。ファイル側を変換しておくのが根本解決
-- **サーバーのCPUが張り付く** → ハードウェアアクセラレーションが有効になっていない可能性が高い
+- **サーバーのCPUが張り付く** → ハードウェアアクセラレーションが有効になっていない可能性が高い。Intelの内蔵GPUをDockerで使う場合は、compose に `devices`（`/dev/dri/renderD128:/dev/dri/renderD128`）と `group_add`（`getent group render | cut -d: -f3` で出る番号）を足したうえで、Jellyfinの管理画面でQSVかVA-APIを選ぶ（[公式の手順](https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/intel/)）
 
 ## よくある質問
 

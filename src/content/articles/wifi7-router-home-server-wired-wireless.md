@@ -257,6 +257,7 @@ ping -n 50 192.168.1.10
 ```
 
 ```bash
+# iperf3 は両方の機器に入れる（Ubuntu: sudo apt install iperf3）
 # ネットワーク単体の速度。サーバー側で iperf3 -s を起動しておく
 iperf3 -c 192.168.1.10 -t 20
 ```

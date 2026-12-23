@@ -180,7 +180,7 @@ apt update && apt full-upgrade -y
 
 Proxmox の最大の利点は、**VM/コンテナを丸ごとバックアップ・復元できる**ことです。ただし初期状態ではバックアップ先がローカルディスクのみで、本体が壊れたら一緒に失われます。
 
-「データセンター → ストレージ」で、NASや外付けディスクを **NFS** または **SMB/CIFS** で追加し、そこをバックアップ先に指定してください。世代を長く残したい場合は、[Proxmox Backup Serverの構築手順](/articles/proxmox-backup-server-home-setup/) も参考にしてください。
+「データセンター → ストレージ → 追加」で、NASは **NFS** または **SMB/CIFS**、本体につないだ外付けディスクは（Linux用にフォーマットしてマウントしたうえで）**ディレクトリ**として追加します。追加するときに「内容（Content）」で**バックアップ**を選ばないと、バックアップ先の候補に出ません。世代を長く残したい場合は、[Proxmox Backup Serverの構築手順](/articles/proxmox-backup-server-home-setup/) も参考にしてください。
 
 ### 3. 定期バックアップのスケジュールを組む
 

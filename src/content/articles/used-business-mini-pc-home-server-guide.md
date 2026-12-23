@@ -186,7 +186,7 @@ Micro/Tinyサイズの筐体は外部ACアダプタ方式がほとんどです�
 中古法人ミニPCは、UEFIブートやSecure Bootが有効な設定のまま流通している個体もあります。Proxmox VEをインストールする場合の基本手順は次の通りです。
 
 1. 画面・キーボード・USBメモリを用意してつなぎ、起動直後にBIOS設定画面を開き（Lenovo ThinkCentreはF1、Dell OptiPlexはF2、HP EliteDesk/ProDeskはF10が一般的）、ブート順をUSBメモリ優先に変更する。一時的にブートデバイスを選ぶだけなら、Lenovo・DellはF12、HPはF9のブートメニューも使える。Proxmox VEは8.1以降でSecure Bootに対応しているため必ずしも無効化は不要だが、古いISOを使う場合や起動できない場合はSecure Bootを無効にして試す
-2. Proxmox VEの公式ISOをUSBメモリに書き込み（`balenaEtcher`や`dd`コマンドを利用）
+2. Proxmox VEの公式ISOをUSBメモリに書き込む（`balenaEtcher`、Rufusなら「DDモード」、または`dd`コマンド）。USBメモリの中身は消える。`dd`は書き込み先を取り違えるとそのディスクが上書きされるため、`lsblk`で名前を確かめてから実行する
 3. インストール後、ネットワークブリッジ（vmbr0）の設定を確認
 4. 必要に応じてDockerを動かすLXCコンテナやVMを作成
 
@@ -204,6 +204,8 @@ services:
       TZ: "Asia/Tokyo"
       # Pi-hole v6 以降の管理画面パスワード
       FTLCONF_webserver_api_password: "your_password_here"
+      # Docker の標準（bridge）ネットワークで動かすときに必要
+      FTLCONF_dns_listeningMode: 'ALL'
     volumes:
       - "./etc-pihole:/etc/pihole"
     restart: unless-stopped

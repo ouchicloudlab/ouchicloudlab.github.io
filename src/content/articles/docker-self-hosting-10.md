@@ -108,6 +108,8 @@ products:
 <figcaption>導入順序と、そのときの累計メモリの目安。STEP 2 までなら2GB級の格安機でも動きますが、Immich や Jellyfin を足した時点で必要量が一気に跳ね上がります。「あとで写真バックアップもやりたい」なら、最初からメモリ16GBまで載る機種を選んでおくと買い直しになりません。</figcaption>
 </figure>
 
+以下の設定例を使うには、先に[Docker公式の手順](https://docs.docker.com/engine/install/)でDockerを入れます。サービスごとにフォルダを作り、中に `compose.yaml` という名前で保存して、そのフォルダで `sudo docker compose up -d` を実行します。
+
 ## 1. Pi-hole / AdGuard Home — ネットワーク全体の広告ブロック
 
 ### Pi-hole
@@ -130,6 +132,8 @@ services:
     environment:
       TZ: 'Asia/Tokyo'
       FTLCONF_webserver_api_password: 'ここに管理パスワード'
+      # Docker の標準（bridge）ネットワークで動かすときに必要
+      FTLCONF_dns_listeningMode: 'ALL'
     volumes:
       - ./etc-pihole:/etc/pihole
     restart: unless-stopped
@@ -140,8 +144,9 @@ services:
 **つまずきポイント**：Ubuntu 系のOSでは `systemd-resolved` のスタブリゾルバが53番ポートを掴んでいて、起動に失敗することがあります。`systemd-resolved` 自体を無効化する方法もよく紹介されますが、`/etc/resolv.conf` が `127.0.0.53` を向いたままだとサーバー自身の名前解決ができなくなり、`apt` やイメージの取得が失敗するといった副作用があります。53番ポートを空けるだけなら、スタブリゾルバだけを止める方法が安全です。
 
 ```bash
-# /etc/systemd/resolved.conf の [Resolve] セクションに DNSStubListener=no を設定
-sudo sed -i 's/^#\?DNSStubListener=.*/DNSStubListener=no/' /etc/systemd/resolved.conf
+# スタブリゾルバだけを止める設定ファイルを追加
+sudo mkdir -p /etc/systemd/resolved.conf.d
+printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/no-stub.conf
 
 # resolv.conf をスタブ経由でない実ファイルに向け直す
 sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
@@ -168,7 +173,7 @@ Pi-hole と同系統の広告ブロックDNSです。**設定がすべてGUIで�
 ```yaml
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:1
+    image: louislam/uptime-kuma:2
     container_name: uptime-kuma
     ports:
       - "3001:3001"
@@ -240,7 +245,7 @@ Plex との違いは [Jellyfin vs Plex 徹底比較](/articles/jellyfin-vs-plex-
 
 **難易度：中〜高／メモリ：1〜2GB**
 
-**注意点**：Docker版（Home Assistant Container）では、アドオン機能が使えません。アドオンを含むフル機能が欲しい場合は、専用OS版（Home Assistant OS）を仮想マシンとして動かす構成になります。Proxmox 上の VM として立てるのが定番です。「Dockerで入れたのにアドオンのタブが無い」というのは、この違いによるものです。必要な機材と費用の目安、Docker Composeでの始め方は [Home Assistantを自宅サーバーで始める方法](/articles/home-assistant-home-server-guide/) にまとめています。
+**注意点**：Docker版（Home Assistant Container）では、アドオン機能（2026年2月の版から呼び名は「アプリ」）が使えません。アドオンを含むフル機能が欲しい場合は、専用OS版（Home Assistant OS）を仮想マシンとして動かす構成になります。Proxmox 上の VM として立てるのが定番です。「Dockerで入れたのにアドオンのタブが無い」というのは、この違いによるものです。必要な機材と費用の目安、Docker Composeでの始め方は [Home Assistantを自宅サーバーで始める方法](/articles/home-assistant-home-server-guide/) にまとめています。
 
 ## 9. Ollama — ローカルでLLMを動かす
 
@@ -256,7 +261,7 @@ Plex との違いは [Jellyfin vs Plex 徹底比較](/articles/jellyfin-vs-plex-
 
 **難易度：中／メモリ：1〜2GB**
 
-日本語OCRを使うには、環境変数で言語データを指定します（`PAPERLESS_OCR_LANGUAGE: jpn`）。取り込み時のOCR処理はCPUを使うため、大量の書類を一度に投入すると省電力機ではしばらく張り付きます。
+日本語OCRを使うには、Docker版では言語データの追加と指定の2つが必要です（`PAPERLESS_OCR_LANGUAGES: jpn` と `PAPERLESS_OCR_LANGUAGE: jpn`）。取り込み時のOCR処理はCPUを使うため、大量の書類を一度に投入すると省電力機ではしばらく張り付きます。
 
 <!-- AD -->
 
@@ -293,7 +298,7 @@ Plex との違いは [Jellyfin vs Plex 徹底比較](/articles/jellyfin-vs-plex-
 必須ではありません。ミニPC1台にOSを直接入れて Docker だけ使う構成でも十分動きます。Proxmox を挟むメリットは、**環境を丸ごとスナップショットで戻せる**点と、Home Assistant OS のようなVM前提のソフトを同居させられる点です。詳しくは [Proxmox入門](/articles/proxmox-nyumon-minipc/) をご覧ください。
 
 **Q. コンテナは自動で更新される？**
-されません。放置するとセキュリティ更新が当たらないままになります。月1回 `docker compose pull && docker compose up -d` を実行する運用を決めておきましょう。自動更新ツールとして知られた Watchtower（containrrr）は、2025年12月に開発が終了しています。自動更新には**破壊的変更で壊れるリスク**もあるため、重要なサービスは手動更新をおすすめします。
+されません。放置するとセキュリティ更新が当たらないままになります。月1回 `sudo docker compose pull && sudo docker compose up -d` を実行する運用を決めておきましょう。自動更新ツールとして知られた Watchtower（containrrr）は、2025年12月に開発が終了しています。自動更新には**破壊的変更で壊れるリスク**もあるため、重要なサービスは手動更新をおすすめします。
 
 **Q. 全部入れたら電気代はどれくらい上がる？**
 アイドル10W級のミニPCで①〜⑧を常用した場合、負荷が上がって平均15W前後になることが多く、31円/kWh 換算で月あたりおよそ 335円です（15W × 24h × 30日 ÷ 1000 × 31円）。Ollama をGPUで常時使うと桁が変わるため、必要なときだけ起動する運用が現実的です。

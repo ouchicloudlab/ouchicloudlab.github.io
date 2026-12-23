@@ -217,7 +217,7 @@ PBS専用機以外のミニPCも検討したい場合は [自宅サーバー向�
 
 ### 1. PBSをインストールする
 
-Proxmox公式サイトから「Proxmox Backup Server」のISOイメージをダウンロードし、Rufus や balenaEtcher でUSBメモリに書き込みます。インストーラーの流れはProxmox VEとほぼ同じで、インストール先ディスク、タイムゾーン（Asia/Tokyo）、rootパスワード、固定IPアドレスを設定します。作業中は、ミニPCに画面とキーボードをつなぎます。
+Proxmox公式サイトから「Proxmox Backup Server」のISOイメージをダウンロードし、Rufus や balenaEtcher でUSBメモリに書き込みます（Rufusでは「DDモード」を選びます。USBメモリの中身は消えます）。インストーラーの流れはProxmox VEとほぼ同じで、インストール先ディスク、タイムゾーン（Asia/Tokyo）、rootパスワード、固定IPアドレスを設定します。作業中は、ミニPCに画面とキーボードをつなぎます。
 
 インストール先には内蔵SSDを選び、データ用のHDDはこの時点では触らないでおくと、後でデータストアとして扱いやすくなります。完了後、別のPCのブラウザから `https://（設定したIP）:8007` にアクセスします。Proxmox VEの8006番ではなく **8007番** である点に注意してください。ユーザー名 `root`、レルムは「Linux PAM」でログインします。
 
@@ -268,21 +268,25 @@ USB接続のHDD 1台でZFSを使うと、壊れたデータを検出はできて
 管理画面では「Administration → Storage / Disks → Directory → Create: Directory」でディスクとファイルシステムを選び、「Add as Datastore」にチェックを入れると、フォーマットとデータストア登録が一度に済みます。CLIで行う場合は次のとおりです。
 
 ```bash
-# 使えるディスクを確認（sdX は環境によって異なる）
+# 使えるディスクを確認する。型番と容量を見て、消してよい未使用のディスクか確かめる
 proxmox-backup-manager disk list
 
-# HDD 1台を xfs でフォーマットし、データストア store1 として登録（中身はすべて消える）
-proxmox-backup-manager disk fs create store1 --disk sdb --filesystem xfs --add-datastore true
+# 次の A・B・C は、どれか1つだけ。行頭の # を外し、sdX を上で確認した名前に置き換える
 
-# 内蔵HDD 2台で ZFS ミラーを作り、データストアとして登録する場合
-proxmox-backup-manager disk zpool create zpool1 --devices sdb,sdc --raidlevel mirror --add-datastore true
+# A) HDD 1台を xfs でフォーマットして store1 にする（中身はすべて消える）
+# proxmox-backup-manager disk fs create store1 --disk sdX --filesystem xfs --add-datastore true
 
-# すでにマウント済みのディレクトリをデータストアにする場合
-proxmox-backup-manager datastore create store2 /mnt/datastore/store2
+# B) 内蔵HDD 2台で ZFS ミラーにする（2台とも中身はすべて消える）
+# proxmox-backup-manager disk zpool create zpool1 --devices sdX,sdY --raidlevel mirror --add-datastore true
 
-# 登録を確認
+# C) すでにマウント済みのフォルダをデータストアにする
+# proxmox-backup-manager datastore create store2 /mnt/datastore/store2
+
+# 登録を確認する
 proxmox-backup-manager datastore list
 ```
+
+この後の手順は A の store1 の例です。B は zpool1、C は store2 に読み替えてください。
 
 ### 4. Proxmox VE用のユーザーを作る
 

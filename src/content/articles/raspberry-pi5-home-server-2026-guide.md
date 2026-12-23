@@ -120,7 +120,7 @@ Pi 5にはメモリ容量違いで複数モデルがあります。自宅サー�
 
 ## Docker Composeでの構成例
 
-Pi 5に64bit版のRaspberry Pi OSまたはUbuntu Serverを導入し、Dockerで複数サービスをまとめて動かす構成が定番です。以下はPi-hole(広告ブロック)の例です。自動更新ツールの Watchtower（containrrr）は2025年12月に開発が終了（GitHubでアーカイブ）したため、この例には入れていません。更新は、月1回ほど `docker compose pull && docker compose up -d` を手動で実行する運用がおすすめです。
+Pi 5に64bit版のRaspberry Pi OSまたはUbuntu Serverを導入し、Dockerで複数サービスをまとめて動かす構成が定番です。以下はPi-hole(広告ブロック)の例です。自動更新ツールの Watchtower（containrrr）は2025年12月に開発が終了（GitHubでアーカイブ）したため、この例には入れていません。更新は、月1回ほど `sudo docker compose pull && sudo docker compose up -d` を手動で実行する運用がおすすめです。
 
 ```yaml
 services:
@@ -131,6 +131,8 @@ services:
       TZ: "Asia/Tokyo"
       # Pi-hole v6 以降の管理画面パスワード（v5までの WEBPASSWORD は廃止）
       FTLCONF_webserver_api_password: "your_password_here"
+      # Docker の標準（bridge）ネットワークで動かすときに必要
+      FTLCONF_dns_listeningMode: 'ALL'
     ports:
       - "53:53/tcp"
       - "53:53/udp"
@@ -146,7 +148,7 @@ services:
 1. Raspberry Pi Imagerで64bit OSを書き込み、SSHを有効化
 2. `sudo apt update && sudo apt upgrade -y` で最新化
 3. `curl -fsSL https://get.docker.com | sh` でDocker導入
-4. 上記のような `docker-compose.yml` を作成し `docker compose up -d` で起動
+4. 上記のような `docker-compose.yml` を作成し `sudo docker compose up -d` で起動（`sudo` を省くには `sudo usermod -aG docker $USER` のあと一度ログアウトして入り直す。`docker` グループは管理者と同じ強さの権限になる）。Ubuntu Serverでは53番ポートが使用中で起動できないため、先に[Pi-hole公式の手順](https://docs.pi-hole.net/docker/tips-and-tricks/)で DNSStubListener を無効にする
 
 なお、Compose ファイル先頭の `version:` 指定は現行の Docker Compose では不要（指定すると警告が出る）なため、上の例では省いています。Pi-hole は v6 で設定方式が変わり、環境変数は `FTLCONF_` で始まる名前に統一されました。古い解説記事の `WEBPASSWORD` などはそのままでは効かない点に注意してください。
 

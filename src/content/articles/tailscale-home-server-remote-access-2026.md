@@ -3,7 +3,7 @@ title: Tailscaleで自宅サーバーに外部から安全にアクセスする�
 slug: tailscale-home-server-remote-access-2026
 description: ポート開放なしで自宅サーバーに外出先からアクセスできるTailscaleの導入手順を解説。仕組み・設定・注意点まで2026年最新情報でまとめる。
 date: 2026-08-03
-updated: 2026-12-20
+updated: 2026-12-23
 category: guide
 type: guide
 tags: [Tailscale, 自宅サーバー, VPN, リモートアクセス, セキュリティ]
@@ -135,7 +135,7 @@ echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale
 sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
 
 # 自宅LANのサブネットを広告する
-sudo tailscale up --advertise-routes=192.168.1.0/24
+sudo tailscale set --advertise-routes=192.168.1.0/24
 ```
 
 **管理コンソールでルートを承認する作業を忘れないでください。** コマンドを実行しただけでは有効になりません。Machines 一覧から該当マシンの「Subnet routes」を承認します。
@@ -147,7 +147,12 @@ sudo tailscale up --advertise-routes=192.168.1.0/24
 公衆Wi-Fi 利用時に、すべての通信を自宅経由にしたい場合は Exit Node を使います。
 
 ```bash
-sudo tailscale up --advertise-exit-node
+# Exit Node にもIPフォワーディングが必要（上のサブネットルーターで設定済みなら、最初の3行は不要）
+echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+
+sudo tailscale set --advertise-exit-node
 ```
 
 こちらも管理コンソールでの承認が必要です。ただし、**自宅回線の上り速度がそのまま体感速度の上限**になる点、そして自宅サーバーの通信量が増える点に注意してください。
@@ -177,6 +182,10 @@ sudo tailscale funnel --bg 8096
 ```
 
 **これはインターネット全体に公開されます。** 認証のないサービスを Funnel で公開すると、URLを知った誰でもアクセスできる状態になります。使う場合は、公開するサービスに必ず認証をかけてください。
+
+公開をやめるときは、次のコマンドで Funnel の設定を消します。
+
+`sudo tailscale funnel reset`
 
 ### ACL（アクセス制御）で権限を絞る
 

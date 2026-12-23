@@ -98,6 +98,7 @@ quickPicks:
 現状を数字で把握しておくと、投資すべき箇所が分かります。
 
 ```bash
+# iperf3 は両方の機器に入れる（Ubuntu: sudo apt install iperf3）
 # Linux/NAS間で iperf3 を使ってネットワーク速度だけを測る
 # 受信側
 iperf3 -s

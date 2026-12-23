@@ -3,7 +3,7 @@ title: 自宅10GbE化の完全ガイド2026｜スイッチ・NIC・ケーブル�
 slug: home-10gbe-network-guide
 description: 自宅を10GbE化するための基礎知識をまとめました。スイッチ・NIC・ケーブルの選び方から注意点、費用目安まで初心者向けに解説します。
 date: 2026-07-20
-updated: 2026-12-05
+updated: 2026-12-23
 category: network
 type: guide
 tags: [10GbE, ネットワーク, スイッチ, NIC, LANケーブル]
@@ -191,6 +191,7 @@ NAS本体に10GbEポートが標準搭載されているか、拡張カードス
 ### 1. まずネットワーク単体で測る
 
 ```bash
+# iperf3 は両方の機器に入れる（Ubuntu: sudo apt install iperf3）
 # 受信側
 iperf3 -s
 # 送信側

@@ -335,7 +335,11 @@ ls -1d "$DEST_ROOT"/20??-??-?? | head -n -"$KEEP" | xargs -r rm -rf
 ```bash
 sudo chmod +x /usr/local/bin/backup-usb.sh
 sudo crontab -e
-# 毎日 3:30 に実行し、結果をログに残す
+```
+
+開いた画面の最後に次の1行を足して保存します（毎日3:30に実行し、結果をログに残す）。
+
+```
 30 3 * * * /usr/local/bin/backup-usb.sh >> /var/log/backup-usb.log 2>&1
 ```
 
@@ -387,7 +391,18 @@ sudo crontab -e
 自作NASからクラウドへ送るなら、暗号化と世代管理を備えた `restic` や、さまざまなクラウドに対応した `rclone` が定番です。
 
 ```bash
-# restic でS3互換ストレージに暗号化バックアップする例（接続情報は環境変数で渡す）
+# restic を入れて、以下は root で実行する
+sudo apt install restic
+sudo -i
+
+# パスワードを1行書いたファイルを作る（root だけが読める）
+(umask 077; nano /root/.restic-pass)
+```
+
+パスワードを保存して nano を閉じたら、続けて次を実行します。
+
+```bash
+# S3互換ストレージに暗号化バックアップする例（接続情報は環境変数で渡す）
 export RESTIC_REPOSITORY="s3:https://エンドポイント/バケット名"
 export AWS_ACCESS_KEY_ID="アクセスキー"
 export AWS_SECRET_ACCESS_KEY="シークレットキー"

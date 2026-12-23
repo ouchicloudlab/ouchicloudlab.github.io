@@ -138,7 +138,7 @@ ZFSは「メモリを大量に使う」と言われがちだが、これは積�
 
 ## コンテナ運用の違いを設定例で見る
 
-3製品ともDockerコンテナを扱えるが、設定の“作法”が異なる。TrueNAS Community Edition（旧SCALE）とUnraidはGUIから`docker-compose`相当のYAMLを読み込む運用が一般的で、例えばJellyfinを立てる場合は次のような構成になる。
+3製品ともDockerコンテナを扱えるが、設定の“作法”が異なる。TrueNAS Community Edition（旧SCALE）は管理画面からComposeのYAMLを読み込める。Unraidは標準ではDocker Composeに対応しておらず、画面の入力欄でコンテナを作る。同じ内容をComposeで書くと、例えばJellyfinを立てる場合は次のような構成になる。
 
 ```yaml
 services:
@@ -159,7 +159,8 @@ services:
 # Proxmox VE上でLXCコンテナを作成する例（テンプレートは事前にダウンロード済みとする。テンプレート名はバージョンにより異なる）
 pct create 200 local:vztmpl/debian-12-standard_12.2-1_amd64.tar.zst \
   --hostname docker-host --cores 2 --memory 2048 \
-  --rootfs local-lvm:8 --net0 name=eth0,bridge=vmbr0,ip=dhcp
+  --rootfs local-lvm:8 --net0 name=eth0,bridge=vmbr0,ip=dhcp \
+  --unprivileged 1 --features nesting=1,keyctl=1
 pct start 200
 ```
 
