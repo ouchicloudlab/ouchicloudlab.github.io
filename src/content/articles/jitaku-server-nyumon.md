@@ -291,8 +291,11 @@ mkdir -p /srv/docker/dumps
 docker exec -t immich_postgres pg_dump --clean --if-exists --dbname=immich --username=postgres | gzip > /srv/docker/dumps/immich-db.sql.gz
 
 # 2. フォルダを日付ごとにコピーする（変わっていないファイルは前回分を共有して容量を節約）
-for SRC in $SOURCES; do
+for SRC in $SOURCES; do                # 空のフォルダがあれば、日付のフォルダを作る前に止める
   [ -n "$(ls -A "$SRC")" ] || { echo "$SRC is empty"; exit 1; }
+done
+mkdir -p "$DEST/$TODAY"   # rsync は途中のフォルダを作らないので、先に作る
+for SRC in $SOURCES; do
   NAME=$(basename "$SRC")
   # 動いているデータベースのフォルダはコピーしない（ダンプで守る）。24＝コピー中に消えたファイルがあった、は失敗にしない
   rsync -aH --delete --exclude=/immich/postgres/ --link-dest="$DEST/latest/$NAME" "$SRC/" "$DEST/$TODAY/$NAME/" || [ $? -eq 24 ]
@@ -303,6 +306,8 @@ ln -sfn "$DEST/$TODAY" "$DEST/latest"
 ls -1d "$DEST"/20??-??-?? | head -n -"$KEEP" | xargs -r rm -rf
 echo "backup finished: $DEST/$TODAY"
 ```
+
+2026年12月23日より前にこのスクリプトを保存した人は、「mkdir -p "$DEST/$TODAY"」の行を足してください。ないと、コピーが始まる前に止まります。
 
 データベースは、動いている間のファイルをそのままコピーすると、書き込みの途中の状態が保存されて戻せないことがあります。そのため、**先にダンプ（中身の書き出し）を取り、そのファイルをほかのデータと一緒にコピー**します。ダンプのコマンドはImmichの公式の手順と同じもので、データベース名とユーザー名を変えている場合は `immich` と `postgres` を直してください。Immich以外のデータベースを使うサービスは、そのサービスの公式の手順でダンプを取る行を足すか、コピーの間だけ `docker compose stop` で止めます。Immichのデータベースのフォルダ（`/srv/docker/immich/postgres`）はコピー対象から外し、ダンプで守ります。場所を変えている場合は `--exclude` も直してください。
 

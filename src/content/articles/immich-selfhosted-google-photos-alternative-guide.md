@@ -333,6 +333,7 @@ docker exec -t immich_postgres pg_dump --clean --if-exists --dbname=immich --use
 
 # 2. 設定とダンプ（app）、写真（photos）を、日付ごとのフォルダにコピーする
 #    動いているデータベースのフォルダ（postgres）は除く。24＝コピー中に消えたファイルがあった、は失敗にしない
+mkdir -p "$DEST/$TODAY"   # rsync は途中のフォルダを作らないので、先に作る
 rsync -aH --delete --exclude=/postgres/ --link-dest="$DEST/latest/app" "$APP/" "$DEST/$TODAY/app/" || [ $? -eq 24 ]
 rsync -aH --delete --link-dest="$DEST/latest/photos" "$PHOTOS/" "$DEST/$TODAY/photos/" || [ $? -eq 24 ]
 ln -sfn "$DEST/$TODAY" "$DEST/latest"
@@ -341,6 +342,8 @@ ln -sfn "$DEST/$TODAY" "$DEST/latest"
 ls -1d "$DEST"/20??-??-?? | head -n -"$KEEP" | xargs -r rm -rf
 echo "backup finished: $DEST/$TODAY"
 ```
+
+2026年12月23日より前にこのスクリプトを保存した人は、「mkdir -p "$DEST/$TODAY"」の行を足してください。ないと、コピーが始まる前に止まります。
 
 実行できるようにして、**一度手で動かして確かめます**。
 
