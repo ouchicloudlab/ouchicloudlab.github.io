@@ -3,7 +3,7 @@ title: NAS用HDDおすすめ比較2026 WD RedとIronWolfの違いと選び方
 slug: nas-hdd-comparison-wd-red-ironwolf
 description: 自宅サーバー・NAS向けHDDをWD Red PlusやSeagate IronWolfなど5製品で比較。CMR/SMRの違いや電気代試算、RAID構成の注意点まで解説。
 date: 2026-08-23
-updated: 2026-12-23
+updated: 2026-12-24
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -185,6 +185,8 @@ NAS用HDDを複数台使う場合、RAIDレベルによって実際に使える�
 | RAID 6 | 4台〜 | 2台故障まで耐える | 約8TB |
 
 自宅サーバーでは「RAID 5＋別筐体への定期バックアップ」あるいは「RAID 6で多少の余裕を持たせる」構成がよく選ばれます。RAIDはあくまで稼働継続性を高める仕組みであり、バックアップの代替にはならない点は繰り返し強調しておきたいところです。別筐体へのバックアップを外付けHDDや家の外のコピーでどう用意するかは、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/) を参照してください。
+
+写真の枚数から要る容量を出すには、[写真は何枚入る？（無料の計算ページ・同じ運営者）](https://keisan-kobo.github.io/tools/shashin-nanmai/)が使えます。
 
 ## 製品別レビュー
 

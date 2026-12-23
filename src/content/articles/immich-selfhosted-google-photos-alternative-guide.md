@@ -3,7 +3,7 @@ title: Immichで自宅サーバーにGoogleフォト代替を構築する完全�
 slug: immich-selfhosted-google-photos-alternative-guide
 description: 無料の写真管理ツールImmichをセルフホストし、Googleフォトの容量制限や有料化から脱却する方法をDocker導入手順とともに解説します。
 date: 2026-07-27
-updated: 2026-12-23
+updated: 2026-12-24
 category: guide
 type: guide
 tags: [Immich, セルフホスト, Googleフォト代替, Docker, 自宅サーバー]
@@ -107,6 +107,8 @@ Immichは写真のサムネイル生成やAI解析でそれなりにCPU・メモ
 | 一眼レフ RAW | 25〜45MB | 約35GB |
 | スマホ動画（1080p・1分） | 約130MB | — |
 | スマホ動画（4K・1分） | 約350MB | — |
+
+写真の枚数から要る容量を出すには、[写真は何枚入る？（無料の計算ページ・同じ運営者）](https://keisan-kobo.github.io/tools/shashin-nanmai/)が使えます。（計算ページの初期値は写真1枚3MBで、上の表の小さめの値です）
 
 **Immich はサムネイルとプレビューを別途生成します。** その分として、**元データの10〜20%程度**を上乗せしてください。写真2万枚（約80GB）＋4K動画300本（1本1分前後で約100GB）なら、`180GB × 1.2 ≒ 216GB` が最低ライン。ここに数年分の増加を見込んで、**1TB程度**を確保しておくと安心です。
 
