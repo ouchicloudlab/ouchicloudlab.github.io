@@ -12,7 +12,7 @@ products:
   - name: Beelink Mini S12 Pro（Intel N100・16GB/512GB）
     price: "¥51,900前後"
     rating: 4.3
-    spec: "Intel N100 / 16GB DDR4 / 512GB SSD / 有線LANの速度は販売ページで要確認"
+    spec: "Intel N100 / 16GB DDR4 / 512GB SSD / 有線LANは1GbE×1の版を確認（別の版もある。第三者レビューによる）"
     pros:
       - メモリ16GBがあり、PBSの公式要件（OS等に4GiB＋データ1TiBあたり1GiB以上）を数TBのデータストアまで満たせる
       - PBS専用機にするとProxmox VE本体とは別の筐体になり、本体の故障と同時に失いにくい

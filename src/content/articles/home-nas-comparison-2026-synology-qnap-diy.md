@@ -39,7 +39,7 @@ products:
   - name: QNAP TS-464
     price: "¥124,000前後（8GBモデル TS-464-8G）"
     rating: 4.3
-    spec: "4ベイ / Intel 4コアCPU / 標準4GB RAM（8GB搭載はTS-464-8G）/ 2.5GbE×2 / PCIeスロット×1 ※ドライブ別売"
+    spec: "4ベイ / Intel 4コアCPU / 標準4GB RAM（型番TS-464-4G。8GB搭載はTS-464-8G。どちらも最大16GB）/ 2.5GbE×2 / PCIeスロット×1 ※ドライブ別売"
     pros:
       - HDMI出力とハードウェア変換で、メディアサーバー用途に強い
       - PCIeスロットがあり、10GbE NICやSSDキャッシュを後付けできる

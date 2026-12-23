@@ -53,7 +53,7 @@ products:
   - name: Beelink Mini S12 Pro（Intel N100・16GB/512GB）
     price: "¥51,900前後"
     rating: 4.3
-    spec: "Intel N100（4コア）/ 16GB DDR4 / 512GB SSD / 有線LANの速度は販売ページで要確認"
+    spec: "Intel N100（4コア）/ 16GB DDR4（1枚・最大16GB）/ 512GB SSD / 有線LANは1GbE×1の版を確認（別の版もある。第三者レビューによる）"
     pros:
       - Quick Sync対応の内蔵GPUで、動画のトランスコードをCPUから逃がせる
       - メモリ16GBが最初から載っており、写真数万枚規模の目安を満たす
