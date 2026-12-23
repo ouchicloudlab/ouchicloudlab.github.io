@@ -17,11 +17,11 @@ products:
     affiliate:
       amazon: "search"
       rakuten: ""
-  - name: Lenovo ThinkCentre M920q（第9世代Core・vPro）
+  - name: Lenovo ThinkCentre M920q（第8・9世代Core・vPro）
     price: "¥18,000前後"
-    spec: "Core i5-9500T相当 / vPro対応個体あり / DDR4 / M.2 NVMe対応"
+    spec: "Core i5-8500T／9500Tなど（出品ごとに違う） / vPro対応個体あり / DDR4 / M.2 NVMe対応"
     rating: 4.4
-    pros: ["vPro搭載個体はリモート起動・BIOS操作が可能", "第9世代は動作クロックに余裕がある", "後継部品がM720qと共通点が多い"]
+    pros: ["vPro搭載個体はリモート起動・BIOS操作が可能", "第9世代CPUの個体も選べる（Celeron・Pentiumの個体もあるのでCPU型番を確認）", "後継部品がM720qと共通点が多い"]
     cons: ["vPro個体は相場がやや高め", "電源ユニットが機種内で複数種類あり注意"]
     affiliate:
       amazon: "search"
@@ -93,7 +93,7 @@ quickPicks:
     reason: Pi-holeや軽いDocker向き。中古なのでCPUは個体で違い、OSは自分で用意する
   - label: 仮想マシンを複数
     product: 4
-    reason: 第9世代のCPUで、Proxmoxに余裕がある。中古なので状態は出品ごとに確認。OSは自分で用意する
+    reason: i5-9500Tなど第9世代の個体を選べば、Proxmoxに余裕がある。CPU型番と状態は出品ごとに確認。OSは自分で用意する
   - label: 動画サーバー
     product: 1
     reason: 軽い変換のJellyfinに向く。NVMeに対応する個体か、ACアダプタが付くかを確認。OSは自分で用意する
@@ -136,6 +136,8 @@ Micro/Tinyサイズの筐体は外部ACアダプタ方式がほとんどです�
 
 <!-- COMPARE -->
 
+同じ型名でもCPUは出品ごとに違います。型番（i5-9500Tなど）を確認してください。
+
 ## CPU世代別の性能目安
 
 同じ「Core i5」でも世代によって体感差があります。自宅サーバー用途での目安を表にまとめました。
@@ -175,7 +177,7 @@ Micro/Tinyサイズの筐体は外部ACアダプタ方式がほとんどです�
 | 用途 | おすすめ機種 | 理由 |
 |---|---|---|
 | Pi-hole・軽量Docker | ProDesk 400 G5 Mini / OptiPlex 3060 Micro | 低負荷用途なら旧世代CPUでも十分、価格重視で選べる |
-| Proxmox VEで複数VM | ThinkCentre M920q / OptiPlex 5070 Micro | 第9世代CPU＋メモリ拡張性でVM同時稼働に余裕 |
+| Proxmox VEで複数VM | ThinkCentre M920q / OptiPlex 5070 Micro | 第9世代CPU（i5-9500Tなど）の個体＋メモリ拡張性でVM同時稼働に余裕 |
 | Jellyfin等メディアサーバー | ThinkCentre M720q / EliteDesk 800 G4 Mini | M.2 NVMe対応個体を選べば動画ファイルの読み書きも快適 |
 | リモート初期構築を重視 | vPro搭載のM920q / EliteDesk 800 G4（vPro個体） | モニター無しでBIOS操作・遠隔起動が可能 |
 
@@ -183,7 +185,7 @@ Micro/Tinyサイズの筐体は外部ACアダプタ方式がほとんどです�
 
 中古法人ミニPCは、UEFIブートやSecure Bootが有効な設定のまま流通している個体もあります。Proxmox VEをインストールする場合の基本手順は次の通りです。
 
-1. 起動直後にBIOS設定画面を開き（Lenovo ThinkCentreはF1、Dell OptiPlexはF2、HP EliteDesk/ProDeskはF10が一般的）、ブート順をUSBメモリ優先に変更する。一時的にブートデバイスを選ぶだけなら、Lenovo・DellはF12、HPはF9のブートメニューも使える。Proxmox VEは8.1以降でSecure Bootに対応しているため必ずしも無効化は不要だが、古いISOを使う場合や起動できない場合はSecure Bootを無効にして試す
+1. 画面・キーボード・USBメモリを用意してつなぎ、起動直後にBIOS設定画面を開き（Lenovo ThinkCentreはF1、Dell OptiPlexはF2、HP EliteDesk/ProDeskはF10が一般的）、ブート順をUSBメモリ優先に変更する。一時的にブートデバイスを選ぶだけなら、Lenovo・DellはF12、HPはF9のブートメニューも使える。Proxmox VEは8.1以降でSecure Bootに対応しているため必ずしも無効化は不要だが、古いISOを使う場合や起動できない場合はSecure Bootを無効にして試す
 2. Proxmox VEの公式ISOをUSBメモリに書き込み（`balenaEtcher`や`dd`コマンドを利用）
 3. インストール後、ネットワークブリッジ（vmbr0）の設定を確認
 4. 必要に応じてDockerを動かすLXCコンテナやVMを作成
@@ -209,10 +211,12 @@ services:
 
 `your_password_here` は、**必ず自分の長いパスワードに変えてから**起動してください。管理画面（8080番）とDNS（53番）は家のLANの中だけで使い、ルーターのポート開放でインターネットに公開しないでください。
 
+Ubuntu Serverでは、最初から動いている systemd-resolved が53番ポートを使うため、このままではPi-holeを起動できません。起動する前に、[Pi-hole公式の手順](https://docs.pi-hole.net/docker/tips-and-tricks/)で DNSStubListener を無効にしてください。
+
 ## つまずきポイント
 
 - **電源投入方式の違い**：一部の法人向けミニPCは「AC復電時に自動起動しない」設定がBIOSデフォルトになっています。停電後に自動で立ち上がらず困るケースがあるため、BIOSの「AC Power Recovery」項目を事前に確認・設定しておきましょう。
-- **OSライセンスが付属しない**：法人リース機はWindowsライセンスが抹消された状態で流通することが多く、「Windows付き」と明記された個体以外は自分でOSを用意する前提で考える必要があります。Linuxサーバー用途なら問題になりませんが、Windows運用を考えている人は要注意です。
+- **OSライセンスが付属しない**：法人リース機はWindowsライセンスが抹消された状態で流通することが多く、「Windows付き」と明記された個体以外は自分でOSを用意する前提で考える必要があります。Linuxサーバー用途なら問題になりませんが、Windows運用を考えている人は要注意です。Windows 10のサポートは2025年10月14日に終了しました（個人向けの延長セキュリティ更新は2027年10月12日まで。[Microsoft](https://www.microsoft.com/windows/extended-security-updates)）。第6〜7世代のCore i5は、Windows 11の[対応CPU一覧](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors)にありません。
 - **BIOSパスワードロック**：ごく一部の出品でBIOSパスワードが解除されていない不良個体が混ざることがあります。出品説明に「BIOS初期化済み」「パスワードなし」と明記されているかを必ず確認しましょう。
 - **ファン交換部品の入手性**：3〜5年使用された個体はファンの経年劣化が進んでいることがあります。ThinkCentreは互換ファンの流通量が比較的多い一方、マイナーな型番ほど部品の入手性が落ちる点は覚えておいてください。
 - **M.2スロットの規格違い**：前述の通り、SATA専用M.2スロットにNVMe SSDを挿しても認識しません。購入前に型番でストレージ仕様を必ず確認してください。
