@@ -23,6 +23,37 @@ import {
 import { loadEquipment, dataPageBody, sogakuPageBody } from "./tool-pages.mjs";
 import { shindanPageBody } from "./shindan.mjs";
 
+// 囲み枠・折りたたみ（:::point / :::warning / :::note / :::check / :::details）。姉妹サイトの templates.mjs と同じ書き方（2026-12-25）。
+const CALLOUTS = {
+  point: { icon: "💡", title: "ポイント" },
+  warning: { icon: "⚠️", title: "注意" },
+  note: { icon: "📝", title: "メモ" },
+  check: { icon: "✅", title: "確かめること" },
+};
+const escBlock = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function expandBlocks(md, onProblem = () => {}) {
+  const lines = md.split(/\r?\n/);
+  const out = [];
+  const stack = [];
+  let inCode = false;
+  for (const line of lines) {
+    if (/^```/.test(line)) { inCode = !inCode; out.push(line); continue; }
+    if (inCode) { out.push(line); continue; }
+    const open = line.match(/^:::\s*(point|warning|note|check|details)\b\s*(.*)$/);
+    if (open) {
+      const [, kind, rest] = open;
+      stack.push(kind);
+      if (kind === "details") out.push("", `<details class="more"><summary>${escBlock(rest.trim() || "詳しく見る")}</summary>`, "");
+      else { const c = CALLOUTS[kind]; out.push("", `<div class="callout callout-${kind}"><p class="callout-title">${c.icon} ${escBlock(rest.trim() || c.title)}</p>`, ""); }
+      continue;
+    }
+    if (/^:::\s*$/.test(line) && stack.length) { const kind = stack.pop(); out.push("", kind === "details" ? "</details>" : "</div>", ""); continue; }
+    out.push(line);
+  }
+  if (stack.length) onProblem(`::: の閉じ忘れが ${stack.length} 個あります（${stack.join(", ")}）`);
+  return out.join("\n");
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const articlesDir = path.join(root, "src", "content", "articles");
@@ -129,6 +160,12 @@ function renderArticleBody(article) {
       ? md.replace(/<!--\s*QUICKPICKS\s*-->/g, box)
       : box + "\n" + md;
   }
+
+  // 囲み枠・折りたたみ
+  md = expandBlocks(md, (msg) => {
+    buildProblems++;
+    console.warn(`⚠️  ${article.slug}: ${msg}`);
+  });
 
   // 本文中の商品リンク [商品名](amazon:ASIN)
   md = md.replace(/\[([^\]\n]+)\]\(amazon:([A-Z0-9]{10})\)/g, (m, text, asin) => amazonTextLink(text, asin));
