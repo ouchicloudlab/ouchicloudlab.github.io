@@ -3,7 +3,7 @@ title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlex選�
 slug: used-business-mini-pc-home-server-guide
 description: "中古法人ミニPCは第8世代以降の「T」付きCPUが定番。M.2がSATA限定の個体に注意。アイドル6〜8Wなら電気代は年約1,629〜2,173円の試算。6機種を比較します。"
 date: 2026-09-14
-updated: 2026-12-23
+updated: 2026-12-24
 category: mini-pc
 type: comparison
 tags: [中古ミニPC, ThinkCentre, OptiPlex, 自宅サーバー, Proxmox]
@@ -28,10 +28,10 @@ products:
       rakuten: ""
   - name: Dell OptiPlex 3060 Micro
     price: "¥10,000前後"
-    spec: "Core i5-8500T相当 / DDR4 / M.2 SATA中心（NVMe非対応個体あり）"
+    spec: "Core i5-8500T相当 / DDR4 / M.2の対応（NVMe／SATA）は、型番の公式仕様で確認"
     rating: 4.0
     pros: ["法人放出数が多く価格がこなれている", "筐体がコンパクトで設置場所を選ばない", "電源アダプタが小型で扱いやすい"]
-    cons: ["個体によりM.2がSATA限定でNVMeが刺さらない", "内部拡張性はThinkCentreよりやや劣る"]
+    cons: ["M.2の対応（NVMe／SATA）は、買う前に型番の公式仕様で確かめる", "内部拡張性はThinkCentreよりやや劣る"]
     affiliate:
       amazon: "search"
       rakuten: ""

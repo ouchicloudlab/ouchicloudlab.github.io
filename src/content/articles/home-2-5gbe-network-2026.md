@@ -3,7 +3,7 @@ title: 【2026年】家庭内LANを2.5GbE化する機材まとめ｜スイッチ
 slug: home-2-5gbe-network-2026
 description: 自宅サーバーやNASの転送を速くしたい人向けに、家庭内LANを2.5GbE化する最小構成をまとめました。必要なスイッチ・NIC・ケーブルと費用の目安、10GbEとの使い分けを解説します。
 date: 2026-07-11
-updated: 2026-12-23
+updated: 2026-12-24
 category: network
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -42,7 +42,7 @@ products:
     rating: 4.3
     spec: "PCIe 2.0 x1接続の2.5GbE増設NIC / Intel I225-V（B3ステッピング）搭載 / WOL対応"
     pros:
-      - 既存のPCや自作サーバーを安価に2.5GbE化できる
+      - 既存のWindows PCを安価に2.5GbE化できる（メーカーの対応OSは Windows 11・10）
       - インテル製コントローラーでドライバまわりの情報が多い
       - WOL（Wake on LAN）に対応し、遠隔起動を組める
     cons:
@@ -173,7 +173,7 @@ iperf3 -c 192.168.1.10
 - デスクトップ／PCIeスロットのあるミニPC → **Intel I225-V（B3）／I226-V 搭載の増設NIC** が安くて安定
 - ノートやスロットのない小型機 → **USBアダプタ** が手軽
 
-Intel の I225/I226 系チップは自宅サーバー界隈で実績が多く、Proxmox や TrueNAS などでも標準で認識されるためおすすめです。
+Intel の I225/I226 系チップは Linux でも使われることの多いチップですが、このカードのメーカーが対応OSに挙げているのは Windows 11・10 です（[玄人志向の製品ページ](https://www.kuroutoshikou.com/product/detail/gbe2-5i-pcie.html)）。Proxmox や TrueNAS で使うのは、自分で確かめる必要があります。
 
 **注意点**：I225-V の初期ステッピング（B1/B2）には、リンクが不定期に切断される既知の問題がありました。対策が入った **B3 ステッピング以降**であれば、実用上の問題は少ないとされています。上で紹介した玄人志向 GBE2.5i-PCIE は B3 ステッピングの I225-V を搭載しています。ステッピングが分からない中古品や古い在庫を買う場合は、**I226 世代を選ぶ**か、B3 以降であることを確認してください。
 
