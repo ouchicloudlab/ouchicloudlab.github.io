@@ -3,7 +3,7 @@ title: 自宅サーバーの最初の1台はミニPCとNASのどっち？でき�
 slug: mini-pc-vs-nas-docchi
 description: 自宅サーバーの最初の1台に、ミニPCとNASのどっちを買うか。ファイル保存・写真整理・Docker・仮想マシンの向き不向き、HDDとバックアップまで含めた総額、電気代の目安、管理の手間を比べ、用途から決める手順をまとめます。
 date: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-24
 category: guide
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -168,7 +168,7 @@ sudo smbpasswd -a $USER
 
 ### バックアップの費用を先に入れておく
 
-RAID1は、ディスク1台の故障に備えるものです。間違えて消したファイルや、落雷・盗難からは守れません。どちらを選んでも、外付けHDDは最初の予算に入れておいてください。考え方は [NASバックアップの3-2-1ルール](/articles/nas-backup-3-2-1-rule-guide/) にまとめています。
+RAID1は、ディスク1台の故障に備えるものです。間違えて消したファイルや、落雷・盗難からは守れません。どちらを選んでも、控え用の外付けHDDは最初の予算に入れておいてください。落雷や盗難に備えるには、外したHDDを別の場所に置くか、クラウドにもコピーします。考え方は [NASバックアップの3-2-1ルール](/articles/nas-backup-3-2-1-rule-guide/) にまとめています。
 
 紹介した外付けHDDは、[メーカーの対応機種](https://www.buffalo.jp/product/detail/hd-le4u3-bb.html)がWindowsとMacだけで、[Synologyの互換性リスト](https://www.synology.com/en-us/compatibility?search_by=category&category=usb_3_0_storage_devices)にも載っていません（2026年12月23日確認）。NASやLinuxのミニPCにつなぐのは、自分で動作を確かめる前提の使い方です（Linuxではext4で初期化すると扱いやすく、中身はすべて消えます）。それが不安な人は、NASならSynologyのリストに載っている機種を選んでください。
 

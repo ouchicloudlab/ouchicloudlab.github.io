@@ -3,7 +3,7 @@ title: Wi-Fi 7ルーターおすすめ5選2026｜自宅サーバー・NASは有�
 slug: wifi7-router-home-server-wired-wireless
 description: "NASや自宅サーバーは有線が基本。「10G対応」はインターネット側だけのことがあります。Wi-Fi 7ルーター5製品のうち、NAS用に1Gbps超の有線LANを作れるのはBE450とRT-BE92Uです。"
 date: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 category: network
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -317,7 +317,7 @@ Get-NetAdapter | Select-Object Name, Status, LinkSpeed
 なりません。多くの製品で「10G」はWAN（インターネット側）のポートを指します。今回の製品でも、WXR9300BE6Pは商品ページに「INTERNETポートのみ10Gbps対応」と書かれています。家の中を10GbEにするには、10GbEのスイッチとNICが必要です。詳しくは [自宅10GbE化の完全ガイド](/articles/home-10gbe-network-guide/) をご覧ください。
 
 **Q. 自宅サーバーを外から使うのに、ルーターの機能は関係しますか？**
-ポート転送やVPNサーバー機能を使う場合はルーターの設定が関わります。メーカーの仕様表では、RT-BE92UはWireGuard・OpenVPNなどのVPNサーバーに対応し、WXR9300BE6PもVPNサーバー機能を持ちます（IPv4 over IPv6の回線では使えないとの注記あり）。WSR6500BE6PはVPNサーバー機能に対応していません。TP-Linkの2機種は、製品ページに「VPN機能はブリッジ（アクセスポイント）モード動作時およびIPv6 IPoE接続時は利用できません」とあります（[BE450](https://www.tp-link.com/jp/home-networking/wifi-router/archer-be450/)、2026年12月23日確認）。v6プラスなどのIPoE回線で、ルーターのVPNを使いたい人は注意してください。ルーターのポートを開けずに済む方法として、TailscaleなどのVPNサービスを使う構成もあります。
+ポート転送やVPNサーバー機能を使う場合はルーターの設定が関わります。メーカーの仕様表では、RT-BE92UはWireGuard・OpenVPNなどのVPNサーバーに対応し、WXR9300BE6PもVPNサーバー機能を持ちますが、Windows・Mac・一部のAndroidからの接続は非対応で、IPv4 over IPv6の回線では使えません。WSR6500BE6PはVPNサーバー機能に対応していません。TP-Linkの2機種は、製品ページに「VPN機能はブリッジ（アクセスポイント）モード動作時およびIPv6 IPoE接続時は利用できません」とあります（[BE450](https://www.tp-link.com/jp/home-networking/wifi-router/archer-be450/)、2026年12月23日確認）。v6プラスなどのIPoE回線で、ルーターのVPNを使いたい人は注意してください。ルーターのポートを開けずに済む方法として、TailscaleなどのVPNサービスを使う構成もあります。
 
 **Q. メッシュWi-Fiにするなら、子機の間は無線でいいですか？**
 無線でも組めますが、子機と親機の間の通信が端末の通信と電波を分け合うため、子機の先では速度が落ちやすくなります。子機まで有線を引ける場所があるなら、有線でつなぐ構成のほうが安定します。
