@@ -107,6 +107,49 @@ const EXTRA_FINDINGS = {
   minipc: "ミニPCは、アイドルの電力を公式に出している機種が少なく、HPは「通常（最小構成）」の値、Lenovo・ASUSは公表していません。条件のちがう値どうしは比べないでください。中古で流通する機種は、新品の保証が当てはまりません。",
 };
 
+// 寝室・居間に置くときに、騒音の列で何を見るか（2026-12-24。寝室の静音化の記事の転送先。src/data/redirects.json）
+// 値はデータ表の公式の値だけを使い、機種の並びはデータから作る。
+function noiseGuide(models) {
+  const pick = (cat) => models.filter((m) => m.category === cat && m.values?.noise_db);
+  const okList = (cat) => pick(cat).filter((m) => m.values.noise_db.status === "ok")
+    .map((m) => { const v = m.values.noise_db; const unit = /B（/.test(String(v.value)) ? "" : (v.unit || ""); const extra = [v.condition, v.note].filter(Boolean).join("。"); return `${esc(modelName(m))}：${esc(v.value)}${esc(unit)}${extra ? `（${esc(extra)}）` : ""}`; });
+  const npList = (cat) => pick(cat).filter((m) => m.values.noise_db.status === "not_published").map((m) => esc(modelName(m)));
+  const li = (arr) => arr.map((t) => `<li>${t}</li>`).join("");
+  const nasOk = okList("nas"), nasNp = npList("nas");
+  const hddOk = okList("hdd");
+  const upsOk = okList("ups"), upsNp = npList("ups");
+  const pcOk = okList("minipc"), pcNp = npList("minipc");
+  const sw = models.filter((m) => m.category === "switch");
+  const fanIs = (m, s) => m.values?.fan?.status === "ok" && m.values.fan.value === s;
+  const swFanless = sw.filter((m) => fanIs(m, "ファンレス")).map((m) => esc(modelName(m)));
+  const swFan = sw.filter((m) => fanIs(m, "ファンあり")).map((m) => esc(modelName(m)));
+  return `
+  <h2 id="noise">寝室・居間に置くなら：騒音の列で何を見るか</h2>
+  <p>寝室や居間に置くときは、<strong>「騒音」の列の値と、その値を測った条件（距離・HDDの状態）をいっしょに</strong>見ます。メーカーごとに測り方が違うので、条件のちがう値どうしは比べられません。当サイトで音を測った値はありません。</p>
+  <h3>1. NAS：HDDを入れた状態の値を見る</h3>
+  <p>Synologyの騒音の値は、ドライブを全部のベイに入れ、アイドルの状態で、本体の前後から1m離れて測った値です（仕様書の条件）。</p>
+  <ul>${li(nasOk)}</ul>
+  ${nasNp.length ? `<p>公表なし：${nasNp.join("、")}。公表なしの機種は、音の大きさを数字で比べられません。</p>` : ""}
+  <p>測った時に入れていたHDDは機種ごとに違います（DS425+ はHDDではなくSSDを入れた値）。<strong>測った時と違うHDDを入れると、音は変わりえます。</strong>入れるHDDの音は、次のHDDの値で見ます。</p>
+  <h3>2. HDD：アイドルと、読み書きしている時（シーク）の2つを見る</h3>
+  <ul>${li(hddOk)}</ul>
+  <p>アイドルとシークの2つの値が出ているHDDは、どれもシークの値のほうが大きく出ています。夜中に動くバックアップや写真の取り込みがあるなら、シークの値のほうを見ます。同じ容量でも型番で値が違うので、<a href="#cat-hdd">HDDの表</a>で型番ごとに見てください。</p>
+  <h3>3. ミニPC：騒音を公表している機種は少ない</h3>
+  ${pcOk.length ? `<ul>${li(pcOk)}</ul>` : ""}
+  ${pcNp.length ? `<p>公表なし：${pcNp.join("、")}（${pcNp.length}機種）。この表のミニPCの多くは、騒音の値で比べられません。音を減らしたいなら、ファンのない機種かどうかを、メーカーの仕様で確かめます。</p>` : ""}
+  <h3>4. スイッチ・UPS</h3>
+  ${swFanless.length ? `<p>スイッチは、この表の ${swFanless.join("、")} が、メーカーの仕様でファンレス（ファンがない）です。${swFan.length ? `${swFan.join("、")} はファンがあります。` : ""}スイッチの騒音のdBの値は、どの機種も出ていないので、<a href="#cat-switch">スイッチの表</a>の「ファン」の列で見ます。</p>` : ""}
+  ${upsOk.length ? `<p>UPSの騒音（公式の値）：${upsOk.join("、")}。${upsNp.length ? `公表なし：${upsNp.join("、")}。` : ""}UPSは、停電で電池から給電している間の値を別に書いているメーカーもあります（上の注）。</p>` : ""}
+  <h3>寝室に置くかどうかの決め方</h3>
+  <ul>
+    <li><strong>別の部屋に置けるなら、そのほうが確実です。</strong>騒音の値は、どれも決まった条件（多くは1m・アイドル）での値です。実際に聞こえる大きさは、寝ている所までの距離や部屋によって変わります。</li>
+    <li>寝室に置くなら、騒音を公表している機種の中から選び、<strong>NASの値（HDDを入れた状態）と、入れるHDDのシークの値</strong>の両方を見ます。公表なしの機種は、買う前に音の大きさを確かめる方法がありません。</li>
+    <li>夜に音を出したくないなら、バックアップなどの読み書きを、寝ている時間からずらす設定ができるかを、使うNASやソフトの説明で確かめます。</li>
+    <li>ファンを自分で交換すると、保証が受けられなくなる場合があります。交換する前に、メーカーの保証の条件を確かめてください。</li>
+  </ul>
+  <p>置き場所も含めて何を買うか決めたいときは、<a href="/shindan/">診断</a>で「寝室や居間に置く」を選ぶと、答えといっしょに騒音の列を見るよう案内が出ます。</p>`;
+}
+
 export function dataPageBody(models) {
   let sections = "", tabs = [], checked = new Set();
   const order = Object.keys(CATEGORIES).sort((a, b) => {
@@ -167,8 +210,9 @@ ${rows}
     <li>消費電力は、メーカーによって測る条件（HDD休止・アイドル・動作時など）が違うので、条件ごとに別の列にしています。並べかえ（⇅）は、条件の文が同じ値どうしをまとめて、その中で並べます。</li>
     <li>電気代の目安 ＝ 消費電力（W）× 24時間 × 365日 ÷ 1,000 × ${ELEC.value}円/kWh（<a href="${ELEC.url}" target="_blank" rel="noopener">${ELEC.title}</a>の目安単価、${ELEC.note}）。</li>
   </ul>
-  <p class="dt-tabs">${tabs.join(" ")}</p>
+  <p class="dt-tabs">${tabs.join(" ")} <a href="#noise">寝室に置くなら（騒音）</a></p>
   ${sections}
+  ${noiseGuide(models)}
   <h2>この表の作り方</h2>
   <ul>
     <li>値は、メーカーの公式サイトの仕様ページと、公式の仕様書（PDF）から写しています。販売店・価格比較・レビューのサイトの値は使っていません。当サイトで機材を動かして測った値ではありません。</li>
@@ -284,6 +328,28 @@ export function sogakuPageBody(models) {
     <li>◯年目までの合計 ＝ 最初の機材の値段 ＋ 1年の電気代 × ◯ ＋ 買いかえの費用（買いかえる年をすぎていれば、HDDの値段 × 台数）。C ＝ 月の料金 × 12 × ◯</li>
     <li>消費電力は一定として計算します。実際は、HDDが休む時間などで上下します。値段・電気代の単価・料金は、入れた値をそのまま使います。</li>
   </ul>
+
+  <h2 id="denkidai">電気代の出し方：入れる電力（W）と単価を決める</h2>
+  <p>電気代は「何Wで何時間動くか」と「1kWhの単価」で決まります。1Wを1年中（24時間×365日）つけておくと8.76kWhで、${ELEC.value}円/kWhなら年${(8.76 * ELEC.value).toFixed(2)}円です。この「1Wあたり年${(8.76 * ELEC.value).toFixed(2)}円」に電力をかけると、1年の電気代の目安になります。</p>
+  <h3>1. 公式の値から入れる（買う前）</h3>
+  <ul>
+    <li><a href="/data/">機材のデータ表</a>の電力は、メーカーが測った条件（HDD休止・アイドル・動作時など）ごとに分かれています。1年の電気代は、<strong>休止の値で出した額と、動作時の値で出した額の間</strong>に入ります（どこに入るかは、HDDが休んでいる時間の長さしだいです）。例：Synology DS223j は公式の値がHDD休止時4W・アクセス時16.31Wなので、1年で約${fmt(4 * 8.76 * ELEC.value)}円〜約${fmt(16.31 * 8.76 * ELEC.value)}円です。</li>
+    <li>NASの値は、HDDを入れた状態で測った値です（データ表の「NAS」の注）。HDDの電力を別に足すと二重に数えます。上の計算で、データ表からNASを選ぶとHDDの電力を0にしているのはこのためです。</li>
+    <li>ミニPCは、アイドルの電力を公式に出していない機種が多くあります。値がない時は、例の6Wのような<strong>仮の値</strong>で計算し、仮の値だと分かるようにしておきます。</li>
+    <li>UPSを使うなら、つないだ機器とは別に、UPS本体の消費（データ表の「本体の消費（無負荷）」）を足します。</li>
+  </ul>
+  <h3>2. 単価は、自分の契約の値に変える</h3>
+  <p>例の${ELEC.value}円/kWhは、<a href="${ELEC.url}" target="_blank" rel="noopener">${ELEC.title}</a>の目安単価（${ELEC.note}）です。自分の家の値を使うなら、電気料金の請求額を、その月の使用量（kWh）で割ります。例：請求額9,300円・使用量300kWhなら 9,300 ÷ 300 ＝ 31円/kWh です（基本料金なども入った平均の単価になります）。</p>
+  <h3>3. 自分で測る（買ったあと）</h3>
+  <p>コンセントと機器の間に挟んで電力を表示する電力計（ワットチェッカーなど）で、自分の機材の値を測れます。<strong>当サイトは測っていないので、測った値は載せていません。</strong>測るときは、次の点で値がずれないようにします。</p>
+  <ul>
+    <li><strong>瞬間の値より、積算の値（kWh）を使う</strong>：電力はHDDが回り始める時などに上下します。1週間ほど積算して、平均の電力（W）＝ 積算した電力量（kWh）× 1,000 ÷ 測った時間（時間）で出します。例：1週間（168時間）で0.84kWhなら、0.84 × 1,000 ÷ 168 ＝ 5W。1年で約${fmt(5 * 8.76 * ELEC.value)}円です。</li>
+    <li><strong>電力計の先に電源タップをつなぐと、タップにつないだ機器の合計</strong>が出ます。1台だけの値を知りたい時は、その機器だけをつなぎます。</li>
+    <li><strong>UPSの手前で測ると、UPS本体の消費も入った値</strong>になります。上の計算でUPS本体の消費を別に足すなら、UPSと機器の間で測った値を使います。</li>
+    <li>電力計そのものの、測れる電力の上限や差し込み口の形（2ピン・3ピン）は、電力計のメーカーの仕様で確かめます。電力計の中の電気代の単価は、自分の単価に設定し直します。</li>
+  </ul>
+  <p>測った値は、上の「くわしく」の電力の欄に入れると、5年間の総額に反映されます。</p>
+
   <p>当サイトで機材を動かして測った値ではありません。消費電力の公式の値は、<a href="/data/">機材のデータ表</a>に出典つきで載せています。</p>
   </div>
 </article>

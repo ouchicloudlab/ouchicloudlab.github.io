@@ -258,7 +258,7 @@ TP-Linkは、Wi-Fi 8ルーター「Archer BN800」（想定販売価格140,800�
 - **NASのIPアドレス**：ルーターを替えると、NASやサーバーのIPアドレスが変わることがあります。PCのネットワークドライブ、バックアップの送り先、ポート転送の設定がIPアドレスで書かれていると、つながらなくなります。替える前に、今のNASのIPアドレスと設定を控えておきます。
 - **回線の設定と古いルーター**：替える前に、回線の接続ID・パスワードと今のルーターの設定を控えます。新しいルーターが回線の方式（IPv4 over IPv6 など）に対応するかを、メーカーの仕様や対応の一覧で確かめます。古いルーターは、新しいルーターでインターネットにつながるまで残しておきます。
 - **WAN/LAN兼用の口**：BE450とRT-BE92Uは、どの口をWANにするかを設定で選びます。NASを挿した口がWANのままだと、NASにつながりません。
-- **ケーブル**：2.5GbEのケーブルの条件は[2.5GbE化の記事](/articles/home-2-5gbe-network-2026/)、10GbEは[CAT6AとCAT8の違い](/articles/cat6a-cat8-difference-guide/)にまとめています。
+- **ケーブル**：2.5GbEのケーブルの条件は[2.5GbE化の記事](/articles/home-2-5gbe-network-2026/)、10GbEのケーブルも同じ記事の[ケーブルの節](/articles/home-2-5gbe-network-2026/#cable)にまとめています。
 
 有線のリンクの速さは、Windowsなら次で分かります。2.5GbEでつながっていれば `2.5 Gbps` と出ます（当サイトで動かして確かめたコマンドではありません）。
 
@@ -275,10 +275,10 @@ Get-NetAdapter | Select-Object Name, Status, LinkSpeed
 すすめません。NASは家じゅうの端末が使うので、電波の待ち時間やDFSで止まる影響を全員が受けます。
 
 **Q. 10G対応ルーターを買えば、家の中が10Gbpsになりますか？**
-なりません。5機種のうち、WXR9300BE6Pの10GbpsはINTERNETポートだけです。BE450とRT-BE92Uは10Gbpsの口をLANにもできますが、その口は1つです。家の中を10GbEにするには10GbEのスイッチとNICが要ります（[自宅10GbE化のガイド](/articles/home-10gbe-network-guide/)）。
+なりません。5機種のうち、WXR9300BE6Pの10GbpsはINTERNETポートだけです。BE450とRT-BE92Uは10Gbpsの口をLANにもできますが、その口は1つです。家の中を10GbEにするには10GbEのスイッチとNICが要ります（[家庭内LANの記事の10GbEの節](/articles/home-2-5gbe-network-2026/#10gbe)）。
 
 **Q. 自宅サーバーを外から使うのに、ルーターの機能は関係しますか？**
-ポート転送やルーターのVPNサーバーを使うなら関係します。公式の仕様では、RT-BE92UはIPSec・OpenVPN・PPTP・WireGuardのVPNサーバーに対応します。WXR9300BE6PもVPNサーバー機能を持ちますが、**Windows・Mac・一部のAndroidからの接続には対応せず**、IPv4 over IPv6の回線では使えません。WSR6500BE6PはVPNサーバー機能がありません。TP-Linkの2機種は、VPN機能が「ブリッジ（アクセスポイント）モード動作時およびIPv6 IPoE接続時は利用できません」とあります（[BE450](https://www.tp-link.com/jp/home-networking/wifi-router/archer-be450/)）。v6プラスなどのIPoE回線でルーターのVPNを使いたいなら注意してください。ルーターのポートを開けない方法として、[Tailscaleで外からつなぐ](/articles/tailscale-home-server-remote-access-2026/)構成もあります。
+ポート転送やルーターのVPNサーバーを使うなら関係します。公式の仕様では、RT-BE92UはIPSec・OpenVPN・PPTP・WireGuardのVPNサーバーに対応します。WXR9300BE6PもVPNサーバー機能を持ちますが、**Windows・Mac・一部のAndroidからの接続には対応せず**、IPv4 over IPv6の回線では使えません。WSR6500BE6PはVPNサーバー機能がありません。TP-Linkの2機種は、VPN機能が「ブリッジ（アクセスポイント）モード動作時およびIPv6 IPoE接続時は利用できません」とあります（[BE450](https://www.tp-link.com/jp/home-networking/wifi-router/archer-be450/)）。v6プラスなどのIPoE回線でルーターのVPNを使いたいなら注意してください。ルーターのポートを開けない方法として、Tailscaleで外からつなぐ構成もあります（Tailscaleの[公式の説明](https://tailscale.com/kb/)（英語））。
 
 **Q. メッシュにするなら、子機との間は無線でいいですか？**
 組めますが、子機と親機の間の通信が、端末の通信と電波を分け合います。子機まで有線を引ける場所なら、有線でつなぎます。

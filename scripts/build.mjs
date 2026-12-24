@@ -458,6 +458,52 @@ function buildAdsTxt() {
   fs.writeFileSync(path.join(distDir, "ads.txt"), txt, "utf8");
 }
 
+// ---- まとめた記事の転送ページ（2026-12-24〜）----------------------------
+// GitHub Pages ではサーバーの転送が使えないので、元の URL に移り先へ移る短いページを置く。
+// src/data/redirects.json：{ "元のslug": "移り先のパス" }。転送ページはサイトマップ・RSS に入れない。
+// 転送も404も、元の記事への内部リンクは checkArticleQuality で「存在しないページ」として止まる。
+const redirectsFile = path.join(root, "src", "data", "redirects.json");
+function loadRedirects() {
+  if (!fs.existsSync(redirectsFile)) return {};
+  return JSON.parse(fs.readFileSync(redirectsFile, "utf8"));
+}
+function buildRedirects(redirects, articles) {
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  for (const [from, to] of Object.entries(redirects)) {
+    if (articles.some((a) => a.slug === from)) {
+      buildProblems++;
+      console.warn(`⚠️  転送：${from} の記事（md）が残っています。記事を外すか、redirects.json から消してください。`);
+      continue;
+    }
+    const toPath = to.split("#")[0];
+    const am = toPath.match(/^\/articles\/([^/]+)\/$/);
+    const ok = (am && articles.some((a) => a.slug === am[1])) || /^\/(data|sogaku|shindan)\/$/.test(toPath);
+    if (!ok) {
+      buildProblems++;
+      console.warn(`⚠️  転送：${from} の移り先 ${to} がありません。`);
+      continue;
+    }
+    const href = (site.base || "") + to;
+    const html = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>移動しました | ${esc(site.name)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${esc(absUrl(toPath))}">
+<meta http-equiv="refresh" content="0; url=${esc(href)}">
+</head>
+<body>
+<p>このページは移動しました。<a href="${esc(href)}">移動先のページへ</a></p>
+</body>
+</html>
+`;
+    const out = path.join(distDir, "articles", from, "index.html");
+    ensure(path.dirname(out));
+    fs.writeFileSync(out, html, "utf8");
+  }
+}
+
 // ---- 実行 ------------------------------------------------------------
 // GitHub Pages は dist/404.html を存在しないURLの応答に使う。
 function build404() {
@@ -516,6 +562,8 @@ function main() {
       body: shindanPageBody(),
     }));
   }
+  const redirects = loadRedirects();
+  buildRedirects(redirects, articles);
   buildSitemap(articles, pages);
   buildRss(articles);
   buildRobots();
@@ -527,6 +575,7 @@ function main() {
   );
   articles.forEach((a) => console.log(`   - /articles/${a.slug}/  (${a.title})`));
   pages.forEach((p) => console.log(`   - /${p.slug}/  (${p.title})`));
+  Object.entries(redirects).forEach(([f, t]) => console.log(`   ↪ /articles/${f}/ → ${t}（転送）`));
 
   if (buildProblems > 0) {
     console.error(

@@ -216,7 +216,7 @@ WD Red Plus 4TBとIronWolf Pro 8TBの差は、5年で約1.3万円、東芝 N300 
 
 今回の8TBはどちらも7,200rpmです。音が気になる場所に置くなら、8TBでも回転数の低い製品を探す方法があります。たとえばWD Red Plusの8TB（WD80EFPX）は、[仕様書](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)では5,640rpm、アイドル時3.4W・24dBAで、4TBモデルに近い値です。当サイトでは販売ページの内容を確認できていないため、商品リンクは載せていません。購入するときは、型番と記録方式（CMR）を販売ページで確かめてください。
 
-置き場所や防振の工夫は [自宅サーバーの静音化ガイド](/articles/bedroom-server-noise-reduction-fan/) で扱っています。
+寝室や居間に置く場合に、NASとHDDの騒音の公式の値をどう見るかは、[機材のデータ表の「寝室に置くなら」](/data/#noise)にまとめています。
 
 ## RAIDの再構築にかかる時間
 

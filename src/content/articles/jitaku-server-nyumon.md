@@ -95,8 +95,8 @@ chart:
 |---|---|---|---|
 | 写真や書類を保存して、家族と共有する | NASのメーカーのアプリ、Immich | クラウド・外付けHDD（持っている物・2台買う）・手持ちのPC・2ベイ／4ベイのNAS・予算では足りない | [ミニPCとNASのどっち](/articles/mini-pc-vs-nas-docchi/)、[家庭用NASの比較](/articles/home-nas-comparison-2026-synology-qnap-diy/) |
 | 録画や動画を、家のテレビやスマホで見る | Jellyfin | ミニPC・中古のミニPC・2ベイ／4ベイのNAS・手持ちのPC・外付けHDD（持っている物・2台買う）・予算では足りない | [JellyfinとPlexの比較](/articles/jellyfin-vs-plex-comparison/) |
-| 仮想マシンやいろいろなソフトを試す | Proxmox VE、Docker | ミニPC・中古のミニPC・手持ちのPC・予算では足りない | [Proxmox入門](/articles/proxmox-nyumon-minipc/)、[Dockerで動かす自宅サービス](/articles/docker-self-hosting-10/) |
-| 広告ブロックや家電の連携など、軽い用途だけ | Pi-hole、Home Assistant | 診断には入っていない | [Raspberry Pi 5の構成ガイド](/articles/raspberry-pi5-home-server-2026-guide/) |
+| 仮想マシンやいろいろなソフトを試す | Proxmox VE、Docker | ミニPC・中古のミニPC・手持ちのPC・予算では足りない | [TrueNAS・Unraid・Proxmoxの比較](/articles/truenas-unraid-proxmox-comparison-2026/)、[ミニPCの比較](/articles/mini-pc-osusume-2026/) |
+| 広告ブロックや家電の連携など、軽い用途だけ | Pi-hole、Home Assistant | 診断には入っていない | [機材のデータ表のミニPC](/data/#cat-minipc)（Raspberry Pi 5 の公式の値） |
 
 **持っている物で答えが変わることがあります。** 動画や実験で使っていないPCがあれば、まずそれを使うのが診断の答えです。写真・書類は、量・予算・置き場所でも変わります（1TBまではクラウド）。持っている外付けHDDを使う答えになるのは、写真・書類で1TBより多く1日中つけておかない場合か、量が1〜4TBで予算が3万円までの場合と、動画で1日中つけておかない場合です。NASをもう持っている場合は診断の選択肢にないので、まずそのNASで足りるかを確かめてください。
 
@@ -141,7 +141,7 @@ chart:
 | ミニPC | 10W（仮の値） | 約2,716円 |
 | 使っていない古いデスクトップPC | 45W（仮の値） | 約12,220円 |
 
-DS223jの値はHDDを入れた状態の値です（[機材のデータ表](/data/#cat-nas)）。ミニPCと古いPCの値は**仮の値**で、出典はありません。手持ちのPCは、[ワットチェッカーで測る方法](/articles/watt-checker-home-server-power-measurement/)で自分の値を確かめ、[5年間の総額](/sogaku/)に入れてください。
+DS223jの値はHDDを入れた状態の値です（[機材のデータ表](/data/#cat-nas)）。ミニPCと古いPCの値は**仮の値**で、出典はありません。手持ちのPCは、[5年間の総額の「電気代の出し方」](/sogaku/#denkidai)の方法で自分の値を確かめ、計算に入れてください。
 
 ## 1〜5年の総額で比べる
 
@@ -181,12 +181,12 @@ DS223jの値はHDDを入れた状態の値です（[機材のデータ表](/data
 
 手順は、それぞれの記事と公式のドキュメントに沿って進めてください。ここでは順番と、データを失わないための注意だけを書きます。
 
-1. **置き場所を決める**：熱がこもらず、有線LANが届く所。寝室や居間に置くなら、[データ表](/data/)の「騒音」の列を見ます
+1. **置き場所を決める**：熱がこもらず、有線LANが届く所。寝室や居間に置くなら、[データ表の「寝室に置くなら」](/data/#noise)で騒音の見方を確かめます
 2. **IPアドレスを固定する**：ルーターの設定で、サーバーにいつも同じIPを割り当てます。Pi-holeを家のDNSにした後でIPが変わると、家中のインターネットが使えなくなります
 3. **土台のOSを入れる**：Proxmox VE か、Ubuntu Server などにDockerを入れる形です。**OSを入れると、そのディスクの中のデータは消えます。NASに入れるHDDは初期化で、OSを入れるためのUSBメモリは書き込みで、中身が消えます。** Proxmox のスナップショットで戻せるのは仮想マシンとコンテナで、**Proxmox 本体の設定を壊した場合は、スナップショットでは戻りません**
-4. **サービスを1つずつ足す**：[Dockerで動かす自宅サービス](/articles/docker-self-hosting-10/)に、導入の順番をまとめています
+4. **サービスを1つずつ足す**：入れる物ごとに、そのソフトの公式の手順と、要るメモリを確かめてから足します（要るメモリの出し方は[ミニPCの比較](/articles/mini-pc-osusume-2026/#memory-ssd)）
 5. **バックアップを設定する**：日付ごとの世代を残すスクリプトは、[NASバックアップの3-2-1ルール](/articles/nas-backup-3-2-1-rule-guide/)の物を、短くせずに使ってください。当サイトで動かして確かめた物ではないので、最初は試し用のフォルダで、控えができることと戻せることを確かめてから使います
-6. **外から使うなら**：ルーターのポートを開けて直接公開するのは避け、[TailscaleなどのVPN](/articles/tailscale-home-server-remote-access-2026/)を使います
+6. **外から使うなら**：ルーターのポートを開けて直接公開するのは避け、TailscaleなどのVPNを使います（Tailscaleの[公式の説明](https://tailscale.com/kb/)（英語））
 
 以前この記事に載せていたバックアップのスクリプト（backup-all.sh）を使っている人は、上の3-2-1ルールの記事のスクリプトに置きかえ、試し用のフォルダで確かめてから使ってください。
 

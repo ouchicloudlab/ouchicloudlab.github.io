@@ -152,7 +152,7 @@ EliteDesk 800 G4 は、QuickSpecs の中にアイドルの値が2つ（シリー
 | 15W | 仮の値 | 約4,073円 | 約20,367円 |
 | 30W | ProDesk 400 G5 の「最大」（公式） | 約8,147円 | 約40,734円 |
 
-6W・8W・15W は、**出典のない仮の値**です。ThinkCentre・EliteDesk・OptiPlex は公式の値を確かめられていないので、機種の名前を付けて並べていません。かりに6〜8Wなら、年に約1,629〜2,172円です。動画の変換などで CPU を使う時間が長いと、電力は上がります。自分の1台の値は、[ワットチェッカーで測る方法](/articles/watt-checker-home-server-power-measurement/) で確かめられます。
+6W・8W・15W は、**出典のない仮の値**です。ThinkCentre・EliteDesk・OptiPlex は公式の値を確かめられていないので、機種の名前を付けて並べていません。かりに6〜8Wなら、年に約1,629〜2,172円です。動画の変換などで CPU を使う時間が長いと、電力は上がります。自分の1台の値は、[5年間の総額の「電気代の出し方」](/sogaku/#denkidai) の方法で確かめられます。
 
 <!-- FIGURE -->
 
@@ -188,7 +188,7 @@ ProDesk 400 G5 を5年使う総額は、本体 約9,000円＋電気代 約6,789�
 
 中古の法人機は、Windows のライセンスが付かない状態で売られていることがあります。「Windows 付き」と書いていない出品は、OS を自分で入れる前提で考えてください。Linux のサーバーにするなら、ここは問題になりません。
 
-Proxmox VE の入れ方は、[Proxmox入門](/articles/proxmox-nyumon-minipc/) と公式の手順にまかせ、ここでは中古の法人機で気をつける点だけ書きます。
+Proxmox VE の入れ方は、公式の手順と [TrueNAS・Unraid・Proxmoxの比較](/articles/truenas-unraid-proxmox-comparison-2026/#proxmox) にまかせ、ここでは中古の法人機で気をつける点だけ書きます。
 
 1. 起動の直後に BIOS の画面を開き、USB メモリから起動する順にします。開くキーは起動時の画面か、メーカーの説明で確かめます（例：F1、F2、F10）。
 2. Proxmox VE は 8.1 から Secure Boot に対応しています。古い ISO で起動しないときだけ、Secure Boot を切って試します。
@@ -256,7 +256,7 @@ A. vPro に対応した CPU とチップセットの個体なら使えること�
 - M920q と ProDesk の約9,000円の差は、通常5Wの前提では5年の電気代で埋まらない。高い機種は機能で選ぶ
 - OptiPlex の M.2 は、型番ごとの公式の仕様で確かめる
 
-ほかの省電力の機種と比べたい人は、[省電力ミニPC](/articles/low-power-mini-pc-idle-under-10w-home-server/)、メモリと SSD の交換は [ミニPCのメモリ増設・SSD換装ガイド](/articles/mini-pc-memory-ssd-upgrade-guide/) をご覧ください。
+ほかの省電力の機種と比べたい人は、[省電力ミニPC](/articles/low-power-mini-pc-idle-under-10w-home-server/)、メモリと SSD を増やせるかは [ミニPCの比較の「メモリとSSDを増やせるか」](/articles/mini-pc-osusume-2026/#memory-ssd) をご覧ください。
 
 ---
 ※中古の価格は2026年11月28日時点の目安で、状態や付属品で変わります。仕様と消費電力は、LenovoのPSREF、HPのQuickSpecs・仕様表の記載です（2026年12月24日確認）。OptiPlexはDellの公式資料を確かめられていません。電気代は31円/kWhで編集部が計算した値で、実測ではありません。6W・8W・15Wは仮の値です。購入前に最新の出品と仕様をご確認ください。

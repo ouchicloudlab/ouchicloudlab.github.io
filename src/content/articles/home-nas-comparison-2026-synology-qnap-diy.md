@@ -145,6 +145,25 @@ NASは1日中つけておく物です。公式の電力は「アクセス時」�
 
 自作は、ミニPCのSATAの口が少ないことが多いので、3.5インチHDDを何台もつなぐ前に、口の数と電源を確かめてください。本体の候補は[ミニPCおすすめ5選](/articles/mini-pc-osusume-2026/)にあります。
 
+<h2 id="ssd-cache">SSDキャッシュは要るか</h2>
+
+下の商品カードの市販の3機種（DS223j・DS425+・TS-464）のうち、M.2のSSDをキャッシュとして足せるのは DS425+ と TS-464 です（どちらもM.2×2。各社の仕様書）。DS224+・DS225+ は、仕様書でM.2の有無を確かめてください。**最初に買う物ではありません。** 次の3つを確かめてから決めます。SSDの値段は、この記事の価格の目安に入れていません。
+
+**1. 使えるSSDが決まっている機種がある**：Synologyの2025年以降のPlusシリーズ（DS425+ など）は、メーカーの互換性リストにないM.2 SSDでは、キャッシュを新しく作れません（[Synologyの説明](https://kb.synology.com/en-global/DSM/tutorial/Drive_compatibility_policies)、英語）。DS425+ のリストにあるのは、Synology製の SNV5420・SNV3410・SNV3400 だけです（2026年12月23日確認）。ほかの機種も、[Synologyの互換性リスト](https://www.synology.com/ja-jp/compatibility)やQNAPの互換性リストで、機種とSSDの型番を確かめてから買ってください。
+
+**2. 効くのは、小さいデータをあちこち読み書きする使い方**：QNAPの[キャッシュの作り方の説明](https://docs.qnap.com/operating-system/quts-hero/5.0.x/en-us/creating-the-ssd-cache-7EE67CF5.html)（QuTS hero 5.0.x、英語）は、小さいデータだけをSSDに載せる「Random I/O」を仮想化やデータベース向け、大きいデータも載せる「All I/O」を動画の配信や大きいファイル向けとしています。同じ説明は、HDDの台数がSSDの3倍以上あるRAID（RAID 0・5・6・10）なら、連続した読み書きではHDDの側のほうが速くなりうる、とも書いています。写真や動画をしまう・家族でファイルを共有する、といった大きいファイルを1回ずつ読み書きする使い方では、速さはHDDとLANで決まります（[家庭内LANを速くする記事](/articles/home-2-5gbe-network-2026/)で計算しています）。
+
+**3. 選んだSSDの中身は消え、書き込みに使うなら2枚以上**：QNAPの同じ説明では、キャッシュに選んだSSDのデータはすべて消えます。読み取りのキャッシュはSSD 1枚から作れますが、書き込み（write log）に使うなら2枚以上の偶数枚が要ります。種類はあとから変えられず、変えるときはキャッシュを消して作り直します。SSDの費用は、書き込みにも使うなら2枚分で考えてください。
+
+**自作（TrueNAS）の場合**：読み取りのキャッシュ（L2ARC）について、[TrueNASのハードウェアの手引き](https://www.truenas.com/docs/scale/25.04/gettingstarted/scalehardwareguide/)（英語）は、メモリ（ARC）のほうが速く、L2ARCの管理にもメモリを使うとしています。容量の目安はメモリの5〜20倍、L2ARC 50GBごとにメモリ約1GBを足す、とあります。
+
+| メモリ | L2ARCの目安（5〜20倍） | いちばん大きくした時に管理に使うメモリ |
+|---|---|---|
+| 8GB（TrueNASの最低） | 40〜160GB | 160 ÷ 50 ＝ 約3.2GB |
+| 16GB | 80〜320GB | 320 ÷ 50 ＝ 約6.4GB |
+
+メモリが8GBのままだと、L2ARCの管理に4割ほどを使う計算です。自作では、SSDを足す前に、メモリを増やせるかを先に見てください（ミニPCのメモリの上限は[ミニPCの比較](/articles/mini-pc-osusume-2026/)）。
+
 ## NASのほかに、最初の予算に入れる物
 
 - **HDD**：NAS用で、CMR方式の物にします。WD Red（無印）の2〜6TBは、RAIDの作り直しが遅くなりやすいSMR方式です（[WD の資料](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-hdd/product-brief-western-digital-wd-red-hdd.pdf)、英語）。型番ごとの電力は[データ表のHDD](/data/#cat-hdd)と[NAS用HDDの比較](/articles/nas-hdd-comparison-wd-red-ironwolf/)にあります。
