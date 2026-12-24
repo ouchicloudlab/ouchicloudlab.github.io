@@ -405,3 +405,5 @@ details.more[open] { padding-bottom: 6px; }
 #sg fieldset { min-width: 0; }
 #sg select, #sg input { max-width: 100%; box-sizing: border-box; }
 #sg select { width: 100%; }
+.home-q { margin: 1.4em 0 .2em; font-size: 1.1rem; }
+.home-q-note { margin: 0 0 .6em; color: var(--muted); font-size: .92em; }
