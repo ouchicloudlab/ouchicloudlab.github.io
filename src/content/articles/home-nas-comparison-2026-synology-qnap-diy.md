@@ -84,7 +84,7 @@ chart:
 
 **保存したいのが4TBまでで、手間をかけたくないなら、2ベイのNAS（例：DS223j）にHDDを2台入れたRAID1で足ります。** 4TBより多いか、あとからHDDを足したいなら4ベイ、動画の変換もさせたいならIntelのCPUの4ベイ（TS-464）です。そもそもNASが要るかは、[診断](/shindan/)で「買わなくてよい」も含めて確かめられます。
 
-ここでの電力と仕様は、各社の公式の仕様書の値です（[DS223j](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/23-year/DS223j/jpn/Product_Spec_DS223j_jpn.pdf）・[DS425+](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/25-year/DS425+/jpn/Product_Spec_DS425+_jpn.pdf）・[TS-464](https://www.qnap.com/ja-jp/product/ts-464/specs/hardware）、2026年12月24日確認）。当サイトで機材を動かして測った値ではありません。
+ここでの電力と仕様は、各社の公式の仕様書の値です（[DS223j](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/23-year/DS223j/jpn/Product_Spec_DS223j_jpn.pdf)・[DS425+](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/25-year/DS425+/jpn/Product_Spec_DS425+_jpn.pdf)・[TS-464](https://www.qnap.com/ja-jp/product/ts-464/specs/hardware)、2026年12月24日確認）。当サイトで機材を動かして測った値ではありません。
 
 ## 2ベイか4ベイか：使える容量で決める
 
