@@ -75,6 +75,42 @@ function decide0(a){
   r.push('lab'); return {ans:'minipc',why:r};
 }`;
 
+// 最初の費用。値は /articles/jitaku-server-nyumon/ の「最初にかかるお金」と同じ（1か所の表。記事の値を変えたら、ここも変える）
+export const PRICE = { checked: "2026年11月28日", ext: 33000, nas2body: 33000, hdd4: 29990, minipc: 53900, usedMin: 9000, usedMax: 18000, cloud: CLOUD.value };
+export const CAP = { low: 30000, mid: 70000, high: null };
+export const BUDGET_LABEL = { low: "3万円まで", mid: "3万〜7万円", high: "7万円より多く" };
+
+// 答えの構成の費用・予算を超えるか・予算の中でできること。ページとテストが同じ物を使う（P＝PRICE、C＝CAP）
+export const COST = `function yen(n){return n.toLocaleString('ja-JP')+'円';}
+function cost(d,a){
+  var e=P.ext;
+  switch(d.ans){
+    case 'cloud': return {min:0,max:0,parts:'機材は買わない（クラウドの2TBのプランは月'+yen(P.cloud)+'）'};
+    case 'short': return {min:0,max:0,parts:'まだ買わない'};
+    case 'ext_own': return {min:0,max:0,parts:'持っている物を使う（控えの2台目を足すと、4TBの例で'+yen(e)+'）'};
+    case 'pc_reuse': return {min:0,max:0,parts:'持っている物を使う（外付けHDDを足すと、4TBの例で'+yen(e)+'）'};
+    case 'ext_buy': return {min:e*2,max:e*2,parts:'外付けHDD 4TB（HD-LE4U3-BB）×2 ＝ '+yen(e)+'×2'};
+    case 'nas2': var n=P.nas2body+P.hdd4*2+e; return {min:n,max:n,parts:'DS223j ＋ WD Red Plus 4TB×2 ＋ 控えの外付けHDD ＝ '+yen(P.nas2body)+'＋'+yen(P.hdd4*2)+'＋'+yen(e)};
+    case 'nas4': var m=P.nas2body+P.hdd4*2+e; return {min:m,max:null,parts:'4ベイの本体とHDD（2ベイの例の'+yen(m)+'より高くなります）'};
+    case 'minipc': return {min:P.minipc+e,max:P.minipc+e,parts:'MINI-S13 Pro ＋ 外付けHDD 4TB ＝ '+yen(P.minipc)+'＋'+yen(e)};
+    case 'used': if(a.use==='lab') return {min:P.usedMin,max:P.usedMax,parts:'中古の法人向けミニPC（記事の6機種で約'+yen(P.usedMin)+'〜'+yen(P.usedMax)+'）'};
+      return {min:P.usedMin+e,max:P.usedMax+e,parts:'中古の法人向けミニPC（約'+yen(P.usedMin)+'〜'+yen(P.usedMax)+'）＋ 録画をためる外付けHDD 4TB（'+yen(e)+'）'};
+  }
+}
+function alt(d,a){
+  var e=P.ext;
+  if(d.ans==='ext_buy') return 'いまは買わずに、クラウドの2TBのプラン（最初の費用0円・月'+yen(P.cloud)+'）に入る量なら、そこで始めて、予算がたまってから外付けHDDを2台にする形があります。外付けHDDを1台だけ先に買う形もあります（4TBの例で'+yen(e)+'）。2台目ができるまでは、大事な物をクラウドなど、もう1か所にも置いてください。';
+  if(d.ans==='nas2') return '外付けHDDを2台（1台は控え。4TBの例で'+yen(e*2)+'）にして、ふだんのPCにつないで使う形があります。1日中つけておく共有は、予算がたまってからNASにしてください。';
+  if(d.ans==='minipc') return 'ミニPCだけ先に買う形があります（'+yen(P.minipc)+'）。'+(a.use==='video'?'録画をためる外付けHDDは、量が増えてから足してください（4TBの例で'+yen(e)+'）。それまでの録画は、ミニPCの中だけに置かず、大事な物はもう1か所にも控えを。':'外付けHDDは、要るようになってから足してください。')+'費用をもっとおさえるなら、中古の法人向けミニPC（約'+yen(P.usedMin)+'〜'+yen(P.usedMax)+'）もあります。';
+  if(d.ans==='used') return '中古のミニPCだけ先に買い（約'+yen(P.usedMin)+'〜'+yen(P.usedMax)+'）、録画をためる外付けHDDは、予算がたまってから足す形があります。中古は保証が短いことが多いので、大事な録画は、ミニPCの中だけに置かず、もう1か所にも控えを。';
+  return '';
+}
+function judge(d,a){
+  var c=cost(d,a), cap=C[a.budget]; if(cap==null) cap=Infinity;
+  var mx=c.max==null?Infinity:c.max;
+  return {c:c, cap:cap, over:mx>cap, sure:c.min>cap, alt:alt(d,a)};
+}`;
+
 export const WHY = {
   cloud_small: `1TBまでなら、クラウドの2TBのプランで足ります（例：${CLOUD.title}で月${CLOUD.value.toLocaleString("ja-JP")}円、${CLOUD.checked}確認）。機材を買う・置く・こわれたら直す手間がありません。`,
   cloud_mid: `1日中つけておかないなら、家に置く機材より、クラウドのほうが使いやすい場合が多いです。2TB・5TBのプランがあるので、容量に足りるプランの料金で、5年の総額を比べてください。`,
@@ -117,6 +153,15 @@ export const NEXT = {
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+function costTable() {
+  const P = PRICE, C = CAP;
+  const f = new Function("P", "C", `${COST}; return { cost, judge };`)(P, C);
+  const rows = [["cloud", {}], ["short", {}], ["ext_own", {}], ["pc_reuse", {}], ["ext_buy", {}], ["nas2", {}], ["nas4", {}], ["minipc", {}], ["used", { use: "lab" }], ["used", { use: "video" }]];
+  const amt = (c) => c.max == null ? `${c.min.toLocaleString("ja-JP")}円より高い` : c.min === c.max ? `${c.min.toLocaleString("ja-JP")}円` : `${c.min.toLocaleString("ja-JP")}〜${c.max.toLocaleString("ja-JP")}円`;
+  const fits = (c) => ["low", "mid", "high"].filter((b) => C[b] == null || (c.max != null && c.max <= C[b])).map((b) => BUDGET_LABEL[b]).join("・") || "—";
+  return `<div class="table-wrap"><table><thead><tr><th>答え</th><th>買う物</th><th>最初の費用</th><th>予算の中に入る答え</th></tr></thead><tbody>${rows.map(([k, a]) => { const c = f.cost({ ans: k }, a); return `<tr><td>${esc(ANSWERS[k].title.split("（")[0].split("：")[0])}${k === "used" ? (a.use === "lab" ? "（試す用途）" : "（動画）") : ""}</td><td>${esc(c.parts)}</td><td>${esc(amt(c))}</td><td>${esc(fits(c))}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+
 export function shindanPageBody() {
   const qs = QUESTIONS.map((q, i) => `
   <fieldset class="sd-q"><legend>${i + 1}. ${esc(q.q)}</legend>
@@ -131,12 +176,15 @@ export function shindanPageBody() {
   <form id="sd" class="sd-form" onsubmit="return false">${qs}
   </form>
   <div id="sd-out" aria-live="polite"><p class="sd-note">5つの質問に答えると、ここに答えが出ます。</p></div>
+  <h2>答えごとの最初の費用（目安）</h2>
+  <p>${esc(PRICE.checked)}時点の価格の目安です。4TBの構成で、控えのHDDも入れています。内わけと電気代は、<a href="/articles/jitaku-server-nyumon/">自宅サーバー入門</a>の「最初にかかるお金」と同じ値です。答えた予算を超えるときは、答えの上に「予算を超えます」と金額、予算の中でできる形を出します。</p>
+  ${costTable()}
   <h2>この診断の決め方</h2>
   <p>答えは、用途・容量・予算・置き場所・持っている物から、決まった順で選びます（下の表）。当サイトで機材を動かして測った結果ではありません。値段や容量の線（1TB・4TB・3万円・7万円）は、当サイトが選ぶための目安です。</p>
   <ul>
     <li>写真や書類で1TBまで → クラウド（買わなくてよい）</li>
     <li>1日中つけておかない → 外付けHDD（持っていれば買わなくてよい）か、クラウド</li>
-    <li>予算が3万円まで → 外付けHDD 2台か、中古の法人向けミニPC、手持ちのPC</li>
+    <li>予算が3万円まで → 手持ちのPC・外付けHDD、中古の法人向けミニPC、外付けHDD 2台（4TBの例で66,000円なので、予算を超えると出します）</li>
     <li>家族と共有して1日中動かす → 2ベイのNAS（4TBより多く、予算に余裕があれば4ベイ）</li>
     <li>動画の変換や、いろいろなソフトを試す → ミニPC（手持ちのPCがあれば、まずそれ）</li>
   </ul>
@@ -145,6 +193,8 @@ export function shindanPageBody() {
 <script>
 (function(){
   ${DECIDE}
+  var P=${JSON.stringify(PRICE)}, C=${JSON.stringify(CAP)}, BL=${JSON.stringify(BUDGET_LABEL)};
+  ${COST}
   var ANS=${JSON.stringify(ANSWERS)}, WHY=${JSON.stringify(WHY)}, NEXT=${JSON.stringify(NEXT)}, PLACE=${JSON.stringify(PLACE_NOTE)};
   function val(n){var e=document.querySelector('#sd input[name="'+n+'"]:checked');return e?e.value:null;}
   function show(){
@@ -154,8 +204,12 @@ export function shindanPageBody() {
     var d=decide(a), A=ANS[d.ans];
     var why=d.why.map(function(k){return '<li>'+WHY[k]+'</li>';}).join('');
     var place=(PLACE[a.place]&&A.buy&&d.ans!=='cloud')?'<p class="sd-note">'+PLACE[a.place]+'</p>':'';
+    var j=judge(d,a), c=j.c;
+    var amount=c.max==null?'2ベイの例の'+yen(c.min)+'より高い':(c.min===c.max?'約'+yen(c.min):'約'+yen(c.min)+'〜'+yen(c.max));
+    var over=j.over?'<div class="sd-over"><p><strong>答えた予算（'+BL[a.budget]+'）を'+(j.sure?'超えます':'超えることがあります')+'。</strong>下の答えの構成は'+amount+'です（'+P.checked+'の価格の目安）。</p>'+(j.alt?'<p><strong>予算の中でできること：</strong>'+j.alt+'</p>':'')+'</div>':'';
+    var costp='<p><strong>最初の費用：</strong>'+c.parts+(c.max===0?'':'（'+amount+'）')+'。'+P.checked+'の価格の目安です。</p>';
     var next=NEXT[d.ans].map(function(x){return '<li><a href="'+x[0]+'">'+x[1]+'</a></li>';}).join('');
-    document.getElementById('sd-out').innerHTML='<div class="sd-answer" tabindex="-1"><p class="sd-label">答え</p><h2>'+A.title+'</h2><p><strong>なぜ：</strong></p><ul>'+why+'</ul>'+place+'<p><strong>次に確かめること：</strong></p><ul>'+next+'</ul></div>';
+    document.getElementById('sd-out').innerHTML='<div class="sd-answer" tabindex="-1">'+over+'<p class="sd-label">答え</p><h2>'+A.title+'</h2>'+costp+'<p><strong>なぜ：</strong></p><ul>'+why+'</ul>'+place+'<p><strong>次に確かめること：</strong></p><ul>'+next+'</ul></div>';
   }
   var shown=false;
   document.querySelectorAll('#sd input').forEach(function(i){i.addEventListener('change',function(){ var ok=show(); if(ok!==false&&!shown){ shown=true; document.getElementById('sd-out').scrollIntoView({behavior:'smooth',block:'start'}); } });});

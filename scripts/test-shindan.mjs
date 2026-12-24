@@ -1,8 +1,11 @@
 // 診断の答えを、全部の組み合わせ（3^5 = 243通り）で通す。おかしな答えがあれば数を出して止まる。
 // 使い方：node scripts/test-shindan.mjs [--md]
-import { QUESTIONS, ANSWERS, DECIDE, WHY, NEXT } from "./shindan.mjs";
+import { QUESTIONS, ANSWERS, DECIDE, WHY, NEXT, COST, PRICE, CAP } from "./shindan.mjs";
+import { readFileSync } from "node:fs";
 
 const decide = new Function(`${DECIDE}; return decide;`)();
+const { cost, judge } = new Function("P", "C", `${COST}; return { cost, judge };`)(PRICE, CAP);
+const article = readFileSync(new URL("../src/content/articles/jitaku-server-nyumon.md", import.meta.url), "utf8");
 const combos = [];
 const rec = (i, a) => {
   if (i === QUESTIONS.length) { combos.push({ ...a }); return; }
@@ -32,6 +35,9 @@ const RULES = [
   ["4ベイは予算7万円より多い時だけ", (a, d) => d.ans !== "nas4" || a.budget === "high"],
   ["動画と試す用途にクラウドを出さない", (a, d) => a.use === "files" || d.ans !== "cloud"],
   ["外付けHDDを持っていない人に ext_own を出さない", (a, d) => d.ans !== "ext_own" || a.have === "ext"],
+  ["最初の費用が、答えた予算の中か、超えると出して予算の中でできる形も出す", (a, d) => { const j = judge(d, a); return !j.over || j.alt.length > 0; }],
+  ["予算の判定が金額と合う", (a, d) => { const j = judge(d, a), c = j.c; const mx = c.max == null ? Infinity : c.max; return j.over === (mx > j.cap); }],
+  ["費用の金額が、入門記事の「最初にかかるお金」の表と同じ", (a, d) => { const c = cost(d, a); if (d.ans === "used" || d.ans === "nas4" || c.max === 0) return true; return article.includes(c.min.toLocaleString("ja-JP") + "円"); }],
   ["手持ちのPCがない人に pc_reuse を出さない", (a, d) => d.ans !== "pc_reuse" || a.have === "pc"],
 ];
 

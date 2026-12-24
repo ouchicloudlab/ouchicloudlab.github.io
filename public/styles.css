@@ -368,6 +368,8 @@ a:hover { text-decoration: underline; }
 .sd-answer h2 { margin: .2em 0 .5em; font-size: 1.15rem; }
 .sd-label { margin: 0; font-size: .8em; color: var(--accent); font-weight: 700; }
 .sd-note { font-size: .9em; color: var(--muted); }
+.sd-over { border-left: 4px solid var(--c-warning, #f6ad55); background: var(--bg); padding: .5em .8em; margin: 0 0 .8em; border-radius: 6px; }
+.sd-over p { margin: .3em 0; }
 
 /* 囲み枠・折りたたみ（姉妹サイトと同じ。2026-12-25） */
 :root { --c-point: #4fd1c5; --c-warning: #f6ad55; --c-note: #63b3ed; --c-check: #48bb78; }
