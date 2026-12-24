@@ -110,7 +110,7 @@ chart:
 
 Synologyの公式サイトでは、Dockerを動かすパッケージ「Container Manager」の対応機種に、DS223jが入っています。つまり「安いNASではDockerが使えない」わけではありません。
 
-問題はメモリです。DS223jのメモリは1GBで、公式の仕様に増設の案内は見当たりません。たとえば写真管理のImmichは、公式の必要条件で**最低6GB、推奨8GBのメモリ**を求めています。機械学習の機能を切れば4GBでも動かせるとされていますが、それでも1GBでは足りません。
+問題はメモリです。DS223jのメモリは1GBで、[公式の仕様](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/23-year/DS223j/jpn/Product_Spec_DS223j_jpn.pdf)に増設の案内は見当たりません。たとえば写真管理のImmichは、[公式の必要条件](https://docs.immich.app/install/requirements)（英語）で**最低6GB、推奨8GBのメモリ**を求めています。機械学習の機能を切れば4GBでも動かせるとされていますが、それでも1GBでは足りません。
 
 小さなアプリを1つ試す程度ならNASでも足りることがありますが、**Dockerが目的なら、最初からミニPCを選ぶほうが遠回りになりません**。Immichを使う手順は [Immichの構築ガイド](/articles/immich-selfhosted-google-photos-alternative-guide/) で説明しています。
 
@@ -173,7 +173,7 @@ RAID1は、ディスク1台の故障に備えるものです。間違えて消�
 | N150のミニPC（仮の値・低め） | 6W | 約1,630円 |
 | N150のミニPC（仮の値・高め） | 10W | 約2,720円 |
 
-DS223jの値はメーカーの公表値です。Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測るので、HDDの電力はこの値に入っています（[機材のデータ表](/data/#cat-nas)）。実際のNASは、読み書き中と休止中を行き来するので、2つの間になります。ミニPCの6W・10Wは**仮の値**で、出典はありません（MINI-S13 Proのアイドルの公式の値は確認できていません）。参考として、Intel N100 の Beelink Mini S12 Pro は、第三者の実測で約6〜9Wです（[省電力ミニPCの記事](/articles/low-power-mini-pc-idle-under-10w-home-server/)）。アプリの負荷がかかると、ミニPCの電力はこれより増えます。
+DS223jの値はメーカーの公表値です。[Synologyの測定方法の案内](https://kb.synology.com/ja-jp/DSM/tutorial/How_is_power_consumption_tested_on_Synology_devices)では、3.5インチ対応の機種はドライブを全部入れた状態で測るので、HDDの電力はこの値に入っています（[機材のデータ表](/data/#cat-nas)）。実際のNASは、読み書き中と休止中を行き来するので、2つの間になります。ミニPCの6W・10Wは**仮の値**で、出典はありません（MINI-S13 Proのアイドルの公式の値は確認できていません）。参考として、Intel N100 の Beelink Mini S12 Pro は、第三者の実測で約6〜9Wです（[省電力ミニPCの記事](/articles/low-power-mini-pc-idle-under-10w-home-server/)）。アプリの負荷がかかると、ミニPCの電力はこれより増えます。
 
 上の表で比べると、年間の差は大きくて3,000円ほどです。ミニPCでアプリをたくさん動かすと、この差は変わります。それでも、**電気代は、最初の1台を決める理由にはなりにくい**と考えてよいでしょう。自分の機器で確かめたい場合は、[ワットチェッカーで測る方法](/articles/watt-checker-home-server-power-measurement/) があります。HDDやUPSまで入れた5年の総額は、[5年間の総額](/sogaku/)で、DS223jなどを一覧から選んで計算できます。
 
