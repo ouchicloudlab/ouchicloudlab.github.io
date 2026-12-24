@@ -198,7 +198,7 @@ Proxmox VEが向くのは、**ミニPC1台で、仮想マシンやコンテナ�
 
 1台でNASと仮想マシンを両方やりたい場合、Proxmox VEの中にTrueNASを仮想マシンとして入れる方法があります。ただしTrueNASは、[公式のブログ](https://www.truenas.com/blog/yes-you-can-virtualize-freenas/)（英語）で、大事なデータを置くなら**ディスクをまとめる HBA（拡張カード）を丸ごと VM に渡す方法だけ**を勧めています。ディスクを1台ずつ割り当てる方法や仮想ディスクは避けてください。HBAを渡すにはCPUとマザーボードのVT-d/AMD-Viが必要で、HBAを挿すPCIeの差し込み口も要ります。差し込み口のないミニPCでは、この方法はとれません。
 
-ミニPCの機種選びは [自宅サーバー向けミニPCおすすめ比較](/articles/mini-pc-osusume-2026/) を、新品より安く始めたい場合は [中古法人ミニPCの選び方](/articles/used-business-mini-pc-home-server-guide/) をご覧ください。
+ミニPCの機種選びは [自宅サーバー向けミニPC 5機種の比較](/articles/mini-pc-osusume-2026/) を、新品より安く始めたい場合は [中古法人ミニPCの選び方](/articles/used-business-mini-pc-home-server-guide/) をご覧ください。
 
 ## Unraidに足したHDDは消える、RAIDZの守りの強さは最初に決める
 

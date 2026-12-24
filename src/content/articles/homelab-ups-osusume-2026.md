@@ -328,7 +328,7 @@ UPSで見落とされがちなのがランニングコストです。内蔵バ�
 **Q. 雷が直撃したらUPSで守れますか？**
 直撃雷は防げません。UPSやサージプロテクタが防げるのは、近隣への落雷による誘導雷（電線を伝わってくる過電圧）までです。雷が多い地域では、外出時や雷雨時にコンセントを抜くのが最も確実です。
 
-自宅サーバーの構成全体については [自宅サーバーとは？初心者向け完全ガイド](/articles/jitaku-server-nyumon/)、NASのデータ保護については [自宅NASおすすめ比較](/articles/home-nas-comparison-2026-synology-qnap-diy/) もあわせてご覧ください。
+自宅サーバーの構成全体については [自宅サーバー入門（何をしたいかで決める）](/articles/jitaku-server-nyumon/)、NASのデータ保護については [自宅NASは2ベイか4ベイか](/articles/home-nas-comparison-2026-synology-qnap-diy/) もあわせてご覧ください。
 
 ---
 

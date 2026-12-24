@@ -138,7 +138,7 @@ NASは、仕様書の向き以外で寝かせて置かないでください（[D
 
 幅は、2ベイのNAS（100〜108mm）とミニPC（117〜179mm）は10インチの254mmより十分狭く、4ベイのNAS（170〜199mm）は内側の幅を確かめる必要があります。
 
-UPS（停電の備え）は、データ表の値でCyberPower CPJ500 が奥行き279.5mm、APC BR1000S-JP が奥行き382mmで、奥行き212mmのラックには入りません。ラックの横か下に置く前提で考えてください。UPSの選び方は[自宅サーバー向けUPSのおすすめ](/articles/homelab-ups-osusume-2026/)にまとめています。
+UPS（停電の備え）は、データ表の値でCyberPower CPJ500 が奥行き279.5mm、APC BR1000S-JP が奥行き382mmで、奥行き212mmのラックには入りません。ラックの横か下に置く前提で考えてください。UPSの選び方は[自宅サーバーのUPSの選び方](/articles/homelab-ups-osusume-2026/)にまとめています。
 
 ## 重さ：DS425+にHDD 4台で約4.38kg。棚の耐荷重と比べる
 
@@ -204,9 +204,9 @@ sudo smartctl -a /dev/sda | grep -i temperature
 ## ミニPC1台だけ、19インチの機器があるなら、10インチのラックは選ばない
 
 - **機器がミニPC1台だけ**：ラックがなくても置けます。
-- **BS-GS2016P（幅330mm）や19インチの機器を使う予定がある**：BS-GS2016P（幅330mm）や19インチの機器（482.6mm）は10インチ（254mm）に入りません。最初から19インチのラックを考えます。
+- **BS-GS2016P（幅330mm）や19インチの機器を使う予定がある**：幅が10インチ（254mm）より広いので入りません（BS-GS2016P は330mm、19インチの機器は482.6mm）。最初から19インチのラックを考えます。
 - **手元のラックの奥行きが212mm前後**：NASはラックの外に置く前提になります。
 
-関連記事として、ラックに積むミニPCの選び方は[自宅サーバー向けミニPCのおすすめ比較](/articles/mini-pc-osusume-2026/)、NASの選び方は[家庭用NASの比較（Synology・QNAP・自作）](/articles/home-nas-comparison-2026-synology-qnap-diy/)、ラックに収める小型スイッチは[PoEスイッチで自宅ネットワークを組むガイド](/articles/poe-switch-home-network-guide/)、停電対策は[自宅サーバー向けUPSのおすすめ](/articles/homelab-ups-osusume-2026/)もあわせてご覧ください。
+関連記事として、ラックに積むミニPCの選び方は[自宅サーバー向けミニPC 5機種の比較](/articles/mini-pc-osusume-2026/)、NASの選び方は[家庭用NASの比較（Synology・QNAP・自作）](/articles/home-nas-comparison-2026-synology-qnap-diy/)、ラックに収める小型スイッチは[PoEスイッチで自宅ネットワークを組むガイド](/articles/poe-switch-home-network-guide/)、停電対策は[自宅サーバーのUPSの選び方](/articles/homelab-ups-osusume-2026/)もあわせてご覧ください。
 
 ※寸法・重さ・消費電力は各社の公式の仕様の値（機材のデータ表、2026年12月24日確認）です。電気代は31円/kWhで計算した目安で、契約のプランで変わります。

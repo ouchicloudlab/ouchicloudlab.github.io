@@ -247,7 +247,7 @@ HDDの電力は[機材のデータ表](/data/)にあるメーカーの公式の�
 
 <!-- PRODUCTS -->
 
-USB接続のHDDケースを選ぶときの注意は [複数台用の外付けHDDケースはNAS代わりになる？](/articles/usb-hdd-enclosure-multi-bay-nas-alternative/)、HDDの違いは [NAS用HDDおすすめ比較2026](/articles/nas-hdd-comparison-wd-red-ironwolf/)、ほかのミニPCは [自宅サーバー向けミニPCおすすめ5選](/articles/mini-pc-osusume-2026/) で比べています。
+USB接続のHDDケースを選ぶときの注意は [複数台用の外付けHDDケースはNAS代わりになる？](/articles/usb-hdd-enclosure-multi-bay-nas-alternative/)、HDDの違いは [NAS用HDD 5機種の比較](/articles/nas-hdd-comparison-wd-red-ironwolf/)、ほかのミニPCは [自宅サーバー向けミニPC 5機種の比較](/articles/mini-pc-osusume-2026/) で比べています。
 
 ## 構築手順の要点
 
@@ -267,7 +267,7 @@ USB接続のHDDケースを選ぶときの注意は [複数台用の外付けHDD
 - **フィンガープリントの入力漏れ**：Proxmox VE側でストレージを追加しても接続エラーになる場合、まずここを疑います。PBSの証明書を作り直すと値が変わり、入れ直しが必要です。
 - **容量が空かない**：pruneだけでは空きません。GCのスケジュールが入っているか、prune後に日をあけてGCが2回以上走ったかを確認します。
 - **USB HDDのデータストアが見えなくなる**：ケーブルの抜けや電源の不安定で、マウントが外れることがあります。PBSは、予定したverify・GC・同期の結果を通知できます（公式のメンテナンスの章）。ジョブの失敗に気づけるようにしておきます。
-- **停電でデータストアが壊れる**：24時間動かすPBSには、[自宅サーバーのUPS（無停電電源）おすすめと選び方](/articles/homelab-ups-osusume-2026/) で紹介しているような自動シャットダウンの連携も検討してください。
+- **停電でデータストアが壊れる**：24時間動かすPBSには、[自宅サーバーのUPSの選び方](/articles/homelab-ups-osusume-2026/) で紹介しているような自動シャットダウンの連携も検討してください。
 
 ## PBSを使わなくていい人
 
@@ -276,7 +276,7 @@ PBSは機材と管理の手間が1つ増えます。次のような場合は、v
 - **VMやLXCが1〜2台で、実データが小さい**：たとえば実データ50GB・圧縮後35GB（0.7倍は仮の値）なら、vzdumpで7世代残しても約245GBです。既存のNASに収まるなら、PBSを足す理由は薄くなります。
 - **世代は3つあれば足りる**：グラフのとおり、世代が少ないほどPBSとの差は縮みます。
 - **VMの中身を作り直せる**：Docker compose のファイルとデータフォルダさえNASにあれば戻せる構成なら、VM丸ごとの世代管理は要りません。
-- **Proxmox VEを使っていない**：TrueNASやUnraidなど別のOSの場合は [TrueNAS・Unraid・Proxmox比較2026](/articles/truenas-unraid-proxmox-comparison-2026/) で整理しています。
+- **Proxmox VEを使っていない**：TrueNASやUnraidなど別のOSの場合は [TrueNAS・Unraid・Proxmoxの比較](/articles/truenas-unraid-proxmox-comparison-2026/) で整理しています。
 
 Proxmox VE を選ぶ前に確かめることは、[TrueNAS・Unraid・Proxmoxの比較](/articles/truenas-unraid-proxmox-comparison-2026/#proxmox) にまとめています。
 

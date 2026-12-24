@@ -97,7 +97,7 @@ chart:
 
 決め手は、今の使用量と、1年で増える量の2つです。**見落としやすいのは、増える量のほう**です。今は1TBしか使っていなくても、毎年1TB増えるなら、4TBは2年ほどで8割まで埋まります。
 
-そもそもNASが要るかから考えたいときは、[診断](/shindan/)が使えます。この記事は容量の決め方に絞っています。WD RedとIronWolfの違いや、CMRとSMRの違いから知りたい方は、先に [NAS用HDDおすすめ比較2026](/articles/nas-hdd-comparison-wd-red-ironwolf/) をご覧ください。
+そもそもNASが要るかから考えたいときは、[診断](/shindan/)が使えます。この記事は容量の決め方に絞っています。WD RedとIronWolfの違いや、CMRとSMRの違いから知りたい方は、先に [NAS用HDD 5機種の比較](/articles/nas-hdd-comparison-wd-red-ironwolf/) をご覧ください。
 
 ## 1年で増える量は、今年の写真・動画か、毎月の使用量の差で出す
 
@@ -301,7 +301,7 @@ A. スマートフォンの写真が中心で、年100〜200GBほどの増え方
 
 関連記事もあわせてご覧ください。
 
-- [NAS用HDDおすすめ比較2026 WD RedとIronWolfの違いと選び方](/articles/nas-hdd-comparison-wd-red-ironwolf/)
+- [NAS用HDD 5機種の比較（WD Red・IronWolf・東芝 N300）](/articles/nas-hdd-comparison-wd-red-ironwolf/)
 - [NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/)
 
 ---

@@ -215,7 +215,7 @@ HDDの容量で迷う場合は、[4TBと8TBのどっちを買うか](/articles/n
 
 <!-- PRODUCTS -->
 
-ほかの機種も見てから決めたい方は、[ミニPCおすすめ5選](/articles/mini-pc-osusume-2026/) と [家庭用NASの比較](/articles/home-nas-comparison-2026-synology-qnap-diy/) をご覧ください。
+ほかの機種も見てから決めたい方は、[自宅サーバー向けミニPC 5機種の比較](/articles/mini-pc-osusume-2026/) と [家庭用NASの比較](/articles/home-nas-comparison-2026-synology-qnap-diy/) をご覧ください。
 
 ## HDDは別売り、写真はSSDだけに置かない、ポートは開けない
 

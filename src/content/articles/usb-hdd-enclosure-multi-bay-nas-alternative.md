@@ -276,7 +276,7 @@ RAIDは、1台の故障のための物で、控え（バックアップ）の代
 
 [TrueNASの公式のハードウェアの手引き](https://www.truenas.com/docs/scale/25.04/gettingstarted/scalehardwareguide/)（英語）は、USBでつないだHDDをメインの保存先に使うのは避け、使うならごく簡単なバックアップ程度にするよう案内しています。理由の一つとして、USBでつないだ機器はシリアル番号を正しく伝えず、ディスクを区別できなくなることがある、と書いています。
 
-複数台用のケースは、1本のUSBケーブルと1つの電源に全部のディスクがぶら下がっています。ケーブルが抜けたり、ケースの電源が落ちたりすれば、ディスクがまとめて見えなくなります。ZFSやソフトウェアRAIDで冗長にしたい人は、SATAでつなげる機械か、市販NASを選ぶほうが無難です。OSの選び方は [TrueNAS・Unraid・Proxmox比較2026](/articles/truenas-unraid-proxmox-comparison-2026/) にあります。
+複数台用のケースは、1本のUSBケーブルと1つの電源に全部のディスクがぶら下がっています。ケーブルが抜けたり、ケースの電源が落ちたりすれば、ディスクがまとめて見えなくなります。ZFSやソフトウェアRAIDで冗長にしたい人は、SATAでつなげる機械か、市販NASを選ぶほうが無難です。OSの選び方は [TrueNAS・Unraid・Proxmoxの比較](/articles/truenas-unraid-proxmox-comparison-2026/) にあります。
 
 ## LinuxのミニPCにつなぐときの要点
 
@@ -294,7 +294,7 @@ RAIDは、1台の故障のための物で、控え（バックアップ）の代
 
 ## 紹介した5製品
 
-HDDは別売りです。NAS向けのCMR方式のHDDを、[NAS用HDDおすすめ比較2026](/articles/nas-hdd-comparison-wd-red-ironwolf/)を参考に選んでください。
+HDDは別売りです。NAS向けのCMR方式のHDDを、[NAS用HDD 5機種の比較](/articles/nas-hdd-comparison-wd-red-ironwolf/)を参考に選んでください。
 
 <!-- PRODUCTS -->
 
@@ -318,7 +318,7 @@ HDDは別売りです。NAS向けのCMR方式のHDDを、[NAS用HDDおすすめ�
 - **Linuxの設定を自分で直す時間がない**：5製品ともLinuxはメーカーの対応外で、切り分けは全部自分でやることになる
 - **データをそのケースにしか置かない**：ケースの故障やケーブルの抜けが加わるぶん、控えなしでは特に危うい
 
-NAS本体の比較は [自宅NASおすすめ比較2026](/articles/home-nas-comparison-2026-synology-qnap-diy/) にまとめています。
+NAS本体の比較は [自宅NASは2ベイか4ベイか](/articles/home-nas-comparison-2026-synology-qnap-diy/) にまとめています。
 
 ## よくある質問
 

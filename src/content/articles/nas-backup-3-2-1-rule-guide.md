@@ -195,7 +195,7 @@ HD-LE4U3-BBは、[Synologyの互換性リスト](https://www.synology.com/en-us/
 
 ※価格は2026年11月28日時点のAmazon.co.jpの目安です。購入前にリンク先で最新価格をご確認ください。
 
-NAS本体の選び方は [自宅NASおすすめ比較2026](/articles/home-nas-comparison-2026-synology-qnap-diy/) を、USB接続の複数台用HDDケースを使う方法は [外付けHDDケースはNAS代わりになる？](/articles/usb-hdd-enclosure-multi-bay-nas-alternative/) を参照してください。
+NAS本体の選び方は [自宅NASは2ベイか4ベイか](/articles/home-nas-comparison-2026-synology-qnap-diy/) を、USB接続の複数台用HDDケースを使う方法は [外付けHDDケースはNAS代わりになる？](/articles/usb-hdd-enclosure-multi-bay-nas-alternative/) を参照してください。
 
 ## 自動バックアップの設定（要点）
 
@@ -262,6 +262,8 @@ sudo crontab -e
 ```
 
 このスクリプトは、当サイトでこのとおりに動かして確かめた物ではありません。最初は試し用のフォルダで、2日分の控えができることと、1つ戻せることを確かめてから使ってください。
+
+2026年12月23日より前に、当サイトの自宅サーバー入門・Immich の記事にあったバックアップのスクリプトを保存した人は、このスクリプトに置きかえてください。古い物には、日付のフォルダを作る行がなく、コピーが始まる前に止まります。
 
 スクリプトには「HDDがマウントされていなければ中止」「バックアップ元が空なら中止」の確認を入れます。外付けHDDをext4で初期化すると中身はすべて消えるので、`lsblk` で対象のディスクを必ず確かめてください。TrueNASやUnraidでは、GUIのタスク機能やプラグインで設定します。
 
