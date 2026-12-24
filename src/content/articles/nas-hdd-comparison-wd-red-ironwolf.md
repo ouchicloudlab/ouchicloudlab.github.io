@@ -8,246 +8,186 @@ category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
 tags: [NAS, HDD, WD Red, IronWolf, 自宅サーバー]
+chart:
+  title: "5年使ったときの1TBあたりの費用（本体の価格＋アイドルの電気代）"
+  rows:
+    - label: "東芝 N300 8TB"
+      value: 7568
+      display: "約7,568円"
+      highlight: true
+    - label: "IronWolf Pro 8TB"
+      value: 8386
+      display: "約8,386円"
+      highlight: false
+    - label: "WD Red Plus 4TB"
+      value: 8550
+      display: "約8,550円"
+      highlight: false
+    - label: "IronWolf 4TB"
+      value: 9831
+      display: "約9,831円"
+      highlight: false
+    - label: "WD Red Pro 8TB"
+      value: 11032
+      display: "約11,032円"
+      highlight: false
+  caption: "IronWolf Pro 8TB は、価格だけなら1TBあたり WD Red Plus 4TB より安いのに、電気代を足すとほとんど同じになります。"
+  note: "※価格は2026年11月28日の目安。電力は公式のアイドルの値、31円/kWh、24時間365日。"
 products:
   - name: WD Red Plus 4TB（WD40EFZZ-AJP・Amazon.co.jp限定パッケージ）
     price: "¥29,990前後"
-    rating: 4.3
-    spec: "CMR方式 / 5,400rpm / キャッシュ128MB / 3.5インチ SATA / メーカー保証3年"
+    spec: "CMR / 5,400rpm / 3.5インチ SATA / 公式の資料の値は同じ4TBの WD40EFPX のもの"
     pros:
-      - CMR方式で、RAIDの再構築中にトラブルが起きにくい
-      - 5,400rpmで動作音と発熱が控えめ、24時間稼働に向く
-      - NAS向けHDDとしては情報が多く、互換性の心配が少ない
+      - 公式のアイドルは3.1W・23dBA（WD40EFPX）。5機種でいちばん少ない側
+      - 今回の価格では、4TBの2機種のうち安いほう
     cons:
-      - 7,200rpm系より連続読み書きの速度は控えめ
-      - 多台数・高負荷のRAIDにはやや力不足
+      - 保証は3年（WD40EFPX の公式の資料）
+      - Amazon限定パッケージの型番（WD40EFZZ）は、公式の資料の表に載っていない
     affiliate:
       amazon: "B0FY2N485X"
       rakuten: ""
-  - name: WD Red Pro 8TB（WD8005FFBX-AJP・Amazon限定パッケージ）
-    price: "¥81,600前後"
-    rating: 4.5
-    spec: "CMR方式 / 7,200rpm / キャッシュ256MB / 3.5インチ SATA / 8TB / メーカー保証5年"
-    pros:
-      - 7,200rpmで連続読み書きの速度に余裕がある
-      - 上位シリーズで、多台数のNASを想定した耐久設計
-      - 1台あたりの容量が大きく、ベイ数の少ないNASでも容量を稼げる
-    cons:
-      - 回転数が高い分、動作音と発熱は大きめ
-      - 1台あたりの単価が高く、4台そろえると相当な金額になる
-    affiliate:
-      amazon: "B0FGY6YW5D"
-      rakuten: ""
   - name: Seagate IronWolf 4TB（ST4000VN006）
     price: "¥34,980前後"
-    rating: 4.2
-    spec: "CMR方式 / 5,400rpm相当 / キャッシュ256MB / 3.5インチ SATA"
+    spec: "CMR / 5,400rpm / キャッシュ256MB / 3.5インチ SATA / 3年保証"
     pros:
-      - WD Red Plusと並ぶ定番で、今回の価格目安ではWD Red Plus 4TBとの差は5,000円前後
-      - IronWolf Health Management に対応し、状態を監視しやすい
-      - キャッシュ256MBで、同容量のWD Red Plus（Amazon限定パッケージは128MB）より大きい
+      - 公式のアイドルは3.2W・23dBA。WD Red Plus 4TB とほぼ同じ
+      - 公式の資料で、平均の動作時の電力が3.7Wと低い
     cons:
-      - 今回の価格目安では、1TBあたりの価格が5製品の中で2番目に高い
-      - 保証期間はProシリーズより短い
+      - 今回の価格では、WD Red Plus 4TB より約5,000円高い
+      - 保証は3年
     affiliate:
       amazon: "B0D8KTQBYS"
       rakuten: ""
-  - name: Seagate IronWolf Pro 8TB（ST8000NT001）
-    price: "¥56,500前後"
-    rating: 4.5
-    spec: "CMR方式 / 7,200rpm / 3.5インチ SATA / 8TB"
-    pros:
-      - 8TBクラスでは価格が抑えられており、容量単価が良い
-      - Proシリーズで保証が長く、多台数運用を想定している
-      - 3年間のデータ復旧サービスが付くとメーカーが案内している（無印のIronWolfも同じ。国により使えない場合がある）
-    cons:
-      - 7,200rpmのため動作音・発熱ともに大きめ
-      - 在庫の変動が大きく、価格も動きやすい
-    affiliate:
-      amazon: "B0BGSCF18W"
-      rakuten: ""
   - name: 東芝 N300 8TB（HDWG780）
     price: "¥52,750前後"
-    rating: 4.2
-    spec: "CMR方式 / 7,200rpm / 3.5インチ SATA / 8TB / 3年保証（販売店・代理店により条件が異なる）"
+    spec: "CMR / 7,200rpm / キャッシュ512MiB / 3.5インチ SATA / 8TB"
     pros:
-      - 今回の価格目安では8TBクラスで最も安く、容量単価が良い
-      - 国内正規品として3年保証付きで販売されている例が多い（保証条件は販売店で要確認）
-      - 7,200rpmでCMR、NAS向けとして必要な条件は満たしている
+      - 今回の5機種で、5年の電気代を足しても1TBあたりがいちばん安い
+      - アイドル5.74W（公式）。同じ8TB・7,200rpmの IronWolf Pro 8TB より約2W少ない
     cons:
-      - 在庫が少なく、まとめ買いがしにくい
-      - WD・Seagateに比べると国内での運用情報が少ない
+      - 公式の音はアイドル34dB（測り方がほかの社と違う）
+      - 保証の年数は欧州向けの資料の3年で、日本向けの資料には欄がない
     affiliate:
       amazon: "B0DJCP4KM1"
       rakuten: ""
+  - name: Seagate IronWolf Pro 8TB（ST8000NT001）
+    price: "¥56,500前後"
+    spec: "CMR / 7,200rpm / キャッシュ256MB / 3.5インチ SATA / 8TB / 5年保証"
+    pros:
+      - 保証5年で、8TBの中では WD Red Pro より約25,000円安い
+      - 公式の資料で、3年間のデータ復旧サービス付き（国によって使えない）
+    cons:
+      - アイドル7.8Wで、5機種でいちばん多い（年約2,118円）
+      - 年間の書き込みの目安550TBは、家の使い方では使い切りにくい
+    affiliate:
+      amazon: "B0BGSCF18W"
+      rakuten: ""
+  - name: WD Red Pro 8TB（WD8005FFBX-AJP・Amazon限定パッケージ）
+    price: "¥81,600前後"
+    spec: "CMR / 7,200rpm / キャッシュ256MB / 3.5インチ SATA / 8TB / 5年保証"
+    pros:
+      - 保証5年。アイドル4.9Wで、8TB・7,200rpmの3機種でいちばん少ない
+    cons:
+      - 今回の価格では、5機種で1TBあたりがいちばん高い
+      - 公式の音はアイドル29dBA・シーク36dBA
+    affiliate:
+      amazon: "B0FGY6YW5D"
+      rakuten: ""
 ---
 
-先に結論です。価格は2026年11月28日に確認した目安で、セールなどで変わります。
+**この5機種は、どれもメーカーの公式の資料に「CMR」と書いてあり、NASに入れる記録方式の条件は満たしています。** 選ぶときの違いは、メーカーよりも**容量と回転数**です。
 
-| 使い方 | 選ぶ物 |
-|---|---|
-| 1〜2ベイで、4TBを安く始めたい | [WD Red Plus 4TB](amazon:B0FY2N485X)（約29,990円。Amazon限定パッケージ） |
-| キャッシュの大きさや、NASでの状態監視を重視したい | [Seagate IronWolf 4TB](amazon:B0D8KTQBYS)（約34,980円。キャッシュ256MB、IronWolf Health Management に対応） |
-| 8TBを安く、7,200rpmで | [東芝 N300 8TB](amazon:B0DJCP4KM1)（約52,750円。今回の5製品で容量単価が最も安い） |
-| 4ベイ以上で、Dockerや複数人で使う | [Seagate IronWolf Pro 8TB](amazon:B0BGSCF18W)（約56,500円。7,200rpm） |
-
-## 自宅サーバー・NASにはなぜ専用HDDが必要なのか
-
-自宅サーバーやNASを組むとき、「普通のPC用HDDを流用すればいいのでは」と考える人は少なくありません。しかし、NAS用HDD（WD Red、Seagate IronWolfなど）は24時間365日の連続稼働、複数台での振動耐性、RAID構築時のタイムアウト制御など、NAS特有の使い方に合わせてファームウェアや機械設計が最適化されています。
-
-PC用HDDを24時間稼働のNASに使うと、想定外の負荷で故障率が上がったり、RAID再構築中にエラー訂正待ちでアレイ全体がタイムアウトしてしまう、といったトラブルが起きやすくなります。特に自宅サーバーはバックアップの砦になることが多いため、ここでのコストケチりは本末転倒になりがちです。
-
-<!-- AD -->
-
-## NAS用HDD選びで押さえるべき3つのポイント
-
-### 1. CMRかSMRか
-
-記録方式には「CMR（Conventional Magnetic Recording）」と「SMR（Shingled Magnetic Recording）」があります。SMRは大容量化・低価格化に有利な反面、ランダム書き込み性能が低く、RAID再構築（リビルド）に時間がかかりすぎて失敗するケースが報告されています。**NAS・RAID用途では基本的にCMR方式を選ぶ**のが無難です。本記事で紹介する製品はすべてCMR方式です。
-
-### 2. ワークロードレート（年間書き込み量の上限目安）
-
-メーカー公開仕様として「ワークロードレート○○TB/年」という指標があります。これは年間にどれだけのデータ転送を想定した設計かを示す目安で、一般的なコンシューマー向けHDDは55TB/年程度、NAS向けエントリーモデルは180TB/年、上位のPro系は300〜550TB/年とされています。常時アクセスが多いDockerホストや複数ユーザーが使うファイルサーバーでは、上位モデルを選ぶ余地があります。
-
-### 3. 回転数（5,400rpm相当 vs 7,200rpm）
-
-回転数が高いほど転送速度は上がりますが、発熱・消費電力・動作音も増える傾向にあります。静音性を重視する自宅設置なら5,400rpm相当クラス、速度や多台数RAIDでの負荷を重視するなら7,200rpmクラス、という住み分けが目安になります。
-
-
-<figure class="figure">
-<svg viewBox="0 0 720 340" role="img" aria-labelledby="smr-t smr-d" xmlns="http://www.w3.org/2000/svg">
-  <title id="smr-t">CMRとSMRの記録方式の違い</title>
-  <desc id="smr-d">CMRはトラックが重ならず、書き換えたいトラックだけを書き直せる。SMRはトラックを瓦のように重ねて記録密度を上げるかわりに、1本書き換えると後続のトラックも巻き添えで書き直しになる。</desc>
-  <g font-family="sans-serif">
-    <text x="20" y="22" font-size="13" fill="#4fd1c5">CMR（従来方式）— トラックが重ならない</text>
-    <text x="392" y="22" font-size="13" fill="#f6ad55">SMR（瓦記録）— トラックを重ねて詰め込む</text>
-    <g>
-      <rect x="20" y="40" width="320" height="26" rx="3" fill="#2a323d"/>
-      <rect x="20" y="74" width="320" height="26" rx="3" fill="#2a323d"/>
-      <rect x="20" y="108" width="320" height="26" rx="3" fill="#4fd1c5" opacity="0.9"/>
-      <rect x="20" y="142" width="320" height="26" rx="3" fill="#2a323d"/>
-      <rect x="20" y="176" width="320" height="26" rx="3" fill="#2a323d"/>
-      <text x="180" y="126" font-size="12" text-anchor="middle" fill="#181d24">ここだけ書き換える</text>
-    </g>
-    <text x="20" y="228" font-size="11.5" fill="#9aa4b2">3本目を書き換えても、影響を受けるのは3本目だけ。</text>
-    <text x="20" y="250" font-size="11.5" fill="#4fd1c5">書き込み速度が落ちない。RAIDの再構築にも耐える。</text>
-    <g>
-      <rect x="392" y="40" width="308" height="32" rx="3" fill="#2a323d"/>
-      <rect x="392" y="62" width="308" height="32" rx="3" fill="#2a323d" stroke="#181d24"/>
-      <rect x="392" y="84" width="308" height="32" rx="3" fill="#f6ad55" opacity="0.9" stroke="#181d24"/>
-      <rect x="392" y="106" width="308" height="32" rx="3" fill="#f6ad55" opacity="0.5" stroke="#181d24"/>
-      <rect x="392" y="128" width="308" height="32" rx="3" fill="#f6ad55" opacity="0.35" stroke="#181d24"/>
-      <rect x="392" y="150" width="308" height="32" rx="3" fill="#2a323d" stroke="#181d24"/>
-      <text x="546" y="105" font-size="12" text-anchor="middle" fill="#181d24">ここを書き換えると…</text>
-      <text x="546" y="202" font-size="11.5" text-anchor="middle" fill="#f6ad55">↑ 後ろの2本も巻き添えで書き直しになる</text>
-    </g>
-    <text x="392" y="230" font-size="11.5" fill="#9aa4b2">重なっている後続トラックも読み直して書き戻すため、</text>
-    <text x="392" y="252" font-size="11.5" fill="#f6ad55">連続書き込みが続くと速度が数十MB/sまで落ちることがある。</text>
-    <line x1="20" y1="268" x2="700" y2="268" stroke="#2a323d"/>
-    <text x="20" y="292" font-size="12" fill="#e6e9ee">NASで問題になる場面</text>
-    <text x="20" y="312" font-size="11" fill="#9aa4b2">RAIDの再構築（リビルド）は大量の連続書き込みです。SMRだと再構築が何日もかかったり、途中で失敗扱いになることがあります。</text>
-    <text x="20" y="332" font-size="11" fill="#9aa4b2">日常のファイル保存では差を感じにくいため、故障して初めて問題が表面化するのがこの方式の厄介なところです。</text>
-  </g>
-</svg>
-<figcaption>NAS用HDDでCMRかSMRかを確認すべき理由。日常の使い方では差が出にくい一方、ディスクが1台壊れてRAIDを再構築するときに決定的な差になります。NASに入れるHDDは、記録方式がCMRと明記されたモデルを選んでください。</figcaption>
-</figure>
-
-## 比較早見表
-
-<!-- COMPARE -->
-
-## 電気代を試算してみる
-
-HDDの消費電力はカタログスペック上「アイドル時」と「アクセス時（Read/Write時）」で分かれています。ここでは仮に平均消費電力を「常時稼働想定の平均値」として単純化し、以下の式で年間電気代を試算します。
-
-```
-年間電気代（円） = 消費電力(W) × 24時間 × 365日 ÷ 1000 × 電力単価（円/kWh）
-```
-
-電力単価は目安として31円/kWh（2020年代後半の家庭向け平均的な水準）で計算します。
-
-| 消費電力の想定 | 計算式 | 1台あたり年間電気代（目安） |
+| どんな人 | 選ぶ物 | 理由（公式の値と、2026年11月28日の価格） |
 |---|---|---|
-| 3.0W（5,400rpm相当・低消費） | 3.0×24×365÷1000×31 | 約814円 |
-| 5.0W（7,200rpm・標準） | 5.0×24×365÷1000×31 | 約1,358円 |
-| 7.0W（7,200rpm・高負荷時想定） | 7.0×24×365÷1000×31 | 約1,900円 |
+| 2ベイで、4TBあれば足りる | WD Red Plus 4TB | アイドル3.1W・23dBA。4TBの2機種で安いほう（約29,990円） |
+| 8TB要る。安く、電気代も少なく | 東芝 N300 8TB | 5年の電気代を足しても、1TBあたり約7,568円で5機種でいちばん安い |
+| 8TB要る。保証を長く | Seagate IronWolf Pro 8TB | 5年保証。ただしアイドル7.8Wで、5機種でいちばん電力が多い |
 
-4ベイNASでHDD4台を常時稼働させる場合、HDDだけで4台合計の年間電気代は約3,300円（3W×4台）〜約7,600円（7W×4台）が目安になり、省電力寄りと高負荷寄りの想定で年間4,000円強の差が出る計算です。ここにNAS本体自体の消費電力（CPU・ファン・ネットワーク部）が加わるため、実際の電気代はNAS全体の仕様表やワットチェッカーでの計測値を目安にしてください。消費電力は機種による差も大きく、たとえばIronWolf Pro 8TB（ST8000NT001）の仕様書では、アイドル時7.8W・動作時10.1Wで、上の幅を超えます。4台ならアイドル時で約8,500円、動作時で約11,000円の計算です。数値はあくまで試算であり、実測値ではない点にご注意ください。
+どれだけ要るか分からないときは、[診断](/shindan/)で、そもそもNASが要るかから確かめられます。
 
-## RAID構成と実効容量の目安
+## 公式の値を並べる
 
-NAS用HDDを複数台使う場合、RAIDレベルによって実際に使える容量（実効容量）が変わります。4TB HDDを使った場合の目安は次の通りです。
+| 機種 | 回転数 | アイドル | 読み書き | 音（アイドル） | 年間の書き込みの目安 | 保証 |
+|---|---|---|---|---|---|---|
+| WD Red Plus 4TB（WD40EFPX） | 5,400rpm | 3.1W | 4.7W | 23dBA | 180TB | 3年 |
+| Seagate IronWolf 4TB（ST4000VN006） | 5,400rpm | 3.2W | 3.7W | 23dBA | 180TB | 3年 |
+| 東芝 N300 8TB（HDWG780） | 7,200rpm | 5.74W | 9.07W | 34dB | 180TB | 3年 ※ |
+| Seagate IronWolf Pro 8TB（ST8000NT001） | 7,200rpm | 7.8W | 10.1W | 28dBA | 550TB | 5年 |
+| WD Red Pro 8TB（WD8005FFBX） | 7,200rpm | 4.9W | 6.9W | 29dBA | 550TB | 5年 |
 
-| RAIDレベル | 必要台数 | 耐障害性 | 4TB×4台時の実効容量目安 |
-|---|---|---|---|
-| RAID 0 | 2台〜 | なし（1台故障で全損） | 約16TB |
-| RAID 1 | 2台 | 1台故障まで耐える | 約4TB（4TB×2台でも約4TB） |
-| RAID 5 | 3台〜 | 1台故障まで耐える | 約12TB |
-| RAID 6 | 4台〜 | 2台故障まで耐える | 約8TB |
+出典：[WD Red Plus](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)・[WD Red Pro](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf)・[IronWolf](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf)・[IronWolf Pro](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-pro-12tb/ironwolf-pro-20tb-DS2129-4-2311US-en_US.pdf)の公式の資料（英語PDF）、[東芝 N300 のデータシート](https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/apc/ja/storage/product/internal-specialty/HDD-NSJPE.pdf)。2026年12月24日に確認。
 
-自宅サーバーでは「RAID 5＋別筐体への定期バックアップ」あるいは「RAID 6で多少の余裕を持たせる」構成がよく選ばれます。RAIDはあくまで稼働継続性を高める仕組みであり、バックアップの代替にはならない点は繰り返し強調しておきたいところです。別筐体へのバックアップを外付けHDDや家の外のコピーでどう用意するかは、[NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/) を参照してください。
+- ※東芝の日本語の資料には保証の欄がなく、3年は[欧州向けの資料](https://www.toshiba-storage.com/wp/wp-content/uploads/2024/11/TOSHIBA-Datasheet-2026-N300-barrierfree-EN_180526.pdf)の値です。日本で買うときの保証は、販売店の条件を確かめてください。
+- 音は、社ごとに測り方が違います（WDは平均、Seagateは標準的な値、東芝は「アクティブアイドル時」のdB）。同じ社の中で比べるのが確かです。
+- 「年間の書き込みの目安」は、1年に何TB読み書きする前提で作ったかの値です。家で写真や動画をためるくらいなら、180TBで困ることは少ないはずですが、NASの管理画面で実際の量を見られます。
 
-写真の枚数から要る容量を出すには、[写真は何枚入る？（無料の計算ページ・同じ運営者）](https://keisan-kobo.github.io/tools/shashin-nanmai/)が使えます。
+ほかのHDDも含めた値は、[機材のデータ表のHDD](/data/#cat-hdd)にあります。
 
-## 製品別レビュー
+## 5年使うといくらか：本体の価格＋電気代
+
+HDDは24時間回すので、電気代も足して比べます。ここでは**ずっとアイドルだった場合**（いちばん少ない見積もり）で数えます。読み書きが多いと、表の「読み書き」の値に近づき、電気代は増えます。
+
+| 機種 | 価格の目安 | 電気代（1年） | 5年の合計 | 1TBあたり |
+|---|---|---|---|---|
+| WD Red Plus 4TB | 29,990円 | 約842円 | 約34,199円 | 約8,550円 |
+| IronWolf 4TB | 34,980円 | 約869円 | 約39,325円 | 約9,831円 |
+| 東芝 N300 8TB | 52,750円 | 約1,559円 | 約60,544円 | **約7,568円** |
+| IronWolf Pro 8TB | 56,500円 | 約2,118円 | 約67,091円 | 約8,386円 |
+| WD Red Pro 8TB | 81,600円 | 約1,331円 | 約88,253円 | 約11,032円 |
+
+:::details 計算式を見る
+- 1年の電気代 ＝ アイドルの電力（W）× 24時間 × 365日 ÷ 1,000 × 31円（[家電公取協の目安単価](https://www.eftc.or.jp/qa/)）。1Wで年約271.56円
+- 5年の合計 ＝ 価格 ＋ 1年の電気代 × 5
+- 例：IronWolf Pro 8TB は 7.8W × 271.56 ≒ 2,118円。56,500 ＋ 2,118 × 5 ≒ 67,091円。8TBで割って約8,386円
+:::
+
+ここから分かること：
+
+- **8TBの IronWolf Pro は、電気代を足すと4TBとの差が縮みます。** 価格だけなら1TBあたり約7,062円で WD Red Plus 4TB（約7,498円）より安いのに、5年では約8,386円で、約8,550円とほとんど同じです。
+- **東芝 N300 8TB は、電気代を足しても安いままです。** 同じ8TB・7,200rpmの IronWolf Pro より、アイドルが約2W少ないためです。
+- **WD Red Pro 8TB は、電力は少ないものの、価格の差が大きく、5年でもいちばん高くなります。** 保証5年が要るなら、IronWolf Pro と比べて選ぶことになります。
+
+NASの本体やほかの方法（クラウド、ミニPC＋外付けHDD）まで含めた総額は、[5年間の総額](/sogaku/)で計算できます。
+
+## 2台で組むと、使える容量は半分
+
+2ベイのNASで、2台に同じ物を書くRAID1にすると、使える容量は1台分です。
+
+| 使いたい容量 | 組み方 | 5年の合計（2台分） |
+|---|---|---|
+| 4TB | WD Red Plus 4TB × 2 | 約68,398円 |
+| 4TB | IronWolf 4TB × 2 | 約78,650円 |
+| 8TB | 東芝 N300 8TB × 2 | 約121,088円 |
+| 8TB | IronWolf Pro 8TB × 2 | 約134,182円 |
+| 8TB | WD Red Pro 8TB × 2 | 約176,506円 |
+
+2ベイで8TB使いたいなら、8TBを2台買うしかありません。4TB×2をつないで8TBにする組み方（RAID0）は、1台壊れると全部消えるので、NASの保存先には向きません。4ベイなら、4TB×4台で8TB以上を作る組み方もありますが、台数が増える分、電力も増えます。
+
+RAIDは、1台が壊れても動き続けるための仕組みで、バックアップではありません。消したファイルや、NASごとの故障には効かないので、別の場所にもう1つ写しを置きます（[3-2-1のバックアップ](/articles/nas-backup-3-2-1-rule-guide/)）。
+
+## 買う前に確かめること
+
+- **型番で、CMRかを確かめる**：同じシリーズの名前でも、記録方式が違う製品があります。ここの5機種は公式の資料にCMRとありますが、ほかの型番を買うときは、その型番の資料を見てください。
+- **Amazon限定パッケージの型番**：WD Red Plus 4TB の Amazon限定パッケージは WD40EFZZ で、公式の資料の表に載っているのは WD40EFPX です。上の値は WD40EFPX のものです。
+- **NASの互換性リスト**：NASのメーカーは、動作を確かめたHDDの一覧を出しています（例：[Synology の互換性リスト](https://www.synology.com/ja-jp/compatibility)）。載っていない型番だと、問い合わせのときに使えないと言われることがあります。
+- **データ復旧サービス**：Seagate の IronWolf Pro は、公式の資料で3年間の無料のデータ復旧サービスが付くとしています（国によって使えない）。
+
+写真の枚数から要る容量を出すには、[写真は何枚入る？（無料の計算ページ・同じ運営者）](https://keisan-kobo.github.io/tools/shashin-nanmai/)が使えます。4TBと8TBで迷っているなら、[4TBと8TBどっち](/articles/nas-hdd-4tb-8tb-docchi/)の記事で、容量を増やすときのことまで比べています。
+
+<!-- FIGURE -->
 
 <!-- PRODUCTS -->
 
-### WD RedシリーズとIronWolfシリーズ、結局どちらが良いか
+## よくある質問
 
-WD Red PlusとSeagate IronWolf（無印）、WD Red ProとIronWolf Proは、それぞれほぼ同格のポジションにある製品です。スペック上の大きな性能差は小さく、選択の決め手は「同時期のセール価格」「保証期間」「過去の使用経験」になることが多いのが実情です。Seagate は、IronWolf シリーズのすべてのドライブに3年間のデータ復旧サービスが付くと案内しています（国によっては使えない場合があるため、日本での条件は購入前に販売元で確認してください）。なお今回の価格目安では、8TBのProシリーズどうしでもWD Red ProがIronWolf Proより2.5万円前後高く、価格差が大きく開いている時期は安い方を選んで差し支えありません。
+**Q. WD と Seagate を混ぜてRAIDを組めますか？**
+A. 同じ容量なら組めることが多いですが、NASによっては互換性リストに載った型番だけを勧めています。お使いのNASのリストを見てください。
 
-## 用途別の選び方
+**Q. 8TB・7,200rpmは、寝室に置くとうるさいですか？**
+A. 公式の値では、4TB・5,400rpmの2機種がアイドル23dBA、8TBは28〜34dB（測り方が社ごとに違う）です。置く場所が寝室なら、4TBの2機種のほうが静かな側です。NAS本体のファンの音も加わります。
 
-- **1〜2ベイの個人用NAS、静音重視** → 5,400rpmクラスが目安。迷ったら [WD Red Plus 4TB](amazon:B0FY2N485X)（今回の価格目安では IronWolf 4TB より5,000円前後安い。キャッシュを重視するなら [IronWolf 4TB](amazon:B0D8KTQBYS)）
-- **4ベイ以上でDocker・仮想化・複数ユーザー利用** → [IronWolf Pro 8TB](amazon:B0BGSCF18W)（7,200rpm。今回の価格目安では [WD Red Pro 8TB](amazon:B0FGY6YW5D) より2.5万円前後安い）
-- **予算を抑えつつ7,200rpmの速度も欲しい** → [東芝 N300 8TB](amazon:B0DJCP4KM1) を候補に加える（今回の価格目安では8TBクラスで容量単価が最も安い）
-- **バックアップ専用機（低頻度アクセス）** → 通常のPC用HDDでも致命的な問題は出にくいが、24時間稼働ならNAS用が無難
-
-<!-- AD -->
-
-## つまずきポイント
-
-- **SMR方式HDDを誤ってRAIDに組み込んでしまう**：型番だけでは判別しづらいことがあるため、購入前にメーカー公式サイトの仕様表でCMR/SMRを必ず確認する。
-- **RAID構築中に電源やケーブルの供給不足でエラーが出る**：多台数構成では電源ユニットの容量、SATAケーブルの規格・本数を事前に確認しておく。
-- **異なるロットのHDDを同時にRAID投入し、同時期に劣化が進む**：可能であれば購入時期・ロットを分散させる、あるいはメーカーを混在させることでリスク分散する運用も検討する。
-- **S.M.A.R.T.やIronWolf Health Managementなどの監視機能を有効化し忘れる**：導入直後に設定しておかないと、故障の予兆に気づけない。
-
-## 買わない・不要な選択肢にも触れておく
-
-すべての人がNAS用HDDを必要とするわけではありません。以下のようなケースでは、無理にNAS用HDDへ投資しなくても実用上問題ないことが多いです。
-
-- 週1回程度しか電源を入れない簡易バックアップ用途で、24時間稼働させない場合
-- 既にクラウドストレージ（複数サービスの併用含む）でバックアップ体制が完結しており、NASを冗長構成にする必要性が薄い場合
-- 検証・実験用途で、データ消失のリスクを許容できる一時的な環境の場合
-
-このような場合は、余っているPC用HDDや、より安価なコンシューマー向けHDDでも実用上大きな支障は出にくいでしょう。ただし「常時稼働」「複数台のRAID」「業務に近い用途」であれば、多少のコスト増でもNAS用HDDを選ぶ価値は十分にあります。
-
-## FAQ
-
-**Q. NAS用HDDと通常のHDD、実際どれくらい寿命が違いますか？**
-A. メーカー公開の保証期間で見ると、NAS用HDDは3〜5年、一般的なコンシューマー向けHDDは1〜2年程度が目安です。保証期間はメーカーの設計信頼性の裏付けの一つとして参考になりますが、実際の寿命は使用環境や個体差にも左右されます。
-
-**Q. WD RedとIronWolfを混在させてRAIDを組んでも大丈夫ですか？**
-A. 技術的には可能です。RAIDはメーカーをまたいで構成できますが、容量・セクタ構成が完全に同一であることを確認してください。むしろ同時期の同一ロットを避ける目的で、あえてメーカーを分散させる運用をする人もいます。
-
-**Q. 8TBや16TBなど大容量モデルを選ぶメリットは？**
-A. 1台あたりの容量単価（円/TB）は大容量モデルほど下がる傾向にありますが、1台故障時に失われるデータ量やリビルド時間も増えます。ベイ数に余裕があるなら「容量を抑えて台数を増やす」選択肢も検討する価値があります。2ベイのNASで4TBと8TBのどちらにするかは、[4TBと8TBのどっちを買うか](/articles/nas-hdd-4tb-8tb-docchi/)で総額と使える年数を計算しています。
-
-**Q. SMR方式のHDDは絶対に使ってはいけませんか？**
-A. 単体保存用途やRAIDを組まない1台運用であれば致命的な問題になりにくい場合もあります。ただしRAID構築・NASでの利用は基本的にCMR方式を推奨します。
-
-**Q. HDDの代わりにSSDをNASに使うのはどうですか？**
-A. ランダムアクセス性能や静音性では有利ですが、容量単価が高く、大容量ファイルサーバー用途ではまだHDDの方がコストメリットが大きいのが実情です。用途に応じてHDD＋SSDキャッシュのハイブリッド構成も選択肢になります。
-
-## まとめ
-
-NAS用HDDはWD Red PlusとSeagate IronWolf、WD Red ProとIronWolf Proがそれぞれ横並びの定番選択肢であり、価格や保証内容、その時々のセール状況で選んでも大きな失敗にはなりにくい構成です。重要なのは「CMR方式であること」「用途に見合ったワークロードレート・回転数を選ぶこと」、そして「RAIDはバックアップの代替にならない」という前提を忘れないことです。電気代やRAID実効容量の試算を参考に、自宅サーバーの利用頻度・台数に見合った1台〜数台を選んでみてください。
-
-自宅サーバーのハード構成全体を検討している方は、次の記事もあわせてご覧ください。
-
-- [家庭用NASの比較（Synology・QNAP・自作）](/articles/home-nas-comparison-2026-synology-qnap-diy/)
-- [NASのNVMe SSDキャッシュの効果と選び方](/articles/nas-nvme-ssd-cache-guide-2026/)
-- [ワットチェッカーで自宅サーバーの消費電力を測る方法](/articles/watt-checker-home-server-power-measurement/)
+**Q. HDDを止めれば電気代は下がりますか？**
+A. 公式の資料では、スタンバイ・スリープは約0.25〜1.0Wです（東芝は記載なし）。アクセスが少ない時間に止める設定をNASで使えますが、1日に何度もアクセスするなら、止まる時間は短くなります。
 
 ---
-※本記事中の価格は2026年11月28日時点のAmazon.co.jpでの実売価格の目安、スペックはメーカー公開仕様に基づき、市場価格の変動により変わる可能性があります。電気代・容量試算は編集部による単純計算であり、実測値ではありません。購入前に必ず最新の公式仕様・価格をご確認ください。
+※価格は2026年11月28日に確認した目安で、変わります。公式の値は2026年12月24日に確認しました。電気代は計算で、当サイトで測った値ではありません。
