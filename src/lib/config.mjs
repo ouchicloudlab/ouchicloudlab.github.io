@@ -14,7 +14,7 @@ export const site = {
   //  - 独自ドメインでルート公開:          ""  ← 空にする
   base: "",
   lang: "ja",
-  author: "おうちクラウド Lab 編集部",
+  author: "りょーま",
   // OGP / Twitter 用（任意）
   twitter: "@ouchi_cloud",
   // 共有したときに出る画像（1200×630 の PNG を public/ に置く。空ならタグを出さない）。
@@ -78,7 +78,7 @@ export const analytics = {
 // =============================================================
 export const owner = {
   // 運営者の表示名（個人名でも屋号・編集部名でもOK）
-  name: "おうちクラウド Lab 編集部",
+  name: "りょーま",
   // 開設時期
   since: "2026年7月",
   // 連絡先メールアドレス。
