@@ -114,6 +114,121 @@
   }
  },
  {
+  "id": "wd-wd40efzz",
+  "category": "hdd",
+  "maker": "Western Digital",
+  "model": "WD Red Plus 4TB (WD40EFZZ)",
+  "sources": {
+   "S1": {
+    "title": "Data Sheet: WD Red Plus（2025年9月版PDF）",
+    "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf",
+    "lang": "en",
+    "region": "米国向け"
+   }
+  },
+  "values": {
+   "capacity_tb": {
+    "value": 4,
+    "unit": "TB",
+    "condition": "1TB=1兆バイト",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "rpm": {
+    "value": 5400,
+    "unit": "rpm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "cache_mb": {
+    "value": 128,
+    "unit": "MB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "workload_tb_yr": {
+    "value": 180,
+    "unit": "TB/年",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "mtbf_h": {
+    "value": 1000000,
+    "unit": "時間",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "脚注の前提は年90TB・40℃（ワークロード180TB/年とは前提がちがう）"
+   },
+   "power_sleep_w": {
+    "value": 0.3,
+    "unit": "W",
+    "condition": "Standby and Sleep（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": 2.9,
+    "unit": "W",
+    "condition": "Idle（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_access_w": {
+    "value": 4.5,
+    "unit": "W",
+    "condition": "Read/Write（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "W表記の最大は公表なし。12V最大電流 1.75A (peak) のみ"
+   },
+   "noise_db": {
+    "value": "アイドル24／シーク（平均）27",
+    "unit": "dBA",
+    "condition": "Idle／Seek (average)",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "101.6×147×26.1",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文の並びは高さ26.1・長さ147・幅101.6。長さと高さは最大値。"
+   },
+   "weight_kg": {
+    "value": 0.55,
+    "unit": "kg",
+    "condition": "±10%",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "3年限定保証",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   }
+  },
+  "name_note": "Amazon.co.jp限定パッケージ（WD40EFZZ-AJP）の型番。同じ資料の表にある"
+ },
+ {
   "id": "wd-wd8005ffbx",
   "category": "hdd",
   "maker": "Western Digital",
