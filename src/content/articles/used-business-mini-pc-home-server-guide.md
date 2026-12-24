@@ -94,7 +94,7 @@ chart:
 
 価格はどれも2026年11月28日時点の中古の目安です。仕様の出典は、Lenovoの [M720 Tiny の PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tiny/ThinkCentre_M720_Tiny_Spec.pdf) と [M920 Tiny の PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M920_Tiny/ThinkCentre_M920_Tiny_Spec.pdf)、HPの [EliteDesk 800 G4 の QuickSpecs](https://h20195.www2.hp.com/v2/getpdf.aspx/c06040430.pdf) と [ProDesk 400 G5 DM の仕様表](https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/desktops/spec_pdf/400g5dm_cto.pdf) です（いずれも英語または日本語のPDF、2026年12月24日確認）。同じ値は [機材のデータ表](/data/#cat-minipc) にもまとめています。
 
-**持っている物で答えが変わります。** すでにNASがあり、ファイルの保存はそちらで足りているなら、ミニPCはアプリを動かす係だけでよく、2.5インチのベイは要りません。NASがなく、ミニPCにデータも置くなら、内蔵のディスクとは別に控え（バックアップ）の置き場が要ります。どちらを先に買うか迷う人は、[ミニPCとNASのどっち](/articles/mini-pc-vs-nas-docchi/) か、5つの質問に答える [診断](/shindan/) で決められます。使っていないPCがあるときの診断の答えは、用途で変わります。動画を見る・いろいろなソフトを試す用途なら、買う前にそのPCで試すのが答えです。写真・書類の保存では、1TBまでならクラウド、予算が3万円より多く1日中つけておけるなら、使っていないPCがあっても答えはNAS（2ベイ。4TBより多く、7万円より多く出せるなら4ベイ）です。
+**持っている物で答えが変わります。** すでにNASがあり、ファイルの保存はそちらで足りているなら、ミニPCはアプリを動かす係だけでよく、2.5インチのベイは要りません。NASがなく、ミニPCにデータも置くなら、内蔵のディスクとは別に控え（バックアップ）の置き場が要ります。どちらを先に買うか迷う人は、[ミニPCとNASのどっち](/articles/jitaku-server-nyumon/#minipc-or-nas) か、5つの質問に答える [診断](/shindan/) で決められます。使っていないPCがあるときの診断の答えは、用途で変わります。動画を見る・いろいろなソフトを試す用途なら、買う前にそのPCで試すのが答えです。写真・書類の保存では、1TBまでならクラウド、予算が3万円より多く1日中つけておけるなら、使っていないPCがあっても答えはNAS（2ベイ。4TBより多く、7万円より多く出せるなら4ベイ）です。
 
 <!-- AD -->
 
@@ -253,11 +253,11 @@ Ubuntu Serverでは、最初から動いている systemd-resolved が53番ポ�
 
 ## 保証・HDD 2台・GPU が要るなら、中古の法人ミニPCは向かない
 
-- **保証やサポートが要る**：中古品の保証は、売る店によって違います（なし、または短い期間のことがあります）。メーカーの保証が要るなら、新品のミニPCを [自宅サーバー向けミニPC 5機種の比較](/articles/mini-pc-osusume-2026/) から選んでください。
+- **保証やサポートが要る**：中古品の保証は、売る店によって違います（なし、または短い期間のことがあります）。メーカーの保証が要るなら、新品のミニPCを [自宅サーバー向けミニPCの選び方](/articles/mini-pc-osusume-2026/) から選んでください。
 - **大きなデータを2台のディスクに重ねて守りたい**：3.5インチHDDを2台入れる作りではないので、大容量を2台に重ねて保存したい人にはNASが向きます。
 - **GPU を使う重い処理（AI の推論など）**：この6機種で確かめた構成は、CPU 内蔵のグラフィックスです。ThinkCentre の PCIe は low-profile の1本で、電源も AC アダプターです。
 
-ほかの省電力の機種と比べたい人は、[省電力ミニPC](/articles/low-power-mini-pc-idle-under-10w-home-server/)、メモリと SSD を増やせるかは [ミニPCの比較の「メモリとSSDを増やせるか」](/articles/mini-pc-osusume-2026/#memory-ssd) をご覧ください。
+ほかの省電力の機種と比べたい人は、[ミニPCの選び方の電気代の節](/articles/mini-pc-osusume-2026/#denkidai)、メモリと SSD を増やせるかは [ミニPCの比較の「メモリとSSDを増やせるか」](/articles/mini-pc-osusume-2026/#memory-ssd) をご覧ください。
 
 ---
 ※中古の価格は2026年11月28日時点の目安で、状態や付属品で変わります。仕様と消費電力は、LenovoのPSREF、HPのQuickSpecs・仕様表の記載です（2026年12月24日確認）。OptiPlexはDellの公式資料を確かめられていません。電気代は31円/kWhで編集部が計算した値で、実測ではありません。6W・8W・15Wは仮の値です。購入前に最新の出品と仕様をご確認ください。

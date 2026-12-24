@@ -128,7 +128,7 @@ USBでPCに直接つなぐストレージは、DAS（Direct Attached Storage）�
 | 写真の自動保存 | Immichなどを自分で動かす | メーカーのアプリがある |
 | ディスクのつながり方 | USBケーブル1本と、ケースの電源 | 本体の中のSATA |
 
-つまりHDDケースは、**NASのうち「ディスクを入れる箱」だけを買う**選択です。残りはミニPCとソフトで補います。ミニPCとNASのどちらを先に買うかで迷っている段階なら、[ミニPCとNASのどっち](/articles/mini-pc-vs-nas-docchi/)を先に読んでください。
+つまりHDDケースは、**NASのうち「ディスクを入れる箱」だけを買う**選択です。残りはミニPCとソフトで補います。ミニPCとNASのどちらを先に買うかで迷っている段階なら、[ミニPCとNASのどっち](/articles/jitaku-server-nyumon/#minipc-or-nas)を先に読んでください。
 
 ## 最初の金額で比べる
 
@@ -209,7 +209,7 @@ HDDの値は[WD Red Plusのデータシート](https://documents.westerndigital.
 5年後の使用量 ＝ いまの量 ＋ 1年で増える量 × 5
 ```
 
-これが3.2TB（4TBの8割）までなら4TB、6.4TB（8TBの8割）までなら8TBです。たとえば、いま1.5TBで年0.3TB増えるなら 1.5＋0.3×5＝3.0TB で4TB、年0.5TB増えるなら4.0TBで8TBです。くわしくは[4TBと8TBどっち](/articles/nas-hdd-4tb-8tb-docchi/)にあります。
+これが3.2TB（4TBの8割）までなら4TB、6.4TB（8TBの8割）までなら8TBです。たとえば、いま1.5TBで年0.3TB増えるなら 1.5＋0.3×5＝3.0TB で4TB、年0.5TB増えるなら4.0TBで8TBです。くわしくは[4TBと8TBどっち](/articles/nas-hdd-comparison-wd-red-ironwolf/#4tb-8tb)にあります。
 
 <!-- AD -->
 

@@ -113,7 +113,7 @@ chart:
 | どれだけの容量か | **（実データ×0.7＋1日の変更×0.7×世代数）×1.5** を、ディスクの8割以内に収める | 0.7・変更量・1.5は仮の値。重複排除で減る割合の公式の数字はない |
 | HDDは何TBか | 5年後のVM・LXCの実データが**約2.2TBまでなら4TB、約4.5TBまでなら8TB**（日次7・週次4・月次6の17世代、仮の値で計算） | 下の「必要容量の見積もり」 |
 
-ここでいう「実データ」は、仮想ディスクの割り当てサイズではなく、VMやLXCの中で実際に使っている量です。4TBか8TBかは、[NAS用HDDは4TBと8TBのどっち？](/articles/nas-hdd-4tb-8tb-docchi/) と同じく、5年後の量がディスクの8割に収まるかで決めます。どの機材を買うかから迷っている場合は、[診断](/shindan/) も使えます。
+ここでいう「実データ」は、仮想ディスクの割り当てサイズではなく、VMやLXCの中で実際に使っている量です。4TBか8TBかは、[NAS用HDDは4TBと8TBのどっち？](/articles/nas-hdd-comparison-wd-red-ironwolf/#4tb-8tb) と同じく、5年後の量がディスクの8割に収まるかで決めます。どの機材を買うかから迷っている場合は、[診断](/shindan/) も使えます。
 
 > **対象バージョン**：本記事は、2025年8月にリリースされた **PBS 4系（Debian 13 "trixie" ベース）** と Proxmox VE 9系を前提にしています。PBS 3系（Debian 12 "bookworm" ベース）は2026年8月にサポートが終了しているため（[公式FAQの表](https://pbs.proxmox.com/docs/faq.html)）、新しく組むなら4系を選んでください。メニュー名は英語表記を基本とし、日本語表示では訳語が異なる場合があります。
 
@@ -203,7 +203,7 @@ PBSの容量は「最初のフル1回分」と「世代ごとの変更分」の�
 
 たとえば、いまの実データが1TBで、毎年200GB増えるなら、5年後は 1＋0.2×5＝2TB です。必要容量は約2.8TBで、4TBに収まります。内蔵SSDで始める場合は、OSと同じディスクにデータストアを置くことになるため、空きの監視が前提です。
 
-HDDの「4TB」は、管理画面では約3.6TBと表示されることがあります。数え方の違いで、故障ではありません。容量の決め方そのものは、[NAS用HDDは4TBと8TBのどっち？](/articles/nas-hdd-4tb-8tb-docchi/) と同じです。
+HDDの「4TB」は、管理画面では約3.6TBと表示されることがあります。数え方の違いで、故障ではありません。容量の決め方そのものは、[NAS用HDDは4TBと8TBのどっち？](/articles/nas-hdd-comparison-wd-red-ironwolf/#4tb-8tb) と同じです。
 
 ### 見積もりを大きめにすべきデータ
 
@@ -241,13 +241,13 @@ HDDの「4TB」は、管理画面では約3.6TBと表示されることがあり
 | ミニPC＋WD Red Plus 4TB | 6〜9W＋2.9W＝8.9〜11.9W | 約2,420〜3,230円 | 83,900＋約12,080〜16,160＝**約9.6万〜10.0万円** |
 | ミニPC＋N300 8TB | 6〜9W＋5.74W＝11.74〜14.74W | 約3,190〜4,000円 | 106,650＋約15,940〜20,010＝**約12.3万〜12.7万円** |
 
-HDDの電力は[機材のデータ表](/data/)にあるメーカーの公式の値（WD Red Plus 4TBのアイドル2.9W、N300 8TBのアクティブアイドル5.74W）です。ミニPCの6〜9Wは**公式の値ではなく、第三者の実測**（[Notebookcheck](https://www.notebookcheck.net/Intel-N100-performance-debut-Beelink-Mini-S12-Pro-mini-PC-review.758950.0.html) のWindowsでの値と、個人の検証のUbuntuでの値。[省電力ミニPCの記事](/articles/low-power-mini-pc-idle-under-10w-home-server/) で紹介）で、PBSを入れた状態の値ではありません。HDDケースの電力と、バックアップやverifyで読み書きしている時間（WD Red Plusは4.5W、N300は9.07W）は入れていません。WD Elements Desktopは消費電力の公表値が見当たらないため、計算していません。
+HDDの電力は[機材のデータ表](/data/)にあるメーカーの公式の値（WD Red Plus 4TBのアイドル2.9W、N300 8TBのアクティブアイドル5.74W）です。ミニPCの6〜9Wは**公式の値ではなく、第三者の実測**（[Notebookcheck](https://www.notebookcheck.net/Intel-N100-performance-debut-Beelink-Mini-S12-Pro-mini-PC-review.758950.0.html) のWindowsでの値と、個人の検証のUbuntuでの値。[ミニPCの選び方の電気代の節](/articles/mini-pc-osusume-2026/#denkidai) で紹介）で、PBSを入れた状態の値ではありません。HDDケースの電力と、バックアップやverifyで読み書きしている時間（WD Red Plusは4.5W、N300は9.07W）は入れていません。WD Elements Desktopは消費電力の公表値が見当たらないため、計算していません。
 
 4TBと8TBの5年の差は約2.7万円です。5年後の実データが2.2TBに届かないなら、4TBで足ります。UPSまで含めた総額は、[5年間の総額](/sogaku/) で機材を選んで計算できます。
 
 <!-- PRODUCTS -->
 
-USB接続のHDDケースを選ぶときの注意は [複数台用の外付けHDDケースはNAS代わりになる？](/articles/usb-hdd-enclosure-multi-bay-nas-alternative/)、HDDの違いは [NAS用HDD 5機種の比較](/articles/nas-hdd-comparison-wd-red-ironwolf/)、ほかのミニPCは [自宅サーバー向けミニPC 5機種の比較](/articles/mini-pc-osusume-2026/) で比べています。
+USB接続のHDDケースを選ぶときの注意は [複数台用の外付けHDDケースはNAS代わりになる？](/articles/usb-hdd-enclosure-multi-bay-nas-alternative/)、HDDの違いは [NAS用HDD 5機種の比較](/articles/nas-hdd-comparison-wd-red-ironwolf/)、ほかのミニPCは [自宅サーバー向けミニPCの選び方](/articles/mini-pc-osusume-2026/) で比べています。
 
 ## 構築手順の要点
 

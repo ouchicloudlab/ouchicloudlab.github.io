@@ -86,7 +86,7 @@ chart:
 
 **最初にプールやアレイを作る前に、使うHDDの中身を全部別の場所へ写してください。** Unraid は、新しく足すデータ用のディスクを0で埋めてからフォーマットし、フォーマットでそのディスクの中身はすべて消えます（[Unraid の公式](https://docs.unraid.net/unraid-os/using-unraid-to/manage-storage/array/adding-disks-to-array/)、英語）。パリティ用に回すディスクにも、残したいデータを入れたままにしないでください。TrueNAS の[プールを作る手順](https://www.truenas.com/docs/scale/25.04/scaletutorials/storage/createpoolwizard/)（英語）にも、ディスクの中身を残したまま作る方法は書かれていません。使うディスクの中身はなくなるものとして準備します。
 
-迷ったら、5つの質問に答える [診断](/shindan/) でも、どの機材から始めるかを決められます。そもそもミニPCとNASのどちらを買うか迷っている場合は、先に [ミニPCとNASのどっちを買うか](/articles/mini-pc-vs-nas-docchi/) をご覧ください。
+迷ったら、5つの質問に答える [診断](/shindan/) でも、どの機材から始めるかを決められます。そもそもミニPCとNASのどちらを買うか迷っている場合は、先に [ミニPCとNASのどっちを買うか](/articles/jitaku-server-nyumon/#minipc-or-nas) をご覧ください。
 
 なお、TrueNASにはかつてFreeBSDベースの「CORE」とLinuxベースの「SCALE」がありましたが、25.04からは「TrueNAS Community Edition」の名前で、Linuxベースの版を出しています。古い解説でCORE/SCALEと書かれているものは、読み替えてください。
 
@@ -165,7 +165,7 @@ ECCメモリについて、TrueNASのガイドは「強く勧める人が多い�
 
 ※ZFSの値は、管理に使う分を引く前の目安です。
 
-同じ容量のHDDをそろえるならTrueNAS、ばらばらなHDDを使い切りたいならUnraid、という分かれ目はここから来ています。何TBのHDDを買うかは、「5年後の使用量 ＝ いまの量 ＋ 1年で増える量 × 5」が3.2TBまでなら4TB、6.4TBまでなら8TBが目安です。2台のミラー（使えるのは1台分）で組む場合、5年後が3.2TBまでなら4TB×2台、6.4TBまでなら8TB×2台が目安です。6.4TBを超えるなら12TB以上か台数を増やします。3台以上の RAIDZ1 や Unraid は、上の表のように使える容量が変わります。計算の考え方は [4TBと8TBのどっちを買うか](/articles/nas-hdd-4tb-8tb-docchi/) で説明しています。
+同じ容量のHDDをそろえるならTrueNAS、ばらばらなHDDを使い切りたいならUnraid、という分かれ目はここから来ています。何TBのHDDを買うかは、「5年後の使用量 ＝ いまの量 ＋ 1年で増える量 × 5」が3.2TBまでなら4TB、6.4TBまでなら8TBが目安です。2台のミラー（使えるのは1台分）で組む場合、5年後が3.2TBまでなら4TB×2台、6.4TBまでなら8TB×2台が目安です。6.4TBを超えるなら12TB以上か台数を増やします。3台以上の RAIDZ1 や Unraid は、上の表のように使える容量が変わります。計算の考え方は [4TBと8TBのどっちを買うか](/articles/nas-hdd-comparison-wd-red-ironwolf/#4tb-8tb) で説明しています。
 
 <!-- PRODUCTS -->
 
@@ -198,7 +198,7 @@ Proxmox VEが向くのは、**ミニPC1台で、仮想マシンやコンテナ�
 
 1台でNASと仮想マシンを両方やりたい場合、Proxmox VEの中にTrueNASを仮想マシンとして入れる方法があります。ただしTrueNASは、[公式のブログ](https://www.truenas.com/blog/yes-you-can-virtualize-freenas/)（英語）で、大事なデータを置くなら**ディスクをまとめる HBA（拡張カード）を丸ごと VM に渡す方法だけ**を勧めています。ディスクを1台ずつ割り当てる方法や仮想ディスクは避けてください。HBAを渡すにはCPUとマザーボードのVT-d/AMD-Viが必要で、HBAを挿すPCIeの差し込み口も要ります。差し込み口のないミニPCでは、この方法はとれません。
 
-ミニPCの機種選びは [自宅サーバー向けミニPC 5機種の比較](/articles/mini-pc-osusume-2026/) を、新品より安く始めたい場合は [中古法人ミニPCの選び方](/articles/used-business-mini-pc-home-server-guide/) をご覧ください。
+ミニPCの機種選びは [自宅サーバー向けミニPCの選び方](/articles/mini-pc-osusume-2026/) を、新品より安く始めたい場合は [中古法人ミニPCの選び方](/articles/used-business-mini-pc-home-server-guide/) をご覧ください。
 
 ## Unraidに足したHDDは消える、RAIDZの守りの強さは最初に決める
 

@@ -5,5 +5,10 @@
   "nas-nvme-ssd-cache-guide-2026": "/articles/home-nas-comparison-2026-synology-qnap-diy/#ssd-cache",
   "mini-pc-memory-ssd-upgrade-guide": "/articles/mini-pc-osusume-2026/#memory-ssd",
   "watt-checker-home-server-power-measurement": "/sogaku/#denkidai",
-  "proxmox-nyumon-minipc": "/articles/truenas-unraid-proxmox-comparison-2026/#proxmox"
+  "proxmox-nyumon-minipc": "/articles/truenas-unraid-proxmox-comparison-2026/#proxmox",
+  "mini-pc-vs-nas-docchi": "/articles/jitaku-server-nyumon/#minipc-or-nas",
+  "low-power-mini-pc-idle-under-10w-home-server": "/articles/mini-pc-osusume-2026/#denkidai",
+  "nas-hdd-4tb-8tb-docchi": "/articles/nas-hdd-comparison-wd-red-ironwolf/#4tb-8tb",
+  "wifi7-router-home-server-wired-wireless": "/articles/home-2-5gbe-network-2026/#wifi",
+  "poe-switch-home-network-guide": "/articles/home-2-5gbe-network-2026/#poe"
 }

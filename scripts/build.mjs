@@ -350,10 +350,10 @@ function articleCard(a) {
 
 // トップの記事の分け方（読む人の問いごと）。ここにない記事は「そのほか」に出る
 const HOME_GROUPS = [
-  { q: "NASか、ミニPCか、買わなくてよいか", note: "何をしたいかと、5年でいくらかかるかで決めます。", slugs: ["jitaku-server-nyumon", "mini-pc-vs-nas-docchi", "home-nas-comparison-2026-synology-qnap-diy", "mini-pc-osusume-2026", "low-power-mini-pc-idle-under-10w-home-server", "used-business-mini-pc-home-server-guide", "usb-hdd-enclosure-multi-bay-nas-alternative"] },
-  { q: "HDDは何TBか、データをどう守るか", note: "容量・HDDの選び方・控えの取り方・停電への備え。", slugs: ["nas-hdd-4tb-8tb-docchi", "nas-hdd-comparison-wd-red-ironwolf", "nas-backup-3-2-1-rule-guide", "proxmox-backup-server-home-setup", "homelab-ups-osusume-2026"] },
+  { q: "NASか、ミニPCか、買わなくてよいか", note: "何をしたいかと、5年でいくらかかるかで決めます。", slugs: ["jitaku-server-nyumon", "home-nas-comparison-2026-synology-qnap-diy", "mini-pc-osusume-2026", "used-business-mini-pc-home-server-guide", "usb-hdd-enclosure-multi-bay-nas-alternative"] },
+  { q: "HDDは何TBか、データをどう守るか", note: "容量・HDDの選び方・控えの取り方・停電への備え。", slugs: ["nas-hdd-comparison-wd-red-ironwolf", "nas-backup-3-2-1-rule-guide", "proxmox-backup-server-home-setup", "homelab-ups-osusume-2026"] },
   { q: "どのソフトで使うか", note: "写真・動画・仮想マシンを、何で動かすか。", slugs: ["truenas-unraid-proxmox-comparison-2026", "immich-selfhosted-google-photos-alternative-guide", "jellyfin-vs-plex-comparison"] },
-  { q: "家のネットワークと、棚に入るか", note: "有線・無線の速さ、スイッチ、置き場所の寸法。", slugs: ["home-2-5gbe-network-2026", "wifi7-router-home-server-wired-wireless", "poe-switch-home-network-guide", "mini-rack-10inch-home-server-guide"] },
+  { q: "家のネットワークと、棚に入るか", note: "有線・無線の速さ、スイッチ、置き場所の寸法。", slugs: ["home-2-5gbe-network-2026", "mini-rack-10inch-home-server-guide"] },
 ];
 
 function buildHome(articles) {
