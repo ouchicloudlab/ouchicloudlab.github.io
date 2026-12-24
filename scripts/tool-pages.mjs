@@ -18,20 +18,20 @@ export const CATEGORIES = {
   hdd: { label: "HDD", cols: ["capacity_tb", "rpm", "cache_mb", "workload_tb_yr", "mtbf_h", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "warranty"], main: ["capacity_tb", "power_idle_w", "power_access_w", "warranty"] },
   ups: { label: "UPS", cols: ["va", "w", "waveform", "runtime", "ups_self_w", "ups_self_fullload_w", "battery_replace", "size_mm", "weight_kg", "warranty"], main: ["w", "waveform", "ups_self_w", "battery_replace"] },
   switch: { label: "スイッチ", cols: ["ports", "poe_budget_w", "fan", "power_sleep_w", "power_idle_w", "power_max_w", "size_mm", "weight_kg", "warranty"], main: ["ports", "poe_budget_w", "fan", "power_max_w"] },
-  minipc: { label: "ミニPC", cols: ["cpu", "ram_max_gb", "m2_slots", "lan", "power_off_w", "power_idle_w", "power_access_w", "power_max_w", "size_mm", "weight_kg", "noise_db", "warranty"], main: ["cpu", "ram_max_gb", "lan", "power_idle_w"] },
+  minipc: { label: "ミニPC", cols: ["cpu", "ram_max_gb", "m2_slots", "lan", "power_off_w", "power_idle_w", "power_typical_w", "power_access_w", "power_max_w", "size_mm", "weight_kg", "noise_db", "warranty"], main: ["cpu", "ram_max_gb", "lan", "power_typical_w"] },
 };
 
 export const LABELS = {
   cpu: "CPU", ram_std_gb: "メモリ（標準）", ram_max_gb: "メモリ（上限）", m2_slots: "M.2の数", lan: "LAN", bays: "ベイ数",
   power_sleep_w: "電力：HDD休止・スタンバイ", power_idle_w: "電力：アイドル", power_access_w: "電力：動作時",
   power_max_w: "電力：最大", ups_self_w: "本体の消費（無負荷）", ups_self_fullload_w: "本体の消費（定格・全負荷）",
-  power_off_w: "電力：電源オフ", size_mm: "大きさ（幅×奥行×高さ）", weight_kg: "重さ",
+  power_off_w: "電力：電源オフ", power_typical_w: "電力：通常（メーカーの区分・最小構成）", size_mm: "大きさ（幅×奥行×高さ）", weight_kg: "重さ",
   noise_db: "騒音", warranty: "保証", capacity_tb: "容量", rpm: "回転数", cache_mb: "キャッシュ", workload_tb_yr: "年間ワークロード",
   mtbf_h: "MTBF", va: "出力（VA）", w: "出力（W）", waveform: "出力の波形", runtime: "給電できる時間（公式の目安）",
   battery_replace: "電池の交換", ports: "口の数と速さ", poe_budget_w: "PoEの給電の合計", fan: "ファン",
 };
 
-const NUMERIC = new Set(["ram_std_gb", "ram_max_gb", "m2_slots", "bays", "power_sleep_w", "power_idle_w", "power_access_w", "power_max_w", "ups_self_w", "weight_kg", "noise_db", "capacity_tb", "rpm", "cache_mb", "workload_tb_yr", "mtbf_h", "va", "w", "poe_budget_w"]);
+const NUMERIC = new Set(["power_typical_w", "ram_std_gb", "ram_max_gb", "m2_slots", "bays", "power_sleep_w", "power_idle_w", "power_access_w", "power_max_w", "ups_self_w", "weight_kg", "noise_db", "capacity_tb", "rpm", "cache_mb", "workload_tb_yr", "mtbf_h", "va", "w", "poe_budget_w"]);
 const POWER = ["power_sleep_w", "power_idle_w", "power_access_w", "power_max_w"];
 
 export function loadEquipment(root) {
@@ -66,6 +66,7 @@ function cell(m, key) {
     : "";
   if (v.status === "not_published") return { html: `<div class="dt-cv"><span class="dt-np">公表なし</span>${cite}${more(v.note)}</div>`, sort: "", cond: "", kind: "np" };
   if (v.status === "not_checked") return { html: `<span class="dt-na">未確認</span>`, sort: "", cond: "", kind: "nc" };
+  if (v.status === "conflict") return { html: `<div class="dt-cv"><span class="dt-np">載せていない</span>${cite}${more("公式の資料の中で値が食い違うため載せていない。" + (v.note || ""))}</div>`, sort: "", cond: "", kind: "cf" };
   if (v.status !== "ok") return { html: `<span class="dt-na">未確認</span>`, sort: "", cond: "", kind: "nc" };
   const val = `${esc(v.value)}${v.unit ? `<span class="dt-unit">${esc(v.unit)}</span>` : ""}`;
   const extra = [v.condition, v.note].filter(Boolean).join("。");
@@ -103,7 +104,7 @@ const EXTRA_FINDINGS = {
   hdd: "HDDのアイドル時の電力は、メーカーごとに測る条件の書き方が違うため、同じ条件で並べられる組がありません。台数をかけて電気代の目安を出すときは、条件を見てから使ってください。",
   ups: "UPS本体の消費は、つないだ機器とは別に、UPSそのものが使う電力です。1年中つけておくので、電気代に足して考えます（無負荷で10Wなら、1年で約2,716円）。",
   switch: "PoEの給電の合計は、PoEでつなぐ機器（カメラ・アクセスポイントなど）の電力の合計がこの値を超えると、全部には給電できない目安です。",
-  minipc: "ミニPCは、メーカーの公式ページが開けなかった機種が多く、今は1機種だけです。",
+  minipc: "ミニPCは、アイドルの電力を公式に出している機種が少なく、HPは「通常（最小構成）」の値、Lenovo・ASUSは公表していません。条件のちがう値どうしは比べないでください。中古で流通する機種は、新品の保証が当てはまりません。",
 };
 
 export function dataPageBody(models) {
@@ -226,7 +227,7 @@ export function sogakuPageBody(models) {
     : "";
   const num = (id, label, unit = "", hint = "") =>
     `<label class="sg-field"><span>${label}</span><input type="number" min="0" step="any" id="${id}" inputmode="decimal"> <span class="sg-unit">${unit}</span>${hint ? `<small>${hint}</small>` : ""}</label>`;
-  const nas = powerOptions(models, ["nas"]), hdd = powerOptions(models, ["hdd"]), pc = powerOptions(models, ["minipc"]);
+  const nas = powerOptions(models, ["nas"]), hdd = powerOptions(models, ["hdd"]), pc = powerOptions(models, ["minipc"], ["power_sleep_w", "power_idle_w", "power_typical_w", "power_access_w"]);
   const ups = powerOptions(models, ["ups"], ["ups_self_w"]);
   return `
 <article class="page">
