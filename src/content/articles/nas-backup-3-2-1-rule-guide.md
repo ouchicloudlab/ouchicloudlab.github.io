@@ -279,7 +279,7 @@ UbuntuやDebianなら、[rsync](https://download.samba.org/pub/rsync/rsync.1) �
 - **停電でNASが止まる**：バックアップのデータそのものが壊れることがあります。[UPSの選び方](/articles/homelab-ups-osusume-2026/) の自動シャットダウン連携も検討してください。
 - **NASの使用量がバックアップ先を超える**：年に1回、5年後の使用量を計算し直します。
 - **復元を一度も試していない**：半年に1回程度、適当なフォルダを別の場所に復元して確かめます。
-- **アプリのデータベースを忘れる**：写真のファイルだけをコピーしても、アルバムや顔認識の情報はデータベース側にあります。Immichの場合は [Immichの構築ガイド](/articles/immich-selfhosted-google-photos-alternative-guide/) の「バックアップは2種類必要」を参照してください。
+- **アプリのデータベースを忘れる**：写真のファイルだけをコピーしても、アルバムや顔認識の情報はデータベース側にあります。Immichの場合は [Immichの構築ガイド](/articles/immich-selfhosted-google-photos-alternative-guide/) の「バックアップ：写真とデータベースの2つ」の節を参照してください。
 
 ## やらなくていい人・過剰になるケース
 

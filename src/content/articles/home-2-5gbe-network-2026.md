@@ -305,7 +305,7 @@ Wi-Fi 7の6GHz帯・320MHz幅は、5機種のうちWXR9300BE6PとRT-BE92Uだけ�
 
 ### 外からサーバーを使うなら、ルーターのVPNサーバーの対応を見る
 
-公式の仕様では、RT-BE92UはIPSec・OpenVPN・PPTP・WireGuardのVPNサーバーに対応します。WXR9300BE6PもVPNサーバー機能を持ちますが、**Windows・Mac・一部のAndroidからの接続には対応せず**、IPv4 over IPv6の回線では使えません。WSR6500BE6PはVPNサーバー機能がありません。TP-Linkの2機種は、VPN機能が「ブリッジ（アクセスポイント）モード動作時およびIPv6 IPoE接続時は利用できません」とあります（[BE450](https://www.tp-link.com/jp/home-networking/wifi-router/archer-be450/)）。v6プラスなどのIPoE回線でルーターのVPNを使いたいなら注意してください。ルーターのポートを開けない方法として、Tailscaleで外からつなぐ構成もあります（Tailscaleの[公式の説明](https://tailscale.com/kb/)、英語）。
+公式の仕様では、RT-BE92UはIPSec・OpenVPN・PPTP・WireGuardのVPNサーバーに対応します（PPTPは古い方式で、Microsoftも別の方式へ移すよう案内しているので、WireGuardかOpenVPNを選びます）。WXR9300BE6PもVPNサーバー機能を持ちますが、**Windows・Mac・一部のAndroidからの接続には対応せず**、IPv4 over IPv6の回線では使えません。WSR6500BE6PはVPNサーバー機能がありません。TP-Linkの2機種は、VPN機能が「ブリッジ（アクセスポイント）モード動作時およびIPv6 IPoE接続時は利用できません」とあります（[BE450](https://www.tp-link.com/jp/home-networking/wifi-router/archer-be450/)）。v6プラスなどのIPoE回線でルーターのVPNを使いたいなら注意してください。ルーターのポートを開けない方法として、Tailscaleで外からつなぐ構成もあります（Tailscaleの[公式の説明](https://tailscale.com/kb/)、英語）。
 
 ### ルーターを買う前と替えたあとに確かめること
 

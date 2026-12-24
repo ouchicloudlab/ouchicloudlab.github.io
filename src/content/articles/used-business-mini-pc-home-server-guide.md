@@ -201,7 +201,7 @@ Proxmox VE の入れ方は、公式の手順と [TrueNAS・Unraid・Proxmoxの�
 4. **インストール先のディスクの中身は、すべて消えます。** 中古の SSD に何か残っていても、入れたあとは戻せません。2.5インチと M.2 の両方にディスクがあるときは、入れる先を取り違えないでください。
 5. 停電のあとに自動で立ち上がるよう、BIOS で「電源が戻ったら起動する」設定にします。項目の名前は、メーカーで違います。
 
-Docker だけで足りるなら、Ubuntu Server に Pi-hole を入れる方法もあります。Ubuntu Serverでも、インストール先の中身は消えます。入れる例は次のとおりです。**当サイトでは、この設定を動かして確かめていません。** 最初は試し用のフォルダで動かし、設定の控えがとれることと、元に戻せることを確かめてから使ってください。
+Docker だけで足りるなら、Ubuntu Server に Pi-hole を入れる方法もあります。Ubuntu Serverでも、インストール先の中身は消えます。先に Docker を[公式の手順](https://docs.docker.com/engine/install/ubuntu/)（英語）で入れ、空のフォルダーに次の内容を `compose.yaml` の名前で保存します。下の2つ（パスワードと53番ポート）を済ませてから、そのフォルダーで `sudo docker compose up -d` を打つと起動します。**当サイトでは、この設定を動かして確かめていません。** 最初は試し用のフォルダで動かし、設定の控えがとれることと、元に戻せることを確かめてから使ってください。
 
 ```yaml
 services:
@@ -222,9 +222,9 @@ services:
     restart: unless-stopped
 ```
 
-`your_password_here` は、**必ず自分の長いパスワードに変えてから**起動してください。管理画面（8080番）とDNS（53番）は家のLANの中だけで使い、ルーターのポート開放でインターネットに公開しないでください。
+`your_password_here` は、**必ず自分の長いパスワード（英数字だけ）に変えてから**起動してください。`$` を入れると、そこから先が別の意味に読まれ、短いパスワードになることがあります。管理画面（8080番）とDNS（53番）は家のLANの中だけで使い、ルーターのポート開放でインターネットに公開しないでください。
 
-Ubuntu Serverでは、最初から動いている systemd-resolved が53番ポートを使うため、このままではPi-holeを起動できません。起動する前に、[Pi-hole公式の手順](https://docs.pi-hole.net/docker/tips-and-tricks/)で DNSStubListener を無効にしてください。
+Ubuntu Serverでは、最初から動いている systemd-resolved が53番ポートを使うため、このままではPi-holeを起動できません。起動する前に、[Pi-hole公式の手順](https://docs.pi-hole.net/docker/tips-and-tricks/)のとおりに、DNSStubListener を無効にし、`/etc/resolv.conf` のリンクも張りかえて、systemd-resolved を再起動してください（リンクを張りかえないと、この機械自身がインターネットの名前を引けなくなります）。
 
 ## 届いてから困ること：NVMe が認識しない、Celeron だった、SSD がすり減っていた
 
