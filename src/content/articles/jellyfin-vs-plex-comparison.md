@@ -226,7 +226,7 @@ Plex は、2025年4月の料金改定以降、外出先から自宅サーバー�
 
 ### テレビの録画もしたい人
 
-録画の機能は Jellyfin（無料）にもあります。[Jellyfin の公式の Live TV の説明](https://jellyfin.org/docs/general/server/live-tv/)（英語、2026年12月24日確認）では、対応する機材でテレビを見る・録画することができ、HDHomeRun のチューナーや M3U（IPTV）を足せるとしています。Emby は録画（DVR）に Emby Premiere が必要です。Plex の録画は、今回は公式で確かめ直せていません。
+録画の機能は Jellyfin（無料）にもあります。[Jellyfin の公式の Live TV の説明](https://jellyfin.org/docs/general/server/live-tv/)（英語、2026年12月24日確認）では、対応する機材でテレビを見る・録画することができ、HDHomeRun のチューナーや M3U（IPTV）を足せるとしています。Emby は録画（DVR）に Emby Premiere が必要です。Plex の録画の条件は、Plex の公式サイトで確認してください。
 
 日本の地上デジタル放送には保護がかかっていて、そのままでは録れない・扱えないことがあります。使うチューナーが対応しているかを、先にメーカーと各サービスの案内で確かめてください。
 
