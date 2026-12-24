@@ -210,6 +210,16 @@ function checkArticleQuality(article) {
       `ℹ️  ${article.slug}: 本文が ${chars} 字です（図版・コード除く）。答えと根拠が足りているか確かめてください。`
     );
   }
+  // 2026-12-24：出典の少ない記事と、商品リンクの多い記事を知らせる（止めない）
+  const extLinks = (md.match(/\]\((https?:\/\/[^)\s]+)\)/g) || []).filter((l) => !/amazon\.|amzn\.|rakuten\./.test(l)).length;
+  if (extLinks <= 2) {
+    console.warn(`ℹ️  ${article.slug}: 公式などの外への出典リンクが ${extLinks} 本です（3本以上が目安）。`);
+  }
+  const withAmazon = (article.products || []).filter((p) => p.affiliate && p.affiliate.amazon).length;
+  const productLinks = withAmazon * (/<!--\s*COMPARE\s*-->/.test(md) ? 2 : 1) + (md.match(/\]\(amazon:/g) || []).length;
+  if (productLinks > 5) {
+    console.warn(`ℹ️  ${article.slug}: 商品リンクが ${productLinks} 本あります（5本までが目安）。`);
+  }
   if (!md.includes("<figure") && !article.chart) {
     buildProblems++;
     console.warn(
