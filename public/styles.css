@@ -353,6 +353,8 @@ a:hover { text-decoration: underline; }
   .article-body table.dt-table td::before { content: attr(data-label); color: var(--muted); font-size: .8rem; }
   .article-body table.dt-table td:not(.dt-main) { display: none; }
   .article-body table.dt-table tr.dt-open td:not(.dt-main) { display: grid; }
+  .article-body table.dt-table td, .article-body table.dt-table td * { white-space: normal; overflow-wrap: anywhere; }
+  .article-body table.dt-table { white-space: normal; }
   .dt-toggle { display: block; margin-top: .3em; font-size: .85rem; background: none; border: 0; color: var(--accent-2); padding: .2em 0; cursor: pointer; }
 }
 @media (min-width: 601px) { .dt-toggle { display: none; } }
