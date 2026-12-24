@@ -1,0 +1,1065 @@
+[
+ {
+  "id": "lenovo-thinkcentre-m720q",
+  "category": "minipc",
+  "maker": "Lenovo",
+  "model": "ThinkCentre M720 Tiny（M720q）",
+  "sources": {
+   "S1": {
+    "title": "Lenovo PSREF ThinkCentre M720 Tiny（PDF、December 27 2022）",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tiny/ThinkCentre_M720_Tiny_Spec.pdf",
+    "lang": "en",
+    "region": "全世界向け（英語）。日本向けは未確認"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "第8・第9世代 Intel Core i3/i5/i7/i9（T型番）、Celeron、Pentium Gold",
+    "condition": "構成により選択",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "仕様書の一覧の範囲。実際の1台は型番で確認が要る"
+   },
+   "ram_max_gb": {
+    "value": 32,
+    "unit": "GB",
+    "condition": "DDR4-2666 SO-DIMM×2スロット",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文の脚注：Lenovoの現行メモリでの試験結果に基づく"
+   },
+   "m2_slots": {
+    "value": 1,
+    "unit": "個",
+    "condition": "SSD用。ほかにWLAN用が1",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文「Two M.2 slots (one for WLAN, one for SSD)」"
+   },
+   "lan": {
+    "value": "ギガビット×1（Intel I219-V）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_sleep_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+   },
+   "power_max_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+   },
+   "size_mm": {
+    "value": "179×183×34.5",
+    "unit": "mm",
+    "condition": "本体のみ（WxDxH）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "ゴム足を含むと高さ37mm。原文の注：構成で変わる"
+   },
+   "weight_kg": {
+    "value": 1.32,
+    "unit": "kg",
+    "condition": "本体のみ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は Around（約）"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "「TÜV Rheinland Ultra Low Noise」認証（オプション）の記載はあるが dB の値はない"
+   },
+   "warranty": {
+    "value": "1年または3年（持ち込み・宅配修理／オンサイト）。3年の分割オンサイト、保証なしの構成もある",
+    "condition": "構成により異なる",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本の保証条件は未確認"
+   }
+  },
+  "name_note": "中古で流通する機種。新品の保証は当てはまらない。仕様書の名前は M720 Tiny で、M720q の表記はない"
+ },
+ {
+  "id": "lenovo-thinkcentre-m920q",
+  "category": "minipc",
+  "maker": "Lenovo",
+  "model": "ThinkCentre M920 Tiny（M920q）",
+  "sources": {
+   "S1": {
+    "title": "Lenovo PSREF ThinkCentre M920 Tiny（PDF、March 02 2022）",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M920_Tiny/ThinkCentre_M920_Tiny_Spec.pdf",
+    "lang": "en",
+    "region": "全世界向け（英語）。日本向けは未確認"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "第8・第9世代 Intel Core i3/i5/i7/i9（T型番）、Celeron、Pentium Gold",
+    "condition": "構成により選択",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "仕様書の一覧の範囲。実際の1台は型番で確認が要る"
+   },
+   "ram_max_gb": {
+    "value": 32,
+    "unit": "GB",
+    "condition": "DDR4-2666 SO-DIMM×2スロット",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文の脚注：Lenovoの現行メモリでの試験結果に基づく"
+   },
+   "m2_slots": {
+    "value": 1,
+    "unit": "個",
+    "condition": "SSD用。ほかにWLAN用が1",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文「Two M.2 slots (one for WLAN, one for SSD)」"
+   },
+   "lan": {
+    "value": "ギガビット×1（Intel I219-LM）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_sleep_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+   },
+   "power_max_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+   },
+   "size_mm": {
+    "value": "179×183×34.5",
+    "unit": "mm",
+    "condition": "本体のみ（WxDxH）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "ゴム足を含むと高さ37mm"
+   },
+   "weight_kg": {
+    "value": 1.32,
+    "unit": "kg",
+    "condition": "本体のみ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "Tiny only の値"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "「TÜV Rheinland Low Noise」認証（オプション）の記載はあるが dB の値はない"
+   },
+   "warranty": {
+    "value": "1年または3年（センドバック＝depot／オンサイト）。3年の分割オンサイト、保証なしの構成もある",
+    "condition": "構成により異なる",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本の保証条件は未確認"
+   }
+  },
+  "name_note": "中古で流通する機種。新品の保証は当てはまらない。仕様書の名前は M920 Tiny で、M920q の表記はない"
+ },
+ {
+  "id": "hp-elitedesk-800-g4-dm",
+  "category": "minipc",
+  "maker": "HP",
+  "model": "EliteDesk 800 G4 Desktop Mini",
+  "sources": {
+   "S1": {
+    "title": "HP QuickSpecs c06040430（Version 36、2020-02-18、PDF）",
+    "url": "https://h20195.www2.hp.com/v2/getpdf.aspx/c06040430.pdf",
+    "lang": "en",
+    "region": "全世界向け（Worldwide）。日本向けは未確認"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "第8世代 Intel Core ほか（構成により選択）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "35W・65W・95Wの版がある"
+   },
+   "ram_max_gb": {
+    "value": 32,
+    "unit": "GB",
+    "condition": "DDR4-2666 SODIMM×2（Desktop Mini）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "m2_slots": {
+    "value": 2,
+    "unit": "個",
+    "condition": "SSD用（2230／2280）。ほかにWLAN用が1",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "lan": {
+    "value": "ギガビット×1（Intel I219-LM）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": null,
+    "unit": "W",
+    "condition": "",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "conflict",
+    "note": "公式の資料（QuickSpecs）の中に2つの値があり、どちらがこの機種の値か判断できないため、値を入れない：アイドル13.099W（100V、シリーズの欄）と3.46W（35W・65W・95W版の欄）"
+   },
+   "power_sleep_w": {
+    "value": null,
+    "unit": "W",
+    "condition": "",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "conflict",
+    "note": "公式の資料（QuickSpecs）の中に2つの値があり、どちらがこの機種の値か判断できないため、値を入れない：スリープ1.322W（100V、シリーズの欄）と0.63W（35W・65W・95W版の欄）"
+   },
+   "power_max_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "最大消費電力の欄はない"
+   },
+   "size_mm": {
+    "value": "177×175×34",
+    "unit": "mm",
+    "condition": "Chassis (W x D x H)",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "容積1.05L"
+   },
+   "weight_kg": {
+    "value": 1.05,
+    "unit": "kg",
+    "condition": "System Weight",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": "アイドル 20（音圧）／3.1B（音響パワー）",
+    "unit": "dB",
+    "condition": "ISO 7779・9296、典型構成。LpAm＝dB、LWAd＝bel",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "Fixed Disk ランダム書き込み時は33dB・4.4B"
+   },
+   "warranty": {
+    "value": "3年限定保証（3-3-3、翌営業日オンサイト）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "国により異なると注記。日本の条件は未確認"
+   }
+  },
+  "name_note": "中古で流通する機種。新品の保証は当てはまらない"
+ },
+ {
+  "id": "hp-prodesk-400-g5-dm",
+  "category": "minipc",
+  "maker": "HP",
+  "model": "ProDesk 400 G5 DM",
+  "sources": {
+   "S1": {
+    "title": "HP ProDesk 400 G5 DM/CT 仕様表（日本HP、PDF）",
+    "url": "https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/desktops/spec_pdf/400g5dm_cto.pdf",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Celeron G4930T／Core i3-9100T／i5-9500T／i5-9600T",
+    "condition": "CTOの選択肢",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "ram_max_gb": {
+    "value": 64,
+    "unit": "GB",
+    "condition": "DDR4 SODIMM×2スロット",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文「(最大64GB)」。注文時の構成の選択肢は32GBまで"
+   },
+   "m2_slots": {
+    "value": 1,
+    "unit": "個",
+    "condition": "ストレージ用（PCIe x4、2230/2280）。ほかにWLAN用が1",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "lan": {
+    "value": "ギガビット×1（Realtek RTL8111HSH-CG）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "アイドルと書いた値はない。「通常」の値は power_access_w"
+   },
+   "power_max_w": {
+    "value": 30,
+    "unit": "W",
+    "condition": "消費電力の「最大」。最小構成・本体のみ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "4機種の構成とも30W"
+   },
+   "size_mm": {
+    "value": "177×175×34.2",
+    "unit": "mm",
+    "condition": "W×D×H",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": 1.25,
+    "unit": "kg",
+    "condition": "約。タワースタンド含まず",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様表に騒音の欄がない"
+   },
+   "warranty": {
+    "value": "1年保証（1年間翌営業日オンサイト対応、1年間パーツ保証）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "標準保証"
+   },
+   "power_typical_w": {
+    "value": "4（Celeron）／5（Core i3・i5）",
+    "unit": "W",
+    "condition": "消費電力の「通常」。各モデルの最小構成での本体のみの測定値",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "HPの表記は「通常」で、アイドルかどうかは書いていない"
+   }
+  },
+  "name_note": "中古で流通する機種。新品の保証は当てはまらない"
+ },
+ {
+  "id": "hp-pro-mini-400-g9",
+  "category": "minipc",
+  "maker": "HP",
+  "model": "Pro Mini 400 G9（第14世代CPU）",
+  "sources": {
+   "S1": {
+    "title": "HP Pro Mini 400 G9/CT 仕様表（第14世代、日本HP、PDF）",
+    "url": "https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/desktops/spec_pdf/pro_mini_400_g9_refresh2.pdf",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Core i3-14100T／i5-14500T／i7-14700T",
+    "condition": "CTOの選択肢",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "ram_max_gb": {
+    "value": 64,
+    "unit": "GB",
+    "condition": "DDR5 SODIMM×2スロット",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "m2_slots": {
+    "value": 1,
+    "unit": "個",
+    "condition": "ストレージ用（PCIe x4、2280）。ほかにWLAN用が1",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "lan": {
+    "value": "ギガビット×1（Intel I219-LM）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "アイドルと書いた値はない。「通常」の値は power_access_w"
+   },
+   "power_max_w": {
+    "value": "43（i3）／42（i5）／44（i7）",
+    "unit": "W",
+    "condition": "消費電力の「最大」。最小構成・本体のみ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "177×175×34.2",
+    "unit": "mm",
+    "condition": "W×D×H",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": 1.25,
+    "unit": "kg",
+    "condition": "約。タワースタンド含まず。「約1.25kg～」",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様表に騒音の欄がない"
+   },
+   "warranty": {
+    "value": "1年保証（1年間翌営業日オンサイト対応、1年間パーツ保証）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "標準保証"
+   },
+   "power_typical_w": {
+    "value": "7（i3・i5）／8（i7）",
+    "unit": "W",
+    "condition": "消費電力の「通常」。各モデルの最小構成での本体のみの測定値",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "HPの表記は「通常」で、アイドルかどうかは書いていない"
+   }
+  }
+ },
+ {
+  "id": "hp-elite-mini-800-g9",
+  "category": "minipc",
+  "maker": "HP",
+  "model": "Elite Mini 800 G9（第13世代CPU）",
+  "sources": {
+   "S1": {
+    "title": "HP Elite Mini 800 G9 Desktop/CT 仕様表（第13世代、日本HP、PDF）",
+    "url": "https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/desktops/spec_pdf/elite_mini_800_g9.pdf",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Core i3-13100T／i5-13500T／i7-13700T",
+    "condition": "CTOの選択肢",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "ram_max_gb": {
+    "value": 64,
+    "unit": "GB",
+    "condition": "DDR5 SODIMM×2スロット",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "m2_slots": {
+    "value": 2,
+    "unit": "個",
+    "condition": "ストレージ用（PCIe x4、2280）。ほかにWLAN用が1",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "M.2 SSD 2枚と2.5インチベイは同時に使えない"
+   },
+   "lan": {
+    "value": "ギガビット×1（Intel I219LM）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "アイドルと書いた値はない。「通常」の値は power_access_w"
+   },
+   "power_max_w": {
+    "value": "43（i3）／44（i5・i7）",
+    "unit": "W",
+    "condition": "消費電力の「最大」（約）。最小構成・本体のみ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "177×175×34",
+    "unit": "mm",
+    "condition": "W×D×H（ACアダプター外付け）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": 1.42,
+    "unit": "kg",
+    "condition": "約。タワースタンド含まず",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様表に騒音の欄がない"
+   },
+   "warranty": {
+    "value": "3年保証（3年間翌営業日オンサイト対応、3年間パーツ保証）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "標準保証"
+   },
+   "power_typical_w": {
+    "value": 7,
+    "unit": "W",
+    "condition": "消費電力の「通常」（約）。各モデルの最小構成での本体のみの測定値",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "3つのCPU構成とも約7W。HPの表記は「通常」で、アイドルかどうかは書いていない"
+   }
+  },
+  "name_note": "第13世代CPU版の仕様表。いま販売中の構成かは未確認"
+ },
+ {
+  "id": "asus-nuc-14-essential",
+  "category": "minipc",
+  "maker": "ASUS",
+  "model": "NUC 14 Essential（NUC14MNK）",
+  "sources": {
+   "S1": {
+    "title": "ASUS NUC 14 Essential スペック（日本サイト、本文は主に英語）",
+    "url": "https://www.asus.com/jp/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-14-essential/techspec/",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Intel N97／Core 3 N355／N250／N150",
+    "condition": "型番により異なる",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "ram_max_gb": {
+    "value": 16,
+    "unit": "GB",
+    "condition": "DDR5-4800 SO-DIMM",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "ベアボーン（キット）はメモリとストレージが別売"
+   },
+   "m2_slots": {
+    "value": 2,
+    "unit": "個",
+    "condition": "2280（NVMe PCIe 3.0 x4）と2242（SATA）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "lan": {
+    "value": "2.5GbE×1（Realtek RTL8125D-CG）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_sleep_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの出力は消費電力ではない。ユーザーガイドの韓国向け省エネ表示には年96.0kWhと上限値があるが、実測値ではないので入れない"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの出力は消費電力ではない"
+   },
+   "power_max_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの出力は消費電力ではない"
+   },
+   "size_mm": {
+    "value": "135×115×36",
+    "unit": "mm",
+    "condition": "W x D x H",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": 0.47,
+    "unit": "kg",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様に騒音の欄がない"
+   },
+   "warranty": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様には「Warranty Card」が付属品にあるだけで、期間の記載はない"
+   }
+  }
+ },
+ {
+  "id": "asus-nuc-14-pro",
+  "category": "minipc",
+  "maker": "ASUS",
+  "model": "NUC 14 Pro（NUC14RVH）",
+  "sources": {
+   "S1": {
+    "title": "ASUS NUC 14 Pro スペック（日本サイト、本文は主に英語）",
+    "url": "https://www.asus.com/jp/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-14-pro/techspec/",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Core Ultra 5 125H／135H、Core Ultra 7 155H／165H、Core 3 100U",
+    "condition": "型番により異なる",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "ram_max_gb": {
+    "value": 96,
+    "unit": "GB",
+    "condition": "DDR5-5600 SO-DIMM×2",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は「Max Capacity: 48GB DDR5-5600 SO-DIMM x 2」。48GB×2＝96GBと読んだ"
+   },
+   "m2_slots": {
+    "value": 2,
+    "unit": "個",
+    "condition": "2280（PCIe 4.0 x4）と2242（PCIe 4.0 x4）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "高さのある型は2.5インチベイもある"
+   },
+   "lan": {
+    "value": "2.5GbE×1（Intel I226-V／LM）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_sleep_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの出力は消費電力ではない"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの出力は消費電力ではない"
+   },
+   "power_max_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの出力は消費電力ではない"
+   },
+   "size_mm": {
+    "value": "117×112×37（背の高い型は117×112×54）",
+    "unit": "mm",
+    "condition": "W x D x H",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": "約0.47～0.6",
+    "unit": "kg",
+    "condition": "型とCPUにより異なる",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文の表記は 470g／500g／571g／600g（0.57kg／0.60kg）"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様に騒音の欄がない"
+   },
+   "warranty": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様には「Warranty Card」が付属品にあるだけで、期間の記載はない"
+   }
+  },
+  "name_note": "完成品（Mini PC）とキットがある"
+ },
+ {
+  "id": "ubiquiti-usw-lite-8-poe",
+  "category": "switch",
+  "maker": "Ubiquiti",
+  "model": "USW-Lite-8-PoE",
+  "sources": {
+   "S1": {
+    "title": "Ubiquiti Tech Specs: USW-Lite-8-PoE",
+    "url": "https://techspecs.ui.com/unifi/switching/usw-lite-8-poe",
+    "lang": "en",
+    "region": "全世界向け（英語）。日本向けは未確認"
+   }
+  },
+  "values": {
+   "ports": {
+    "value": "ギガビット(1G/100M/10M) RJ45×8（うちPoE+ 4ポート）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "poe_budget_w": {
+    "value": 52,
+    "unit": "W",
+    "condition": "Total PoE Availability。各ポート最大30W",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "fan": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様にファンの項目がない"
+   },
+   "power_max_w": {
+    "value": 60,
+    "unit": "W",
+    "condition": "Max. Power Consumption（PoE給電を含む）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "PoE給電を除くと8W"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24"
+   },
+   "size_mm": {
+    "value": "99.6×163.7×31.7",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "縦横の順の記載なし"
+   },
+   "weight_kg": {
+    "value": 0.295,
+    "unit": "kg",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "騒音の項目がない"
+   },
+   "warranty": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "このページに保証の記載はない"
+   }
+  },
+  "name_note": "設定や管理には UniFi Network（7.2.94以降）が要る"
+ },
+ {
+  "id": "tplink-tl-sg1210p",
+  "category": "switch",
+  "maker": "TP-Link",
+  "model": "TL-SG1210P",
+  "sources": {
+   "S1": {
+    "title": "TP-Link TL-SG1210P 製品ページの仕様（日本）",
+    "url": "https://www.tp-link.com/jp/business-networking/poe-switch/tl-sg1210p/",
+    "lang": "ja",
+    "region": "日本向け"
+   },
+   "WR": {
+    "title": "TP-Link 製品保証・交換について",
+    "url": "https://www.tp-link.com/jp/support/replacement-warranty/",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "ports": {
+    "value": "ギガビット(10/100/1000Mbps) RJ45×9（うちPoE+ 8ポート）＋ギガビットSFP×1",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "poe_budget_w": {
+    "value": 63,
+    "unit": "W",
+    "condition": "全PoEポート合計。各ポート最大30W",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "供給電力はラボでのテスト結果に基づくとの注あり"
+   },
+   "fan": {
+    "value": "ファンレス",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_max_w": {
+    "value": 77.24,
+    "unit": "W",
+    "condition": "220V/50Hz、63W PD接続時",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "PD未接続時は7.0W。どちらも220V・50Hzの値（100Vの値は公表なし）"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "アイドルの値はない"
+   },
+   "size_mm": {
+    "value": "209×126×26",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "縦横の順の記載なし"
+   },
+   "weight_kg": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様表に重さの欄がない"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "騒音の欄がない（ファンレス）"
+   },
+   "warranty": {
+    "value": "5年保証",
+    "source": "WR",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "SMB製品の型番一覧の5年の欄にある。外部電源アダプターも本体と同じ期間"
+   }
+  }
+ },
+ {
+  "id": "buffalo-bs-gs2016p",
+  "category": "switch",
+  "maker": "バッファロー",
+  "model": "BS-GS2016P",
+  "sources": {
+   "S1": {
+    "title": "バッファロー BS-GS2016P 商品ページの仕様",
+    "url": "https://www.buffalo.jp/product/detail/bs-gs2016p.html",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "ports": {
+    "value": "ギガビット(10/100/1000M)×16＋SFP×2（コンボ）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "poe_budget_w": {
+    "value": 180,
+    "unit": "W",
+    "condition": "装置全体。各ポート最大30W",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "fan": {
+    "value": "ファンあり",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文「BS-GS2016P、BS-GS2024P、BS-GS2048Pはファンを搭載しています」"
+   },
+   "power_max_w": {
+    "value": 243.9,
+    "unit": "W",
+    "condition": "最大。電源電圧100V",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "PoE給電分を含むかの記載はない"
+   },
+   "power_idle_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "アイドル・無負荷の値はない"
+   },
+   "size_mm": {
+    "value": "330×231×43",
+    "unit": "mm",
+    "condition": "幅×奥行×高さ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文の並びは「幅×高さ×奥行」で 330×43×231"
+   },
+   "weight_kg": {
+    "value": 2.8,
+    "unit": "kg",
+    "condition": "約。本体のみ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "騒音のdB値の記載はない"
+   },
+   "warranty": {
+    "value": "5年間（標準3年、Web登録で2年延長）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "購入から30日以内の登録が必要"
+   }
+  },
+  "name_note": "電源内蔵のスマートスイッチ（法人向け）"
+ }
+]

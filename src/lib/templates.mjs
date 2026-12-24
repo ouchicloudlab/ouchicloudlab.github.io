@@ -406,7 +406,7 @@ ${jsonLd}
       </svg>
       <span>${esc(site.name)}</span>
     </a>
-    <nav class="main-nav">${nav}</nav>
+    <nav class="main-nav">${nav}<a href="/shindan/">🧭 診断</a><a href="/data/">📊 データ表</a><a href="/sogaku/">🧮 5年の総額</a></nav>
   </div>
 </header>
 <main class="container">
@@ -425,7 +425,7 @@ ${body}
       <a href="/tools/">🧮 サクッとツール</a>
       — 消費税・電気代・単位換算など、日常の計算をブラウザだけで片づける無料ツール集です。
     </p>
-    <p class="disclosure">※当サイトはアフィリエイトプログラム（Amazonアソシエイト等）を利用しています。商品リンク経由の購入で当サイトが収益を得る場合があります。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。掲載している価格は目安で、その後変動します。最新の価格・在庫は各販売ページでご確認ください。</p>
+    <p class="disclosure">※当サイトはアフィリエイトプログラム（Amazonアソシエイト）を利用しています。商品リンク経由の購入で当サイトが収益を得る場合があります。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。掲載している価格は目安で、その後変動します。最新の価格・在庫は各販売ページでご確認ください。</p>
     <p>&copy; ${new Date().getFullYear()} ${esc(site.name)} — ${esc(site.tagline)}</p>
   </div>
 </footer>

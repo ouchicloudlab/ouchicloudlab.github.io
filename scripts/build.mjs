@@ -20,6 +20,39 @@ import {
   chartFigure,
   quickPicksBox,
 } from "../src/lib/templates.mjs";
+import { loadEquipment, dataPageBody, sogakuPageBody } from "./tool-pages.mjs";
+import { shindanPageBody } from "./shindan.mjs";
+
+// 囲み枠・折りたたみ（:::point / :::warning / :::note / :::check / :::details）。姉妹サイトの templates.mjs と同じ書き方（2026-12-25）。
+const CALLOUTS = {
+  point: { icon: "💡", title: "ポイント" },
+  warning: { icon: "⚠️", title: "注意" },
+  note: { icon: "📝", title: "メモ" },
+  check: { icon: "✅", title: "確かめること" },
+};
+const escBlock = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function expandBlocks(md, onProblem = () => {}) {
+  const lines = md.split(/\r?\n/);
+  const out = [];
+  const stack = [];
+  let inCode = false;
+  for (const line of lines) {
+    if (/^```/.test(line)) { inCode = !inCode; out.push(line); continue; }
+    if (inCode) { out.push(line); continue; }
+    const open = line.match(/^:::\s*(point|warning|note|check|details)\b\s*(.*)$/);
+    if (open) {
+      const [, kind, rest] = open;
+      stack.push(kind);
+      if (kind === "details") out.push("", `<details class="more"><summary>${escBlock(rest.trim() || "詳しく見る")}</summary>`, "");
+      else { const c = CALLOUTS[kind]; out.push("", `<div class="callout callout-${kind}"><p class="callout-title">${c.icon} ${escBlock(rest.trim() || c.title)}</p>`, ""); }
+      continue;
+    }
+    if (/^:::\s*$/.test(line) && stack.length) { const kind = stack.pop(); out.push("", kind === "details" ? "</details>" : "</div>", ""); continue; }
+    out.push(line);
+  }
+  if (stack.length) onProblem(`::: の閉じ忘れが ${stack.length} 個あります（${stack.join(", ")}）`);
+  return out.join("\n");
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -128,6 +161,12 @@ function renderArticleBody(article) {
       : box + "\n" + md;
   }
 
+  // 囲み枠・折りたたみ
+  md = expandBlocks(md, (msg) => {
+    buildProblems++;
+    console.warn(`⚠️  ${article.slug}: ${msg}`);
+  });
+
   // 本文中の商品リンク [商品名](amazon:ASIN)
   md = md.replace(/\[([^\]\n]+)\]\(amazon:([A-Z0-9]{10})\)/g, (m, text, asin) => amazonTextLink(text, asin));
   if (/\]\(amazon:/.test(md)) {
@@ -202,11 +241,21 @@ function checkArticleQuality(article) {
     .join("");
   const chars = (prose + productText).replace(/\s/g, "").length;
 
-  if (chars < 4500) {
-    buildProblems++;
+  // 2026-12-24：字数を合わせるための加筆はしない方針に変えたので、止めずに知らせるだけにする。
+  if (chars < 2000) {
     console.warn(
-      `⚠️  ${article.slug}: 本文が ${chars} 字しかありません（図版・コード除く。最低4,500字）。加筆してください。`
+      `ℹ️  ${article.slug}: 本文が ${chars} 字です（図版・コード除く）。答えと根拠が足りているか確かめてください。`
     );
+  }
+  // 2026-12-24：出典の少ない記事と、商品リンクの多い記事を知らせる（止めない）
+  const extLinks = (md.match(/\]\((https?:\/\/[^)\s]+)\)/g) || []).filter((l) => !/amazon\.|amzn\.|rakuten\./.test(l)).length;
+  if (extLinks <= 2) {
+    console.warn(`ℹ️  ${article.slug}: 公式などの外への出典リンクが ${extLinks} 本です（3本以上が目安）。`);
+  }
+  const withAmazon = (article.products || []).filter((p) => p.affiliate && p.affiliate.amazon).length;
+  const productLinks = withAmazon * (/<!--\s*COMPARE\s*-->/.test(md) ? 2 : 1) + (md.match(/\]\(amazon:/g) || []).length;
+  if (productLinks > 5) {
+    console.warn(`ℹ️  ${article.slug}: 商品リンクが ${productLinks} 本あります（5本までが目安）。`);
   }
   if (!md.includes("<figure") && !article.chart) {
     buildProblems++;
@@ -232,7 +281,7 @@ function checkArticleQuality(article) {
     const am = href.match(/^\/articles\/([^/]+)\/?$/);
     const known =
       (am && knownSlugs.has(am[1])) ||
-      /^\/(category\/[^/]+|about|privacy|disclaimer|contact)\/?$/.test(href) ||
+      /^\/(category\/[^/]+|about|privacy|disclaimer|contact|data|sogaku|shindan)\/?$/.test(href) ||
       href === "/" ||
       href.startsWith("/tools/");
     if (!known) {
@@ -263,7 +312,7 @@ function buildArticlePage(article) {
       }
     </div>
     <h1>${article.title}</h1>
-    <p class="pr-note">【PR】本記事にはアフィリエイト広告（Amazonアソシエイト等）が含まれています。</p>
+    ${((article.products || []).some((p) => p.affiliate && p.affiliate.amazon) || /\]\(amazon:/.test(article.markdown || "")) ? `<p class="pr-note">【PR】本記事にはアフィリエイト広告（Amazonアソシエイト）が含まれています。</p>` : ""}
     <p class="lead">${article.description || ""}</p>
   </header>
   <div class="article-body">
@@ -306,6 +355,14 @@ function buildHome(articles) {
 <section class="hero">
   <h1>${site.tagline}</h1>
   <p>${site.description}</p>
+</section>
+<section class="tools-entry">
+  <h2>まず、何を買うか（買わなくてよいか）を決める</h2>
+  <div class="card-grid">
+    <a class="card" href="/shindan/"><div class="card-body"><h3>診断：5つの質問で決める</h3><p>何をしたいか・データの量・予算などに答えると、クラウド・外付けHDD・NAS・ミニPCのどれが合うかを出します。</p></div></a>
+    <a class="card" href="/data/"><div class="card-body"><h3>機材のデータ表</h3><p>NAS・HDD・ミニPC・スイッチ・UPSの消費電力・騒音・容量などを、メーカーの公式の値と出典つきで並べています。</p></div></a>
+    <a class="card" href="/sogaku/"><div class="card-body"><h3>5年間の総額</h3><p>本体・HDD・電気代・クラウドの料金を足して、NAS・ミニPC＋外付けHDD・クラウドを5年で比べます。</p></div></a>
+  </div>
 </section>
 <section class="latest">
   <h2>新着・注目の比較記事</h2>
@@ -387,6 +444,7 @@ function buildSitemap(articles, pages) {
       lastmod: iso(a.updated || a.date),
     })),
     ...pages.map((p) => ({ loc: absUrl(`/${p.slug}/`), lastmod: null })),
+    ...["data", "sogaku", "shindan"].map((s) => ({ loc: absUrl(`/${s}/`), lastmod: null })),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -446,6 +504,52 @@ function buildAdsTxt() {
   fs.writeFileSync(path.join(distDir, "ads.txt"), txt, "utf8");
 }
 
+// ---- まとめた記事の転送ページ（2026-12-24〜）----------------------------
+// GitHub Pages ではサーバーの転送が使えないので、元の URL に移り先へ移る短いページを置く。
+// src/data/redirects.json：{ "元のslug": "移り先のパス" }。転送ページはサイトマップ・RSS に入れない。
+// 転送も404も、元の記事への内部リンクは checkArticleQuality で「存在しないページ」として止まる。
+const redirectsFile = path.join(root, "src", "data", "redirects.json");
+function loadRedirects() {
+  if (!fs.existsSync(redirectsFile)) return {};
+  return JSON.parse(fs.readFileSync(redirectsFile, "utf8"));
+}
+function buildRedirects(redirects, articles) {
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  for (const [from, to] of Object.entries(redirects)) {
+    if (articles.some((a) => a.slug === from)) {
+      buildProblems++;
+      console.warn(`⚠️  転送：${from} の記事（md）が残っています。記事を外すか、redirects.json から消してください。`);
+      continue;
+    }
+    const toPath = to.split("#")[0];
+    const am = toPath.match(/^\/articles\/([^/]+)\/$/);
+    const ok = (am && articles.some((a) => a.slug === am[1])) || /^\/(data|sogaku|shindan)\/$/.test(toPath);
+    if (!ok) {
+      buildProblems++;
+      console.warn(`⚠️  転送：${from} の移り先 ${to} がありません。`);
+      continue;
+    }
+    const href = (site.base || "") + to;
+    const html = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>移動しました | ${esc(site.name)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${esc(absUrl(toPath))}">
+<meta http-equiv="refresh" content="0; url=${esc(href)}">
+</head>
+<body>
+<p>このページは移動しました。<a href="${esc(href)}">移動先のページへ</a></p>
+</body>
+</html>
+`;
+    const out = path.join(distDir, "articles", from, "index.html");
+    ensure(path.dirname(out));
+    fs.writeFileSync(out, html, "utf8");
+  }
+}
+
 // ---- 実行 ------------------------------------------------------------
 // GitHub Pages は dist/404.html を存在しないURLの応答に使う。
 function build404() {
@@ -482,6 +586,30 @@ function main() {
   articles.forEach(checkArticleQuality);
   articles.forEach(buildArticlePage);
   pages.forEach(buildStaticPage);
+  // 機材のデータ表と5年間の総額（ここでしか使えない物。2026-12-24〜）
+  const equipment = loadEquipment(root);
+  if (equipment.length) {
+    writePage("data", layout({
+      title: `自宅サーバーの機材のデータ表（公式の値だけ） | ${site.name}`,
+      description: "ミニPC・NAS・HDD・UPS・スイッチの消費電力・大きさ・騒音・保証を、メーカー公式の値だけで並べた表。値ごとに出典と確認日つき。公表されていない項目は「公表なし」。",
+      canonical: absUrl("/data/"),
+      body: dataPageBody(equipment),
+    }));
+    writePage("sogaku", layout({
+      title: `自宅サーバーの5年間の総額：NAS・ミニPC・クラウドを比べる | ${site.name}`,
+      description: "機材・HDD・UPS・電気代・HDDの買いかえを入れて、NAS／ミニPC＋外付けHDD／クラウドの5年間の総額を比べる計算。式と電気代の単価の出典つき。",
+      canonical: absUrl("/sogaku/"),
+      body: sogakuPageBody(equipment),
+    }));
+    writePage("shindan", layout({
+      title: `自宅サーバー、どれを買う？ 買わなくてよい場合も出す診断 | ${site.name}`,
+      description: "用途・容量・予算・置き場所・持っている物の5つの質問から、クラウドで足りる・外付けHDDで足りるも含めて、向いている形と理由を出す診断。データ表と5年間の総額につながる。",
+      canonical: absUrl("/shindan/"),
+      body: shindanPageBody(),
+    }));
+  }
+  const redirects = loadRedirects();
+  buildRedirects(redirects, articles);
   buildSitemap(articles, pages);
   buildRss(articles);
   buildRobots();
@@ -493,6 +621,7 @@ function main() {
   );
   articles.forEach((a) => console.log(`   - /articles/${a.slug}/  (${a.title})`));
   pages.forEach((p) => console.log(`   - /${p.slug}/  (${p.title})`));
+  Object.entries(redirects).forEach(([f, t]) => console.log(`   ↪ /articles/${f}/ → ${t}（転送）`));
 
   if (buildProblems > 0) {
     console.error(

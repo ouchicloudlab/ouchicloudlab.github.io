@@ -303,5 +303,103 @@ a:hover { text-decoration: underline; }
   .compare-table tbody, .compare-table tr, .compare-table td { display: block; }
   .compare-table tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
   .compare-table td { border-bottom: 0; padding: 3px 12px; }
-  .compare-table td:nth-child(3):nth-last-child(3)::before { content: "編集部スコア "; }
 }
+
+/* 機材のデータ表・5年間の総額（2026-12-24） */
+.dt-tabs a { display: inline-block; margin: 0 .6em .4em 0; }
+.dt-table td, .dt-table th { vertical-align: top; }
+.dt-unit { margin-left: .15em; font-size: .85em; }
+.dt-cond { display: block; font-size: .78em; color: var(--muted, #888); line-height: 1.35; }
+.dt-src { font-size: .75em; margin-left: .3em; }
+.dt-np { color: var(--muted, #888); }
+.dt-na { color: var(--muted, #888); }
+.dt-sortbtn { font-size: .8em; padding: 0 .3em; margin-left: .2em; cursor: pointer; background: none; border: 1px solid var(--border); border-radius: 4px; color: inherit; }
+.sg-form fieldset { border: 1px solid var(--border); border-radius: 8px; padding: .6em 1em; margin: 0 0 1em; }
+.sg-form legend { font-weight: 700; padding: 0 .3em; }
+.sg-field { display: block; margin: .5em 0; }
+.sg-field > span:first-child { display: block; font-size: .9em; }
+.sg-field input { width: 9em; padding: .35em .5em; }
+.sg-field select { max-width: 100%; padding: .35em .5em; }
+.sg-field small { display: block; font-size: .78em; color: var(--muted, #888); }
+.sg-bar { display: grid; grid-template-columns: 10em 1fr auto; gap: .5em; align-items: center; margin: .3em 0; font-size: .9em; }
+.sg-bar i { display: block; height: .9em; background: var(--accent, #3b82f6); border-radius: 3px; min-width: 2px; }
+@media (max-width: 600px) { .sg-bar { grid-template-columns: 1fr auto; } .sg-bar i { grid-column: 1 / -1; } }
+
+/* データ表・総額 2（2026-12-24） */
+.dt-find { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .4em 1em; margin: .6em 0 1em; }
+.dt-find p { margin: .4em 0 .2em; }
+.dt-find ul { margin: .2em 0 .5em; padding-left: 1.2em; }
+.dt-namenote { display: block; font-size: .75em; font-weight: 400; color: var(--muted); }
+.dt-more { display: block; font-size: .78em; color: var(--muted); }
+.dt-more summary { cursor: pointer; }
+.dt-msort { display: none; font-size: .9em; margin: .3em 0; }
+.sg-warn { background: var(--surface); border-left: 3px solid var(--accent); padding: .5em .8em; }
+.sg-btns button, .sg-form select { font: inherit; }
+.sg-btns button { padding: .4em .9em; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: inherit; cursor: pointer; margin-right: .4em; }
+.sg-more { margin: 0 0 1em; }
+.sg-more > summary { cursor: pointer; font-weight: 700; margin: .4em 0; }
+.sg-msg { font-size: .85em; color: var(--accent); margin: .2em 0 .6em; }
+.sg-answer { font-size: 1.05em; }
+.sg-note, .sg-empty { font-size: .85em; color: var(--muted); }
+.sg-years summary { cursor: pointer; margin: .5em 0; }
+@media (max-width: 600px) {
+  .dt-msort { display: block; }
+  .dt-table { display: block; min-width: 0; }
+  .dt-table thead { display: none; }
+  .dt-table tbody, .dt-table tr { display: block; }
+  .dt-table tr { border: 1px solid var(--border); border-radius: 8px; margin: 0 0 .8em; padding: .4em .6em; }
+  .article-body table.dt-table th[scope="row"] { display: block; position: static; max-width: none; border: 0; padding: .2em 0 .4em; font-size: 1rem; background: none; box-shadow: none; text-align: left; }
+  .article-body table.dt-table td { display: grid; grid-template-columns: 8.5em 1fr; gap: .4em; border: 0; border-top: 1px solid var(--border); padding: .3em 0; min-width: 0; font-size: .85rem; position: static; max-width: none; background: none; box-shadow: none; }
+  .article-body table.dt-table td::before { content: attr(data-label); color: var(--muted); font-size: .8rem; }
+  .article-body table.dt-table td:not(.dt-main) { display: none; }
+  .article-body table.dt-table tr.dt-open td:not(.dt-main) { display: grid; }
+  .dt-toggle { display: block; margin-top: .3em; font-size: .85rem; background: none; border: 0; color: var(--accent-2); padding: .2em 0; cursor: pointer; }
+}
+@media (min-width: 601px) { .dt-toggle { display: none; } }
+
+.dt-cv { display: block; }
+.dt-v { white-space: nowrap; }
+.sg-safe { background: var(--surface); border-left: 3px solid #e0a83a; padding: .5em .8em; font-size: .92em; }
+
+.sd-q { border: 1px solid var(--border); border-radius: 8px; padding: .5em 1em; margin: 0 0 .8em; }
+.sd-q legend { font-weight: 700; padding: 0 .3em; }
+.sd-q label { display: block; padding: .35em 0; }
+.sd-answer { background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: .6em 1em; margin: 0 0 1.2em; }
+.sd-answer h2 { margin: .2em 0 .5em; font-size: 1.15rem; }
+.sd-label { margin: 0; font-size: .8em; color: var(--accent); font-weight: 700; }
+.sd-note { font-size: .9em; color: var(--muted); }
+
+/* 囲み枠・折りたたみ（姉妹サイトと同じ。2026-12-25） */
+:root { --c-point: #4fd1c5; --c-warning: #f6ad55; --c-note: #63b3ed; --c-check: #48bb78; }
+.callout {
+  --c: var(--c-point);
+  margin: 22px 0; padding: 14px 16px 4px; border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-left: 5px solid var(--c);
+}
+.callout-warning { --c: var(--c-warning); }
+.callout-note { --c: var(--c-note); }
+.callout-check { --c: var(--c-check); }
+.callout-title { margin: 0 0 8px !important; font-weight: 800; color: var(--c); }
+.callout > :last-child { margin-bottom: 10px; }
+.callout-check ul { list-style: none; padding-left: .2em; }
+.callout-check li::before { content: "☐ "; color: var(--c); }
+
+/* 折りたたみ */
+details.more {
+  margin: 18px 0; border: 1px dashed var(--border); border-radius: 10px; background: var(--surface);
+}
+details.more > summary {
+  cursor: pointer; padding: 12px 16px; font-weight: 700; color: var(--accent-2); list-style: none;
+}
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "＋ "; }
+details.more[open] > summary::before { content: "－ "; }
+details.more > :not(summary) { margin-left: 16px; margin-right: 16px; }
+details.more[open] { padding-bottom: 6px; }
+
+/* 総額のページ：長い選択肢でスマホの幅を超えないように（2026-12-25） */
+#sg fieldset { min-width: 0; }
+#sg select, #sg input { max-width: 100%; box-sizing: border-box; }
+#sg select { width: 100%; }
