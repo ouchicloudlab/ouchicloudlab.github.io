@@ -29,6 +29,8 @@ export const ANSWERS = {
 export const DECIDE = `function decide(a){
   var d=decide0(a);
   if(d.ans==='ext_own'&&d.why.indexOf('backup')<0) d.why.push('backup');
+  if((d.ans==='nas2'||d.ans==='nas4')&&d.why.indexOf('backup_nas')<0) d.why.push('backup_nas');
+  if(['pc_reuse','minipc','used'].indexOf(d.ans)>=0&&a.use!=='lab'&&d.why.indexOf('backup_pc')<0) d.why.push('backup_pc');
   var buy=['ext_buy','nas2','nas4','minipc','used'].indexOf(d.ans)>=0;
   if(a.cap==='l'&&a.budget!=='high'&&(buy||d.ans==='pc_reuse')) d.why.push('over_budget');
   return d;
@@ -91,6 +93,8 @@ export const WHY = {
   backup: "外付けHDDが1台だけだと、こわれるとデータが消えます。大事な物は、もう1か所（2台目の外付けHDDかクラウド）に控えを取ってください。",
   short_large: "4TBより多く保存する分のHDDと本体を、3万円までにそろえるのは難しいことがあります。保存する量を減らす、クラウドの大きいプランにする、予算をためてから買う、のどれかを考えてください。",
   over_budget: "4TBより多い容量のHDDは値段が高めで、この答えの物をそろえると、予算を超えることがあります。買う日の値段で、5年間の総額の計算に入れて確かめてください。",
+  backup_nas: "HDD 2台で1台こわれても残せる組み方でも、まちがって消した時や、本体ごとこわれた時は、データが消えます。大事な物は、外付けHDDかクラウドにも控えを取ってください。",
+  backup_pc: "PCのディスクだけに置くと、こわれた時にデータが消えます。大事な物は、もう1か所に控えを取ってください。",
   lab_off: "試す時だけつければよいので、1日中つけておかなくても使えます。電気代は、つけている時間を総額の計算に入れて確かめてください。",
 };
 
@@ -104,11 +108,11 @@ export const NEXT = {
   short: [["/sogaku/", "量や予算を変えて、5年間の総額を比べる"]],
   ext_own: [["/sogaku/", "5年間の総額で、クラウドとも比べる"], ["/data/#cat-hdd", "HDDの公式の値（データ表）"]],
   ext_buy: [["/data/#cat-hdd", "HDDの公式の値（データ表）"], ["/sogaku/", "5年間の総額で、NAS・クラウドと比べる"]],
-  pc_reuse: [["/sogaku/", "手持ちのPCの電力を入れて、5年間の電気代を出す"]],
-  nas2: [["/data/#cat-nas", "NASの公式の値（データ表。ベイ数・電力・騒音）"], ["/sogaku/", "5年間の総額で、クラウドとも比べる"]],
-  nas4: [["/data/#cat-nas", "NASの公式の値（データ表。4ベイの機種）"], ["/sogaku/", "5年間の総額で比べる"]],
-  minipc: [["/data/#cat-minipc", "ミニPCの公式の値（データ表）"], ["/sogaku/", "5年間の総額で、NASとも比べる"]],
-  used: [["/articles/used-business-mini-pc-home-server-guide/", "中古の法人向けミニPCの選び方"], ["/sogaku/", "5年間の電気代を出す"]],
+  pc_reuse: [["/sogaku/", "手持ちのPCの電力を入れて、5年間の電気代を出す"], ["/articles/nas-backup-3-2-1-rule-guide/", "控えの取り方（3-2-1のバックアップ）"]],
+  nas2: [["/data/#cat-nas", "NASの公式の値（データ表。ベイ数・電力・騒音）"], ["/sogaku/", "5年間の総額で、クラウドとも比べる"], ["/articles/nas-backup-3-2-1-rule-guide/", "NASの控えの取り方（3-2-1のバックアップ）"]],
+  nas4: [["/data/#cat-nas", "NASの公式の値（データ表。4ベイの機種）"], ["/sogaku/", "5年間の総額で比べる"], ["/articles/nas-backup-3-2-1-rule-guide/", "NASの控えの取り方（3-2-1のバックアップ）"]],
+  minipc: [["/data/#cat-minipc", "ミニPCの公式の値（データ表）"], ["/sogaku/", "5年間の総額で、NASとも比べる"], ["/articles/nas-backup-3-2-1-rule-guide/", "控えの取り方（3-2-1のバックアップ）"]],
+  used: [["/articles/used-business-mini-pc-home-server-guide/", "中古の法人向けミニPCの選び方"], ["/sogaku/", "5年間の電気代を出す"], ["/articles/nas-backup-3-2-1-rule-guide/", "控えの取り方（3-2-1のバックアップ）"]],
 };
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
