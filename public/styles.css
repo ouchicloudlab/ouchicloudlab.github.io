@@ -305,3 +305,23 @@ a:hover { text-decoration: underline; }
   .compare-table td { border-bottom: 0; padding: 3px 12px; }
   .compare-table td:nth-child(3):nth-last-child(3)::before { content: "編集部スコア "; }
 }
+
+/* 機材のデータ表・5年間の総額（2026-12-24） */
+.dt-tabs a { display: inline-block; margin: 0 .6em .4em 0; }
+.dt-table td, .dt-table th { vertical-align: top; }
+.dt-unit { margin-left: .15em; font-size: .85em; }
+.dt-cond { display: block; font-size: .78em; color: var(--muted, #888); line-height: 1.35; }
+.dt-src { font-size: .75em; margin-left: .3em; }
+.dt-np { color: var(--muted, #888); }
+.dt-na { color: var(--muted, #888); }
+.dt-sortbtn { font-size: .8em; padding: 0 .3em; margin-left: .2em; cursor: pointer; background: none; border: 1px solid var(--border); border-radius: 4px; color: inherit; }
+.sg-form fieldset { border: 1px solid var(--border); border-radius: 8px; padding: .6em 1em; margin: 0 0 1em; }
+.sg-form legend { font-weight: 700; padding: 0 .3em; }
+.sg-field { display: block; margin: .5em 0; }
+.sg-field > span:first-child { display: block; font-size: .9em; }
+.sg-field input { width: 9em; padding: .35em .5em; }
+.sg-field select { max-width: 100%; padding: .35em .5em; }
+.sg-field small { display: block; font-size: .78em; color: var(--muted, #888); }
+.sg-bar { display: grid; grid-template-columns: 10em 1fr auto; gap: .5em; align-items: center; margin: .3em 0; font-size: .9em; }
+.sg-bar i { display: block; height: .9em; background: var(--accent, #3b82f6); border-radius: 3px; min-width: 2px; }
+@media (max-width: 600px) { .sg-bar { grid-template-columns: 1fr auto; } .sg-bar i { grid-column: 1 / -1; } }

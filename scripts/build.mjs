@@ -20,6 +20,7 @@ import {
   chartFigure,
   quickPicksBox,
 } from "../src/lib/templates.mjs";
+import { loadEquipment, dataPageBody, sogakuPageBody } from "./tool-pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -482,6 +483,22 @@ function main() {
   articles.forEach(checkArticleQuality);
   articles.forEach(buildArticlePage);
   pages.forEach(buildStaticPage);
+  // 機材のデータ表と5年間の総額（ここでしか使えない物。2026-12-24〜）
+  const equipment = loadEquipment(root);
+  if (equipment.length) {
+    writePage("data", layout({
+      title: `自宅サーバーの機材のデータ表（公式の値だけ） | ${site.name}`,
+      description: "ミニPC・NAS・HDD・UPS・スイッチの消費電力・大きさ・騒音・保証を、メーカー公式の値だけで並べた表。値ごとに出典と確認日つき。公表されていない項目は「公表なし」。",
+      canonical: absUrl("/data/"),
+      body: dataPageBody(equipment),
+    }));
+    writePage("sogaku", layout({
+      title: `自宅サーバーの5年間の総額：NAS・ミニPC・クラウドを比べる | ${site.name}`,
+      description: "機材・HDD・UPS・電気代・HDDの買いかえを入れて、NAS／ミニPC＋外付けHDD／クラウドの5年間の総額を比べる計算。式と電気代の単価の出典つき。",
+      canonical: absUrl("/sogaku/"),
+      body: sogakuPageBody(equipment, { value: 31, title: "全国家庭電気製品公正取引協議会", url: "https://www.eftc.or.jp/qa/", note: "令和4年7月22日改定、税込", checked: "2026-12-24" }),
+    }));
+  }
   buildSitemap(articles, pages);
   buildRss(articles);
   buildRobots();
