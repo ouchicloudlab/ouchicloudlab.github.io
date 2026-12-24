@@ -3,7 +3,7 @@ title: 自宅NASは2ベイか4ベイか｜Synology・QNAP・自作を容量と�
 slug: home-nas-comparison-2026-synology-qnap-diy
 description: 2ベイのRAID1で使えるのはHDD 1台分です。容量の式と、DS223j・DS425+・TS-464など5機種の公式の電力から出した1年の電気代で、Synology・QNAP・自作の選び方を整理します。
 date: 2026-07-07
-updated: 2026-12-24
+updated: 2026-12-25
 category: nas
 type: comparison
 tags: [NAS, Synology, QNAP, 自作NAS, ホームサーバー]

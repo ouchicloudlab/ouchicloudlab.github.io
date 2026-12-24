@@ -3,7 +3,7 @@ title: NAS用HDDは4TBと8TBのどっちを買う？2ベイNASの総額・電気
 slug: nas-hdd-4tb-8tb-docchi
 description: NAS用HDDの4TBと8TBはどっちを選ぶ？2ベイNASでRAID1を組む前提で、何年で埋まるか、NAS本体とバックアップまで含めた総額、電気代、RAIDの再構築にかかる時間を計算。5年後の使用量から、買う容量を決める手順をまとめます。
 date: 2026-12-16
-updated: 2026-12-24
+updated: 2026-12-25
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"

@@ -303,7 +303,6 @@ a:hover { text-decoration: underline; }
   .compare-table tbody, .compare-table tr, .compare-table td { display: block; }
   .compare-table tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
   .compare-table td { border-bottom: 0; padding: 3px 12px; }
-  .compare-table td:nth-child(3):nth-last-child(3)::before { content: "編集部スコア "; }
 }
 
 /* 機材のデータ表・5年間の総額（2026-12-24） */

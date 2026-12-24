@@ -3,7 +3,7 @@ title: 省電力ミニPCの電気代は、本体よりHDDとUPSで決まる｜�
 slug: low-power-mini-pc-idle-under-10w-home-server
 description: 比べた4機種のミニPCどうしのアイドルの電気代の差は、最大で年約2,200円。HDD 2台とUPSを公式の値で積み上げると、UPSだけで年約2,716円かかります。誰が測った値かも書きました。
 date: 2026-07-13
-updated: 2026-12-24
+updated: 2026-12-25
 category: mini-pc
 type: comparison
 priceCheckedOn: "2026年11月28日"

@@ -3,7 +3,7 @@ title: 自宅サーバーの最初の1台はミニPCとNASのどっち？でき�
 slug: mini-pc-vs-nas-docchi
 description: 自宅サーバーの最初の1台に、ミニPCとNASのどっちを買うか。ファイル保存・写真整理・Docker・仮想マシンの向き不向き、HDDとバックアップまで含めた総額、電気代の目安、管理の手間を比べ、用途から決める手順をまとめます。
 date: 2026-12-21
-updated: 2026-12-24
+updated: 2026-12-25
 category: guide
 type: comparison
 priceCheckedOn: "2026年11月28日"

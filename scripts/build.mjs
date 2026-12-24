@@ -312,7 +312,7 @@ function buildArticlePage(article) {
       }
     </div>
     <h1>${article.title}</h1>
-    <p class="pr-note">【PR】本記事にはアフィリエイト広告（Amazonアソシエイト）が含まれています。</p>
+    ${((article.products || []).some((p) => p.affiliate && p.affiliate.amazon) || /\]\(amazon:/.test(article.markdown || "")) ? `<p class="pr-note">【PR】本記事にはアフィリエイト広告（Amazonアソシエイト）が含まれています。</p>` : ""}
     <p class="lead">${article.description || ""}</p>
   </header>
   <div class="article-body">

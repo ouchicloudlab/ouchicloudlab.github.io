@@ -1,5 +1,5 @@
 ---
-title: Wi-Fi 7ルーターおすすめ5選2026｜自宅サーバー・NASは有線か無線か
+title: Wi-Fi 7ルーターは要る？NASが1GbEなら替えなくてよい｜5機種の口と費用
 slug: wifi7-router-home-server-wired-wireless
 description: "NASや自宅サーバーは有線が基本。「10G対応」はインターネット側だけのことがあります。Wi-Fi 7ルーター5製品のうち、NAS用に1Gbps超の有線LANを作れるのはBE450とRT-BE92Uです。"
 date: 2026-11-28

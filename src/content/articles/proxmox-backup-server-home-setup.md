@@ -1,9 +1,9 @@
 ---
-title: Proxmox Backup Serverの構築手順｜自宅のVMをバックアップ【2026年版】
+title: Proxmox Backup Serverの構築手順と必要容量｜別の機械に入れ、4TBか8TBかを決める
 slug: proxmox-backup-server-home-setup
 description: Proxmox VEのVM・LXCを、Proxmox Backup Server（PBS）で自宅にバックアップする方法を解説。どの機械に入れるか、必要容量と4TB・8TBの選び方、電気代を含めた5年の総額、構築手順の要点とつまずきやすい点をまとめます。
 date: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 category: guide
 type: guide
 priceCheckedOn: "2026年11月28日"

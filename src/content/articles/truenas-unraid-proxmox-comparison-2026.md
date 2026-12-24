@@ -1,9 +1,9 @@
 ---
-title: "TrueNAS・Unraid・Proxmox比較2026｜自宅サーバーOSの選び方完全ガイド"
+title: TrueNAS・Unraid・Proxmoxはどれを選ぶ？持っているHDDで決まる3つの違い
 slug: truenas-unraid-proxmox-comparison-2026
-description: "TrueNAS・Unraid・Proxmox VEの違いを費用・用途・必要スペックで比較。NAS用途かVM/コンテナ用途かで選び方が変わる理由を具体的な数字で解説する。"
+description: 同じ容量のHDDが2台以上ならTrueNAS、容量のばらばらなHDDならUnraid、仮想マシンならProxmox VE。Unraidのライセンスの何年の合計、公式のメモリの要件、ディスクの足し方の違いを、持っている物ごとに比べます。
 date: 2026-10-19
-updated: 2026-12-24
+updated: 2026-12-25
 category: guide
 type: comparison
 priceCheckedOn: "2026年11月28日"

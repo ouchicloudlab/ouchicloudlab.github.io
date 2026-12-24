@@ -3,7 +3,7 @@ title: 自宅サーバー向けミニPC 5機種｜拡張性と電気代の差で
 slug: mini-pc-osusume-2026
 description: Minisforum・Beelink・GMKtec の5機種を、10GbE・メモリ・M.2の拡張性と価格で比較。アイドル電力の差が4年で何円になるかと、公式の値がある機種での比べ方もまとめます。
 date: 2026-07-05
-updated: 2026-12-24
+updated: 2026-12-25
 priceCheckedOn: "2026年11月28日"
 category: mini-pc
 type: comparison
@@ -114,7 +114,7 @@ products:
 
 ## 各機種の詳しい評価
 
-以下、用途適合度の順に解説します。
+以下、本体の値段の安い順に解説します（MS-02U はベアボーンで、メモリとSSDを足すと5機種でいちばん高くなるので最後にしています）。
 
 <!-- PRODUCTS -->
 

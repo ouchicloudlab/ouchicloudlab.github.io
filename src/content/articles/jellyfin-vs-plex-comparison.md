@@ -1,9 +1,9 @@
 ---
-title: Jellyfin vs Plex 徹底比較｜自宅メディアサーバー構築におすすめはどっち？
+title: JellyfinとPlexはどっち？無料で変換するならJellyfin、Plex Passは何年でいくらか
 slug: jellyfin-vs-plex-comparison
-description: JellyfinとPlexの違いを機能・料金・使いやすさで比較。自宅サーバーで動画や音楽を家族と共有したい人向けに、最適な選び方を解説します。
+description: 無料で変換まで使うならJellyfin、外から見る手軽さならPlex。Plex Passの月額・年額・5年・買い切りが何年で得かをドルで計算し、変換に要る機材（Jellyfinの公式は内蔵GPUにIntelを勧める）と録画も比べます。
 date: 2026-08-16
-updated: 2026-12-24
+updated: 2026-12-25
 category: guide
 type: comparison
 tags: [Jellyfin, Plex, メディアサーバー, 自宅サーバー, NAS]

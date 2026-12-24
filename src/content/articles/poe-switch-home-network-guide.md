@@ -3,7 +3,7 @@ title: "ホームラボ向けPoEスイッチおすすめ比較2026｜台数別�
 slug: poe-switch-home-network-guide
 description: "給電が4台までで設定が要らないなら、TP-Link TL-SG1005P（約5,500円、2026年11月28日確認）が候補。ホームラボや自宅ネットワークのPoEスイッチを、給電する台数とVLANの要否で比べ、PoE予算の計算と常時稼働の電気代もまとめました。"
 date: 2026-09-28
-updated: 2026-12-24
+updated: 2026-12-25
 category: network
 type: comparison
 tags: ["PoEスイッチ", "ホームラボ", "自宅ネットワーク", "ネットワーク機器", "監視カメラ", "Wi-Fiアクセスポイント"]

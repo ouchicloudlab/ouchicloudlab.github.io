@@ -3,7 +3,7 @@ title: NASバックアップの3-2-1ルール実践ガイド｜外付けHDDと�
 slug: nas-backup-3-2-1-rule-guide
 description: 自宅NASのデータを守る3-2-1ルールを、RAIDがバックアップにならない理由から解説。外付けHDD・2台目NAS・持ち出しHDD・クラウドの予算別の組み合わせと費用、Hyper Backupやrsyncで自動化するときの要点をまとめました。
 date: 2026-11-28
-updated: 2026-12-24
+updated: 2026-12-25
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"

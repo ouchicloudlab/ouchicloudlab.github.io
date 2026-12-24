@@ -1,5 +1,5 @@
 ---
-title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlex選び方2026
+title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlexの選び方とCPU・M.2の確かめ方
 slug: used-business-mini-pc-home-server-guide
 description: 中古法人ミニPC（ThinkCentre・EliteDesk・ProDesk・OptiPlex）で自宅サーバーを始める選び方。CPU型番とM.2の接続を公式仕様で確認。ProDesk 400 G5は通常5Wで電気代は年約1,358円。6機種を比較します。
 date: 2026-09-14
@@ -203,7 +203,7 @@ ProDesk 400 G5 を5年使う総額は、本体 約9,000円＋電気代 約6,789�
 vPro の CPU の個体（M920q の vPro の構成など）は、前の会社が Intel AMT（遠くから電源や画面を操作する仕組み）を設定したまま売られていることがあります。そのままだと、前の持ち主の設定で遠くから操作できる状態が残ることがあるので、家の LAN につなぐ前に次を行います。
 
 1. 起動の直後に MEBx（Intel ME の設定画面）を開きます。開くキーと、BIOS のどこで AMT を切り替えるかは、メーカーの説明で確かめます。
-2. MEBx の「Full Unprovision」で、前の設定を消します。Intel の資料では、ネットワーク・証明書・管理者の設定などは消えますが、**MEBx のパスワードは初めの値に戻りません**（[Intel の AMT の資料](https://software.intel.com/sites/manageability/AMT_Implementation_and_Reference_Guide/WordDocuments/restoringintelamttofactorymode.htm)、英語）。
+2. MEBx の「Full Unprovision」で、前の設定を消します（開き方は、PCのメーカーの説明で確かめます）。設定を消しても、MEBx のパスワードは次の手順で自分の物に変えてください。
 3. MEBx のパスワードを、自分の長い物に変えます。前の持ち主のパスワードが分からず開けないときは、Intel の案内では、CMOS 電池を外して5分以上待つと初めのパスワード（admin）に戻ります。機種によっては、BIOS で AMT を一度切って入れ直す必要があります（[Intel のサポート](https://www.intel.com/content/www/us/en/support/articles/000006328/technologies.html)、英語）。CMOS 電池を外すと、BIOS の設定も工場出荷の状態に戻ります。
 4. AMT を使わないなら、BIOS か MEBx で切っておきます。
 

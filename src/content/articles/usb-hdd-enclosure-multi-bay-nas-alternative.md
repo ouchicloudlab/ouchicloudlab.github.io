@@ -1,9 +1,9 @@
 ---
-title: 複数台用の外付けHDDケースはNAS代わりになる？USB接続の選び方と注意点2026
+title: 複数台用の外付けHDDケースはNAS代わりになる？台数別の総額とUSBの注意点
 slug: usb-hdd-enclosure-multi-bay-nas-alternative
 description: 2〜4台用のUSB外付けHDDケースをミニPCにつないでNAS代わりにできるかを解説。市販NASとの違い、HDD台数別の総額と5年の電気代、USB Gen1/Gen2の帯域計算、電源連動やZFS・RAIDの注意点、Linuxでつなぐときの要点まで5製品で比較します。
 date: 2026-11-28
-updated: 2026-12-24
+updated: 2026-12-25
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"

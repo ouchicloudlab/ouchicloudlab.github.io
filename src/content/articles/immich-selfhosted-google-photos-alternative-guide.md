@@ -3,7 +3,7 @@ title: ImmichとGoogleフォト、5年でどちらが安い？始める前に知
 slug: immich-selfhosted-google-photos-alternative-guide
 description: Googleフォト2TB（月1,450円）と、ミニPC＋HDD 2台のImmichを5年で比べると、元が取れるのは約8.4年後です。公式の要件、写真とデータベースのバックアップ、写真が消えるおそれのある設定を、公式の手順へのリンクつきでまとめました。
 date: 2026-07-27
-updated: 2026-12-24
+updated: 2026-12-25
 category: guide
 type: guide
 tags: [Immich, セルフホスト, Googleフォト代替, Docker, 自宅サーバー]
