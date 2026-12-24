@@ -1,0 +1,1183 @@
+[
+ {
+  "id": "wd-wd40efpx",
+  "category": "hdd",
+  "maker": "Western Digital",
+  "model": "WD Red Plus 4TB (WD40EFPX)",
+  "sources": {
+   "S1": {
+    "title": "Data Sheet: WD Red Plus（2025年9月版PDF）",
+    "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf",
+    "lang": "en",
+    "region": "米国向け"
+   }
+  },
+  "values": {
+   "capacity_tb": {
+    "value": 4,
+    "unit": "TB",
+    "condition": "1TB=1兆バイト",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "rpm": {
+    "value": 5400,
+    "unit": "rpm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "cache_mb": {
+    "value": 256,
+    "unit": "MB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "workload_tb_yr": {
+    "value": 180,
+    "unit": "TB/年",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "mtbf_h": {
+    "value": 1000000,
+    "unit": "時間",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "脚注の前提は年90TB・40℃（ワークロード180TB/年とは前提がちがう）"
+   },
+   "power_sleep_w": {
+    "value": 0.3,
+    "unit": "W",
+    "condition": "Standby and Sleep（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": 3.1,
+    "unit": "W",
+    "condition": "Idle（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_access_w": {
+    "value": 4.7,
+    "unit": "W",
+    "condition": "Read/Write（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "W表記の最大は公表なし。12V最大電流 1.75A (peak) のみ"
+   },
+   "noise_db": {
+    "value": "アイドル23／シーク（平均）27",
+    "unit": "dBA",
+    "condition": "Idle／Seek (average)",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "101.6×147×26.1",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は高さ26.1・長さ147・幅101.6。幅×奥行×高さに並べかえた。長さと高さは最大値"
+   },
+   "weight_kg": {
+    "value": 0.57,
+    "unit": "kg",
+    "condition": "±10%",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "3年限定保証",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   }
+  }
+ },
+ {
+  "id": "wd-wd8005ffbx",
+  "category": "hdd",
+  "maker": "Western Digital",
+  "model": "WD Red Pro 8TB (WD8005FFBX)",
+  "sources": {
+   "S1": {
+    "title": "Data Sheet: WD Red Pro NAS Hard Drive（2025年1月版PDF）",
+    "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf",
+    "lang": "en",
+    "region": "米国向け"
+   }
+  },
+  "values": {
+   "capacity_tb": {
+    "value": 8,
+    "unit": "TB",
+    "condition": "1TB=1兆バイト",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "rpm": {
+    "value": 7200,
+    "unit": "rpm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "cache_mb": {
+    "value": 256,
+    "unit": "MB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "workload_tb_yr": {
+    "value": 550,
+    "unit": "TB/年",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "mtbf_h": {
+    "value": 2000000,
+    "unit": "時間",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は Projected Values。前提は年220TB・40℃"
+   },
+   "power_sleep_w": {
+    "value": 0.3,
+    "unit": "W",
+    "condition": "Standby/Sleep（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": 4.9,
+    "unit": "W",
+    "condition": "Idle（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_access_w": {
+    "value": 6.9,
+    "unit": "W",
+    "condition": "Read/Write（平均）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "W表記の最大は公表なし。12V最大電流 2.04A (peak) のみ"
+   },
+   "noise_db": {
+    "value": "アイドル29／シーク（平均）36",
+    "unit": "dBA",
+    "condition": "Idle／Seek (average)",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "101.6×147×26.1",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は高さ26.1・長さ147・幅101.6。幅×奥行×高さに並べかえた。長さと高さは最大値（max）"
+   },
+   "weight_kg": {
+    "value": 0.72,
+    "unit": "kg",
+    "condition": "±3%",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "5年限定保証",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   }
+  }
+ },
+ {
+  "id": "seagate-st4000vn006",
+  "category": "hdd",
+  "maker": "Seagate",
+  "model": "IronWolf 4TB (ST4000VN006)",
+  "sources": {
+   "S1": {
+    "title": "IronWolf Data Sheet DS1904.23-2509US（英語PDF。ファイル名は16TBだが4TBの列あり）",
+    "url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf",
+    "lang": "en",
+    "region": "米国向け"
+   }
+  },
+  "values": {
+   "capacity_tb": {
+    "value": 4,
+    "unit": "TB",
+    "condition": "1TB=1兆バイト",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "rpm": {
+    "value": 5400,
+    "unit": "rpm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "cache_mb": {
+    "value": 256,
+    "unit": "MB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "workload_tb_yr": {
+    "value": 180,
+    "unit": "TB/年",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "mtbf_h": {
+    "value": 1000000,
+    "unit": "時間",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "通電 8760時間/年 の記載あり"
+   },
+   "power_sleep_w": {
+    "value": 0.25,
+    "unit": "W",
+    "condition": "Standby Mode/Sleep Mode, Typical",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": 3.2,
+    "unit": "W",
+    "condition": "Idle Power Average",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_access_w": {
+    "value": 3.7,
+    "unit": "W",
+    "condition": "Average Operating Power",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "W表記の最大は公表なし。起動時電流 12V 1.8A (typical) のみ"
+   },
+   "noise_db": {
+    "value": "アイドル23／シーク25",
+    "unit": "dBA",
+    "condition": "typical。アイドルはIdle 1状態",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "101.85×146.99×20.20",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は Height・Width(max)・Depth(max)。幅×奥行×高さに並べかえた"
+   },
+   "weight_kg": {
+    "value": 0.49,
+    "unit": "kg",
+    "condition": "typical",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "3年限定保証",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   }
+  }
+ },
+ {
+  "id": "seagate-st8000nt001",
+  "category": "hdd",
+  "maker": "Seagate",
+  "model": "IronWolf Pro 8TB (ST8000NT001)",
+  "sources": {
+   "S1": {
+    "title": "IronWolf Pro Data Sheet DS2129.4-2311US（英語PDF）",
+    "url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-pro-12tb/ironwolf-pro-20tb-DS2129-4-2311US-en_US.pdf",
+    "lang": "en",
+    "region": "米国向け"
+   }
+  },
+  "values": {
+   "capacity_tb": {
+    "value": 8,
+    "unit": "TB",
+    "condition": "1TB=1兆バイト",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "rpm": {
+    "value": 7200,
+    "unit": "rpm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "cache_mb": {
+    "value": 256,
+    "unit": "MB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "workload_tb_yr": {
+    "value": 550,
+    "unit": "TB/年",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "mtbf_h": {
+    "value": 2000000,
+    "unit": "時間",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_sleep_w": {
+    "value": 1.0,
+    "unit": "W",
+    "condition": "Standby Mode／Sleep Mode, Typical（どちらも1.0W）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "より新しい版 DS2129.8-2612US にも ST8000NT001 の列があるが、値は確かめていない"
+   },
+   "power_idle_w": {
+    "value": 7.8,
+    "unit": "W",
+    "condition": "Idle Power, Average",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_access_w": {
+    "value": 10.1,
+    "unit": "W",
+    "condition": "Average Operating Power",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "W表記の最大は公表なし。起動時電流 12V 2.0A (typical) のみ"
+   },
+   "noise_db": {
+    "value": "アイドル28／シーク30",
+    "unit": "dBA",
+    "condition": "typical。アイドルはIdle 1状態",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "101.85×146.99×26.11",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は Height・Width(max)・Depth(max)。幅×奥行×高さに並べかえた"
+   },
+   "weight_kg": {
+    "value": 0.72,
+    "unit": "kg",
+    "condition": "typical",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "5年限定保証",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   }
+  }
+ },
+ {
+  "id": "toshiba-hdwg780",
+  "category": "hdd",
+  "maker": "東芝",
+  "model": "N300 8TB (HDWG780)",
+  "sources": {
+   "S1": {
+    "title": "東芝 N300 NAS Hard Drives データシート（日本語PDF、HDD-NSJBE、2026）",
+    "url": "https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/apc/ja/storage/product/internal-specialty/HDD-NSJPE.pdf",
+    "lang": "ja",
+    "region": "日本向け"
+   },
+   "S2": {
+    "title": "Toshiba N300 NAS Hard Drive Datasheet（英語PDF、05/2026）",
+    "url": "https://www.toshiba-storage.com/wp/wp-content/uploads/2024/11/TOSHIBA-Datasheet-2026-N300-barrierfree-EN_180526.pdf",
+    "lang": "en",
+    "region": "欧州向け"
+   }
+  },
+  "values": {
+   "capacity_tb": {
+    "value": 8,
+    "unit": "TB",
+    "condition": "1TB=1兆バイト",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "rpm": {
+    "value": 7200,
+    "unit": "rpm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "cache_mb": {
+    "value": 512,
+    "unit": "MiB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "workload_tb_yr": {
+    "value": 180,
+    "unit": "TB/年",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "mtbf_h": {
+    "value": 1000000,
+    "unit": "時間",
+    "condition": "MTTF / MTBF",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_sleep_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "日本語版にも英語版にもスタンバイ・スリープの欄がない"
+   },
+   "power_idle_w": {
+    "value": 5.74,
+    "unit": "W",
+    "condition": "アクティブアイドル時",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "power_access_w": {
+    "value": 9.07,
+    "unit": "W",
+    "condition": "動作時",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本語版の表は列が結合されている。英語版の8TB（9.07 W typ.）と一致"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published"
+   },
+   "noise_db": {
+    "value": 34,
+    "unit": "dB",
+    "condition": "アクティブアイドル時 (Typ.)",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "101.85×147×26.1",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は 147(L)×101.85(W)×26.1(H) (Max)"
+   },
+   "weight_kg": {
+    "value": 0.755,
+    "unit": "kg",
+    "condition": "Max",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "3年限定保証",
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本語データシートに保証の欄はない。欧州向け資料の値で、日本向けは未確認"
+   }
+  }
+ },
+ {
+  "id": "omron-bw55t",
+  "category": "ups",
+  "maker": "オムロン",
+  "model": "BW55T",
+  "sources": {
+   "S1": {
+    "title": "オムロン BW-Tシリーズ 仕様ページ",
+    "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/product/bw40-120t/bw40-120t_spec.html",
+    "lang": "ja",
+    "region": "日本向け"
+   },
+   "S2": {
+    "title": "オムロン BW-Tシリーズ 仕様書 NUD-D-18008O（PDF）",
+    "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/ups/bw_t/bw-t_shiyosho_ko.pdf",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "ups_self_w": {
+    "value": "通常10／最大20",
+    "unit": "W",
+    "condition": "無負荷時（内部消費電力）",
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "ups_self_fullload_w": {
+    "value": "通常15／最大25",
+    "unit": "W",
+    "condition": "定格負荷時（内部消費電力）",
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "va": {
+    "value": 550,
+    "unit": "VA",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "w": {
+    "value": 340,
+    "unit": "W",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "waveform": {
+    "value": "正弦波",
+    "condition": "商用運転時／バックアップ時とも",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "runtime": {
+    "value": "20W:105分／50W:50分／100W:22分／200W:8分／340W:3.6分",
+    "condition": "25℃、新品初期状態の参考値",
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "battery_replace": {
+    "value": "ユーザー側で交換可能（ホットスワップ対応）、交換用 BWB55T。期待寿命5年（25℃）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "90×291×165",
+    "unit": "mm",
+    "condition": "ゴム足高さ含まず（貼付時 +1.0mm）",
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": 4.5,
+    "unit": "kg",
+    "condition": "約・本体質量",
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": "40以下",
+    "unit": "dB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "起動時・バックアップ運転時は45dB以下。測定距離の記載なし"
+   },
+   "warranty": {
+    "value": "3年（バッテリ3年間無償提供サービス）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "無償提供は購入後1か月以内のユーザー登録が条件"
+   }
+  }
+ },
+ {
+  "id": "apc-be425m-jp",
+  "category": "ups",
+  "maker": "APC (Schneider Electric)",
+  "model": "BE425M-JP",
+  "sources": {
+   "S1": {
+    "title": "BE425M-JP 製品仕様書 Rev.4（SPD_BE425M-JP_Spec_JA、PDF）",
+    "url": "https://download.se.com/files?p_Doc_Ref=SPD_BE425M-JP_Spec_JA&p_enDocType=Product+Data+Sheet&p_File_Name=SPD_BE425M-JP_Spec_JA.pdf",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "ups_self_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "無負荷時の値はない。仕様書の消費電力は全負荷時だけ"
+   },
+   "ups_self_fullload_w": {
+    "value": "通常時4／充電時13",
+    "unit": "W",
+    "condition": "全負荷",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "va": {
+    "value": 425,
+    "unit": "VA",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "w": {
+    "value": 255,
+    "unit": "W",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "waveform": {
+    "value": "矩形波",
+    "condition": "バッテリー運転時（常時商用給電方式）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "runtime": {
+    "value": "30W:57分／60W:28分／90W:17分／120W:11分／150W:8分／180W:6分／210W:5分／240W:3.5分／255W:3分",
+    "condition": "力率約0.60の負荷を想定した参考値",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "バッテリー運転が140分続くと出力停止"
+   },
+   "battery_replace": {
+    "value": "バッテリー交換不可。通常寿命 3.0～5.0年（5～25℃）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "253×105×140",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は本体 H×W×D 140×253×105"
+   },
+   "weight_kg": {
+    "value": 2.95,
+    "unit": "kg",
+    "condition": "正味質量",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": "45以下",
+    "unit": "dB",
+    "condition": "1m距離での可聴ノイズ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "購入日より3年間",
+    "condition": "日本版を日本国内で使う場合",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   }
+  }
+ },
+ {
+  "id": "apc-br1000s-jp",
+  "category": "ups",
+  "maker": "APC (Schneider Electric)",
+  "model": "BR1000S-JP",
+  "sources": {
+   "S1": {
+    "title": "BR1000S-JP/BR1200S-JP 製品仕様書 Rev.4（PDF）",
+    "url": "https://download.se.com/files?p_Doc_Ref=SPD_BR1000S-JP_Spec_JA&p_enDocType=Product+Data+Sheet&p_File_Name=SPD_BR1000S-JP_BR1200S-JP_Specifications_JA.pdf",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "ups_self_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "「消費電力 15W 通常／39W 最大」はあるが無負荷とは書かれていない"
+   },
+   "ups_self_fullload_w": {
+    "value": null,
+    "status": "not_published",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "note": "仕様書には「消費電力 15W 通常／39W 最大」とあるが、負荷の条件が書かれていない"
+   },
+   "va": {
+    "value": 1000,
+    "unit": "VA",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "w": {
+    "value": 600,
+    "unit": "W",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "waveform": {
+    "value": "正弦波",
+    "condition": "バッテリー運転時（ラインインタラクティブ方式）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "runtime": {
+    "value": "10W:378分／40W:139分／60W:90分／80W:67分／140W:36分／180W:26分／240W:18分／300W:13分／360W:10分／420W:7分／480W:6分／540W:4分／600W:3分",
+    "condition": "力率約0.6の負荷を想定した参考値",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "battery_replace": {
+    "value": "交換用 APCRBC123J（ホットスワップ可能）。期待寿命 4.0～5.0年（5～25℃）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "100×382×250",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は本体 H×W×D 250×100×382"
+   },
+   "weight_kg": {
+    "value": 11.3,
+    "unit": "kg",
+    "condition": "正味質量",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": "45以下",
+    "unit": "dB",
+    "condition": "1m距離、オンライン運転時",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "warranty": {
+    "value": "購入日より3年間（無償保証）",
+    "condition": "日本版を日本国内で使う場合",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   }
+  }
+ },
+ {
+  "id": "cyberpower-cpj500",
+  "category": "ups",
+  "maker": "CyberPower",
+  "model": "CPJ500",
+  "sources": {
+   "S1": {
+    "title": "CyberPower CPJ500 データシート（日本語PDF、2026）",
+    "url": "https://www.cyberpower.com/jp/ja/File/GetCyberpowerFileByDocId/DS-18070099-06",
+    "lang": "ja",
+    "region": "日本向け"
+   },
+   "S2": {
+    "title": "CyberPower CPJ500 製品ページ",
+    "url": "https://www.cyberpower.com/jp/ja/product/sku/cpj500",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "ups_self_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published"
+   },
+   "va": {
+    "value": 500,
+    "unit": "VA",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "w": {
+    "value": 300,
+    "unit": "W",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "waveform": {
+    "value": "純粋正弦波",
+    "condition": "バッテリー動作時（常時商用給電方式）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "runtime": {
+    "value": "半負荷:11.3分／全負荷:3.5分",
+    "condition": "半負荷／全負荷",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "battery_replace": {
+    "value": "適任者のみ交換可、交換用 RBP0053",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "期待寿命の記載なし"
+   },
+   "size_mm": {
+    "value": "92×279.5×166.5",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "原文は WxHxD 92×166.5×279.5"
+   },
+   "weight_kg": {
+    "value": 4.1,
+    "unit": "kg",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "製品ページの可聴騒音の欄は空欄"
+   },
+   "warranty": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "データシートと製品ページに保証期間の記載なし"
+   }
+  }
+ },
+ {
+  "id": "raspberrypi-5",
+  "category": "minipc",
+  "maker": "Raspberry Pi",
+  "model": "Raspberry Pi 5",
+  "sources": {
+   "S1": {
+    "title": "Raspberry Pi 5 Product Brief（PDF、公開日表記 November 2026）",
+    "url": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS/raspberry-pi-5-product-brief",
+    "lang": "en",
+    "region": "全世界向け（英語）。日本向けは未確認"
+   },
+   "S2": {
+    "title": "Raspberry Pi Documentation: Raspberry Pi computer hardware",
+    "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+    "lang": "en",
+    "region": "全世界向け（英語）"
+   },
+   "S3": {
+    "title": "Raspberry Pi 5 mechanical drawing（PDF）",
+    "url": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf",
+    "lang": "en",
+    "region": "全世界向け（英語）"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Broadcom BCM2712 2.4GHz 4コア Arm Cortex-A76",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "ram_max_gb": {
+    "value": 16,
+    "unit": "GB",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "1/2/4/8/16GB の版がある。基板に実装で増設不可かは資料に明記なし"
+   },
+   "lan": {
+    "value": "Gigabit Ethernet（PoE+は別売HATが必要）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "m2_slots": {
+    "value": 0,
+    "unit": "個",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "本体にM.2はない。PCIe 2.0 x1 に別売の M.2 HAT などが必要"
+   },
+   "power_sleep_w": {
+    "value": null,
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "スリープ時の値はない"
+   },
+   "power_off_w": {
+    "value": "約1～1.4（設定変更後は約0.01）",
+    "unit": "W",
+    "condition": "電源オフ時。初期設定／POWER_OFF_ON_HALT=1",
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "スリープではなく電源オフの値なので別キーにした"
+   },
+   "power_idle_w": {
+    "value": null,
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "アイドル時のWの記載なし"
+   },
+   "power_access_w": {
+    "value": null,
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "Wの記載なし。「ベアボードの典型的な動作時電流 800mA」はある"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S2",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "最大消費の記載なし。推奨電源は 5V/5A（電源の容量で、消費電力ではない）"
+   },
+   "size_mm": {
+    "value": "85×56",
+    "unit": "mm",
+    "condition": "基板の外形（高さの全体寸法は記載なし）",
+    "source": "S3",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "図は参考値（approximate）"
+   },
+   "weight_kg": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published"
+   },
+   "noise_db": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published"
+   },
+   "warranty": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "製品概要に保証期間の記載なし"
+   }
+  }
+ },
+ {
+  "id": "geekom-air12-lite",
+  "category": "minipc",
+  "maker": "GEEKOM",
+  "model": "Air12 Lite",
+  "sources": {
+   "S1": {
+    "title": "GEEKOM Air12 Lite 製品ページ（英語）",
+    "url": "https://www.geekom.ca/geekom-mini-air12-lite-mini-pc/",
+    "lang": "en",
+    "region": "カナダ向け"
+   }
+  },
+  "values": {
+   "power_idle_w": {
+    "value": 6,
+    "unit": "W",
+    "condition": "「idle」とだけ。OS・構成の記載なし",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）"
+   },
+   "power_access_w": {
+    "value": 15,
+    "unit": "W",
+    "condition": "「load」とだけ",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）"
+   },
+   "size_mm": {
+    "value": "135.5×115.5×34.5",
+    "unit": "mm",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）。どれが幅かは記載なし"
+   },
+   "weight_kg": {
+    "value": 1,
+    "unit": "kg",
+    "condition": "約。本体だけか箱こみかは不明",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）"
+   },
+   "noise_db": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_published",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）。dBの数字は文字で取れない"
+   },
+   "warranty": {
+    "value": "3年限定保証",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）"
+   },
+   "cpu": {
+    "value": "Intel N95（4コア4スレッド、最大3.4GHz）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）"
+   },
+   "ram_max_gb": {
+    "value": 16,
+    "unit": "GB",
+    "condition": "DDR4-3200 SO-DIMM",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）"
+   },
+   "lan": {
+    "value": "有線 1GbE（10/100/1000）",
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "ok",
+    "note": "日本向けは未確認（カナダ向けの値。前の試し 2026-12-24 から写した。今回は開き直していない）"
+   },
+   "m2_slots": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-24",
+    "status": "not_opened",
+    "note": "前の試しに項目がない。日本向けページ(geekom.jp)は429で開けなかった"
+   }
+  },
+  "exclude": true,
+  "exclude_reason": "2026-12-24 geekom.jp が429。値はカナダ向けページ（日本向けは未確認）のため、公開する表に入れない"
+ }
+]

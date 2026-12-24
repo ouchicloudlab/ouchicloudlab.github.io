@@ -10,17 +10,17 @@ const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export const CATEGORIES = {
-  minipc: { label: "ミニPC", cols: ["cpu", "ram_max_gb", "m2_slots", "lan", "power_idle_w", "power_access_w", "power_max_w", "size_mm", "weight_kg", "noise_db", "warranty"] },
+  minipc: { label: "ミニPC", cols: ["cpu", "ram_max_gb", "m2_slots", "lan", "power_off_w", "power_idle_w", "power_access_w", "power_max_w", "size_mm", "weight_kg", "noise_db", "warranty"] },
   nas: { label: "NAS", cols: ["bays", "cpu", "ram_std_gb", "ram_max_gb", "lan", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "size_mm", "weight_kg", "warranty"] },
   hdd: { label: "HDD", cols: ["capacity_tb", "rpm", "cache_mb", "workload_tb_yr", "mtbf_h", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "warranty"] },
-  ups: { label: "UPS", cols: ["va", "w", "waveform", "runtime", "ups_self_w", "battery_replace", "size_mm", "weight_kg", "warranty"] },
+  ups: { label: "UPS", cols: ["va", "w", "waveform", "runtime", "ups_self_w", "ups_self_fullload_w", "battery_replace", "size_mm", "weight_kg", "warranty"] },
   switch: { label: "スイッチ", cols: ["ports", "poe_budget_w", "fan", "power_sleep_w", "power_idle_w", "power_max_w", "size_mm", "weight_kg", "warranty"] },
 };
 
 export const LABELS = {
   cpu: "CPU", ram_std_gb: "メモリ（標準）", ram_max_gb: "メモリ（上限）", m2_slots: "M.2の数", lan: "LAN", bays: "ベイ数",
   power_sleep_w: "消費電力：HDD休止・スタンバイ", power_idle_w: "消費電力：アイドル", power_access_w: "消費電力：動作時",
-  power_max_w: "消費電力：最大", ups_self_w: "本体の消費（無負荷）", size_mm: "大きさ（幅×奥行×高さ）", weight_kg: "重さ",
+  power_max_w: "消費電力：最大", ups_self_w: "本体の消費（無負荷）", ups_self_fullload_w: "本体の消費（定格・全負荷）", power_off_w: "消費電力：電源オフ", size_mm: "大きさ（幅×奥行×高さ）", weight_kg: "重さ",
   noise_db: "騒音", warranty: "保証", capacity_tb: "容量", rpm: "回転数", cache_mb: "キャッシュ", workload_tb_yr: "年間ワークロード",
   mtbf_h: "MTBF", va: "出力（VA）", w: "出力（W）", waveform: "出力の波形", runtime: "給電できる時間（公式の目安）",
   battery_replace: "電池の交換", ports: "口の数と速さ", poe_budget_w: "PoEの給電の合計", fan: "ファン",
@@ -35,7 +35,7 @@ export function loadEquipment(root) {
   const all = [];
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
     const arr = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-    for (const m of arr) all.push(m);
+    for (const m of arr) { if (m.category === "mini_pc") m.category = "minipc"; all.push(m); }
   }
   // 公式のページを開けなかった機種（値が1つも取れていない機種）は、公開する表に入れない
   return all.filter((m) => !m.exclude && Object.values(m.values || {}).some((v) => v.status === "ok"));
@@ -49,7 +49,7 @@ function cell(m, key) {
     ? ` <a class="dt-src" href="${esc(src.url)}" target="_blank" rel="noopener" title="${esc(src.title || "出典")}（${esc(v.checked || "")}確認）">出典</a>`
     : "";
   if (v.status === "not_published") {
-    return { html: `<span class="dt-np">公表なし</span>${cite}`, sort: "", cond: "" };
+    return { html: `<span class="dt-np">公表なし</span>${cite}${v.note ? `<span class="dt-cond">${esc(v.note)}</span>` : ""}`, sort: "", cond: "" };
   }
   if (v.status !== "ok") return { html: `<span class="dt-na">確認できず</span>`, sort: "", cond: "" };
   const val = `${esc(v.value)}${v.unit ? `<span class="dt-unit">${esc(v.unit)}</span>` : ""}`;
@@ -183,7 +183,7 @@ export function sogakuPageBody(models, elec) {
   <fieldset><legend>A：NAS</legend>
     ${num("a_body", "本体の値段", "", "円")}
     <label class="sg-field"><span>本体の消費電力</span><select data-to="a_body_w">${nasOpt}</select></label>
-    ${num("a_body_w", "本体の消費電力", "", "W", "HDDを除いた本体の電力を入れます。公式の値がHDD込みのときは、下のHDDの電力を0にします。")}
+    ${num("a_body_w", "本体の消費電力", "", "W", "HDDを除いた本体の電力を入れます。データ表のNASの値は、HDDやドライブを入れた状態で測った値のことがあります（選んだ値のかっこ内の条件と、出典の注記を見てください）。HDD込みの値を選んだときは、下の「HDD 1台の消費電力」を0にします。")}
     ${num("a_hdd_n", "HDDの台数", 2, "台")}
     ${num("a_hdd_price", "HDD 1台の値段", "", "円")}
     <label class="sg-field"><span>HDD 1台の消費電力</span><select data-to="a_hdd_w">${hddOpt}</select></label>
