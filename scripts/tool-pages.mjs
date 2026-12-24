@@ -291,25 +291,32 @@ export function sogakuPageBody(models) {
 (function(){
   var EX={cap:2,years:5,a_body:45000,a_hdd_price:12000,b_body:30000,b_hdd_price:12000,c_month:1450,hours:24,price_kwh:${ELEC.value},a_body_w:"",a_hdd_n:2,a_hdd_w:"",a_hdd_life:"",a_ups:"",a_ups_w:"",b_body_w:6,b_hdd_n:1,b_hdd_w:5,b_hdd_life:""};
   var EXSEL={a_body_w:1};
-  var EXMODE={a:false,b:false};
+  var SRC={};  // 電力の出どころ：'ex'＝例の仮の値、'list:名前'＝データ表から選んだ、'input'＝入力、'drives'＝NASの値にHDDが含まれる
+  var DRIVES=false;
   var $=function(id){return document.getElementById(id);};
   var n=function(id){var e=$(id); if(!e)return null; var v=parseFloat(e.value);return isFinite(v)?v:null;};
   var yen=function(x){return Math.round(x).toLocaleString('ja-JP')+'円';};
   var msg=$('sg-drives');
+  var hsel=function(){return document.querySelector('select[data-to="a_hdd_w"]');};
+  function setDrives(on){
+    DRIVES=on; var hs=hsel();
+    if(on){ $('a_hdd_w').value=0; if(hs){hs.value='';hs.disabled=true;} SRC.a_hdd_w='drives'; msg.textContent='選んだ値はHDDを入れた状態で測った値なので、「HDD 1台の消費電力」を0にしました（HDDの一覧は、二重に数えないように選べなくしています）。'; msg.hidden=false; }
+    else { if(hs)hs.disabled=false; if(SRC.a_hdd_w==='drives'){SRC.a_hdd_w='';} msg.hidden=true; }
+  }
   function pick(s){
-    if(s.value==='')return; $(s.getAttribute('data-to')).value=s.value;
-    if(s.getAttribute('data-to')==='a_body_w'){
-      var o=s.options[s.selectedIndex];
-      if(o.getAttribute('data-drives')==='1'){ $('a_hdd_w').value=0; var hs=document.querySelector('select[data-to="a_hdd_w"]'); if(hs)hs.value=''; msg.textContent='選んだ値はHDDを入れた状態で測った値なので、「HDD 1台の消費電力」を0にしました。'; msg.hidden=false; }
-      else { msg.hidden=true; }
-    }
+    var to=s.getAttribute('data-to');
+    if(s.value===''){ if(to==='a_body_w') setDrives(false); return; }
+    if(to==='a_hdd_w'&&DRIVES){ s.value=''; $('a_hdd_w').value=0; msg.textContent='選んだNASの値はHDD込みなので、HDDの電力は0のままにしました（足すと二重になります）。'; msg.hidden=false; return; }
+    $(to).value=s.value; SRC[to]='list:'+s.options[s.selectedIndex].text;
+    if(to==='a_body_w') setDrives(s.options[s.selectedIndex].getAttribute('data-drives')==='1');
   }
   document.querySelectorAll('#sg select[data-to]').forEach(function(s){s.addEventListener('change',function(){pick(s);calc();});});
-  document.querySelectorAll('#sg input').forEach(function(i){i.addEventListener('input',function(){ if(/^a_body_w|a_hdd_w$/.test(i.id))EXMODE.a=false; if(/^b_(body|hdd)_w$/.test(i.id))EXMODE.b=false; calc();});});
+  document.querySelectorAll('#sg input').forEach(function(i){i.addEventListener('input',function(){ if(/^(a_body_w|a_hdd_w|b_body_w|b_hdd_w)$/.test(i.id)) SRC[i.id]='input'; if(i.id==='a_body_w') setDrives(false); calc();});});
   function fill(ex){
     Object.keys(EX).forEach(function(k){var e=$(k); if(e) e.value=ex?EX[k]:'';});
+    SRC=ex?{b_body_w:'ex',b_hdd_w:'ex'}:{}; setDrives(false);
     document.querySelectorAll('#sg select[data-to]').forEach(function(s){s.value=''; var k=s.getAttribute('data-to'); if(ex&&(k in EXSEL)&&s.options.length>1+EXSEL[k]){ s.selectedIndex=1+EXSEL[k]; pick(s);} });
-    EXMODE={a:!!ex,b:!!ex}; if(!ex) msg.hidden=true; calc();
+    calc();
   }
   $('sg-example').addEventListener('click',function(){fill(true);});
   $('sg-clear').addEventListener('click',function(){fill(false);});
@@ -348,7 +355,9 @@ export function sogakuPageBody(models) {
       var hp=n('b_hdd_price')||0, hw=n('b_hdd_w')||0, add=hp+hw*H*365/1000*K*Y+((r.B.life&&r.B.life<=Y)?hp:0);
       safe='<p class="sg-safe"><strong>Bは外付けHDDが1台なので、こわれるとデータが消えます。</strong>Aは2台で、1台こわれても残せる組み方（ミラーリング）ができます。Bに控え用のHDDをもう1台足すと、'+Y+'年で約'+yen(add)+'増えて、Bの総額は約'+yen(r.B.at(Y)+add)+'です。</p>';
     }
-    var pnote='<p class="sg-note">電力：'+(EXMODE.a?'Aはデータ表のSynology DS224+の動作時（アクセス）の公式の値（HDD込み）。':'')+(EXMODE.b?'Bの6W・5Wは<strong>仮の値</strong>で、公式の出典はありません（ミニPCの公式の値は、データ表にまだそろっていません）。':'')+'電力は「くわしく」で変えられます。</p>';
+    var say=function(id,who){var x=SRC[id]||''; if(x.indexOf('list:')===0) return who+'は、データ表の「'+x.slice(5)+'」（公式の値）。'; if(x==='ex') return who+'の'+$(id).value+'Wは<strong>仮の値</strong>（公式の出典はありません）。'; if(x==='drives') return who+'は、NASの値に含まれるので0W。'; if(x==='input') return who+'は、入力した値。'; return '';};
+    var dbl=(DRIVES&&(n('a_hdd_w')||0)>0)?'<strong>NASの値はHDD込みなので、HDDの電力を足すと二重になります。</strong>':'';
+    var pnote='<p class="sg-note">電力：'+dbl+say('a_body_w','Aの本体')+say('a_hdd_w','AのHDD')+say('b_body_w','BのミニPC')+(SRC.b_body_w==='ex'?'（ミニPCは、アイドルの公式の値を出していない機種が多いため）':'')+say('b_hdd_w','Bの外付けHDD')+'電力は「くわしく」で変えられます。UPSはAにだけ足しています（Bにも付けるなら、同じ額が足されます）。HDDの買いかえは1回だけ数えます。</p>';
     out.innerHTML='<h2>結果</h2><p class="sg-answer">'+sentence+'</p>'+safe+pnote+bars+
       '<div class="table-wrap"><table><thead><tr><th>案</th><th>最初の機材</th><th>電気代など</th><th>買いかえ</th><th>'+Y+'年の総額</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
       '<details class="sg-years"><summary>年ごとの合計を見る</summary><div class="table-wrap"><table><thead><tr><th>案</th>'+yearsHead+'</tr></thead><tbody>'+yearsRows+'</tbody></table></div></details>'+
