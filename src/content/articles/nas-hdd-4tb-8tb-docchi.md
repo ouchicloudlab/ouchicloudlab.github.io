@@ -3,7 +3,7 @@ title: NAS用HDDは4TBと8TBのどっちを買う？2ベイNASの総額・電気
 slug: nas-hdd-4tb-8tb-docchi
 description: NAS用HDDの4TBと8TBはどっちを選ぶ？2ベイNASでRAID1を組む前提で、何年で埋まるか、NAS本体とバックアップまで含めた総額、電気代、RAIDの再構築にかかる時間を計算。5年後の使用量から、買う容量を決める手順をまとめます。
 date: 2026-12-16
-updated: 2026-12-23
+updated: 2026-12-24
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -11,11 +11,10 @@ tags: [NAS, HDD, 4TB, 8TB, RAID1]
 products:
   - name: WD Red Plus 4TB（WD40EFZZ-AJP・Amazon.co.jp限定パッケージ）
     price: "¥29,990前後"
-    rating: 4.3
     spec: "4TB / CMR方式 / 5,400rpm / キャッシュ128MB / 最大180MB/s / アイドル2.9W・読み書き4.5W / 保証3年"
     pros:
       - 今回の4台の中で、1台あたりの価格が最も安い
-      - アイドル時2.9Wで、消費電力を公表している3台の中で最も小さい
+      - アイドル時2.9Wで、今回の4台の中で最も小さい（公式の値）
       - 2台でRAID1を組んでも、HDD代は約6万円に収まる
     cons:
       - RAID1で使えるのは4TB分で、動画が多い家庭では数年で埋まることがある
@@ -25,8 +24,7 @@ products:
       rakuten: ""
   - name: Seagate IronWolf 4TB（ST4000VN006）
     price: "¥34,980前後"
-    rating: 4.2
-    spec: "4TB / CMR方式 / 5,400rpm / キャッシュ256MB / 最大202MB/s / アイドル3.96W・動作時4.8W / 保証3年"
+    spec: "4TB / CMR方式 / 5,400rpm / キャッシュ256MB / 最大202MB/s / アイドル3.2W・動作時3.7W / 保証3年"
     pros:
       - 公表の転送速度は、WD Red Plus 4TBより約1割高い（指標の定義はメーカーで異なる）
       - 仕様書にデータ復旧サービス（Rescue）3年の記載がある（提供の有無は国で異なるため要確認）
@@ -39,21 +37,19 @@ products:
       rakuten: ""
   - name: 東芝 N300 8TB（HDWG780）
     price: "¥52,750前後"
-    rating: 4.2
-    spec: "8TB / CMR方式 / 7,200rpm / 3.5インチ SATA / 年間ワークロード180TB"
+    spec: "8TB / CMR方式 / 7,200rpm / キャッシュ512MiB / 最大281MB/s / アイドル5.74W・動作時9.07W / 年間ワークロード180TB"
     pros:
       - 1TBあたり約6,600円で、今回の4台の中で最も安い
       - 今回の価格目安では、8TBの2台のうち安いほう
-      - 7,200rpmのCMR方式で、NAS向けとして販売されている
+      - アイドル5.74Wで、同じ8TB・7,200rpmの IronWolf Pro 8TB より約2W少ない（公式の値）
     cons:
-      - 消費電力の公表値を確認できておらず、電気代を計算できない
+      - 保証の年数は欧州向けの資料で3年。日本向けの資料には欄がなく、販売店の条件を確かめる
       - 在庫が少ない時期があり、2台同時にそろえにくいことがある
     affiliate:
       amazon: "B0DJCP4KM1"
       rakuten: ""
   - name: Seagate IronWolf Pro 8TB（ST8000NT001）
     price: "¥56,500前後"
-    rating: 4.5
     spec: "8TB / CMR方式 / 7,200rpm / キャッシュ256MB / 最大255MB/s / アイドル7.8W・動作時10.1W / 保証5年"
     pros:
       - 保証5年で、今回の4台の中で最も長い
@@ -82,19 +78,6 @@ chart:
       highlight: false
   caption: "使える容量を8TBにしたいとき、HDD代だけなら4TB×3台のほうが約1.6万円安くなります。しかし4ベイのNASが必要になるため、本体まで含めると8TB×2台のほうが約5.9万円安い計算です。2ベイはSynology DS223j（約33,000円）、4ベイはDS425+（約108,000円）、4TBはWD Red Plus（29,990円）、8TBは東芝 N300（52,750円）で計算しています。4TB×3台はRAID5、ほかはRAID1です。"
   note: "※2026年11月28日時点のAmazon.co.jpの価格目安による試算"
-quickPicks:
-  - label: 5年後も3.2TBまで
-    product: 1
-    reason: 4TBを2台（RAID1）で足りる。NASの互換性リストを先に確認する
-  - label: 6.4TBまでを安く
-    product: 3
-    reason: 8TBを2台（RAID1）。保証の条件は販売店で違い、消費電力の公表値は確認できていない
-  - label: 8TBで保証を長く
-    product: 4
-    reason: 保証5年。7,200rpmなので、4TBの5,400rpmより電力と音は大きめ
-  - label: 6.4TBを超える
-    name: 12TB以上か、4ベイのNAS
-    reason: 8TBを2台のRAID1では足りなくなる計算。この記事の4製品は選ばない
 ---
 
 ## 結論：5年後の使用量が3.2TBを超えそうなら8TB
@@ -115,7 +98,7 @@ quickPicks:
 
 決め手は、今の使用量と、1年で増える量の2つです。**見落としやすいのは、増える量のほう**です。今は1TBしか使っていなくても、毎年1TB増えるなら、4TBは2年ほどで8割まで埋まります。
 
-この記事は容量の決め方に絞っています。WD RedとIronWolfの違いや、CMRとSMRの違いから知りたい方は、先に [NAS用HDDおすすめ比較2026](/articles/nas-hdd-comparison-wd-red-ironwolf/) をご覧ください。
+そもそもNASが要るかから考えたいときは、[診断](/shindan/)が使えます。この記事は容量の決め方に絞っています。WD RedとIronWolfの違いや、CMRとSMRの違いから知りたい方は、先に [NAS用HDDおすすめ比較2026](/articles/nas-hdd-comparison-wd-red-ironwolf/) をご覧ください。
 
 ## 1年で増える量を調べる
 
@@ -209,11 +192,11 @@ HDD代だけを見ると、4TBを3台並べる構成が割安に見えます。�
 | 製品 | 回転数 | アイドル時 | 読み書き・動作時 | アイドル時の音 |
 |---|---|---|---|---|
 | WD Red Plus 4TB（WD40EFZZ） | 5,400rpm | 2.9W | 4.5W | 24dBA |
-| IronWolf 4TB（ST4000VN006） | 5,400rpm | 3.96W | 4.8W | 23dBA |
+| IronWolf 4TB（ST4000VN006） | 5,400rpm | 3.2W | 3.7W | 23dBA |
 | IronWolf Pro 8TB（ST8000NT001） | 7,200rpm | 7.8W | 10.1W | 28dBA |
-| 東芝 N300 8TB（HDWG780） | 7,200rpm | 確認できず | 確認できず | 確認できず |
+| 東芝 N300 8TB（HDWG780） | 7,200rpm | 5.74W | 9.07W | 34dB |
 
-※各社の仕様書の値です。測定条件はメーカーごとに違うため、音の小さな差で優劣は決められません。
+※各社の仕様書の値です（[WD Red Plus](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)・[IronWolf](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf)・[IronWolf Pro](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-pro-12tb/ironwolf-pro-20tb-DS2129-4-2311US-en_US.pdf)・[東芝 N300](https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/apc/ja/storage/product/internal-specialty/HDD-NSJPE.pdf)、2026年12月24日確認）。測定条件はメーカーごとに違い、東芝の音は「アクティブアイドル時」のdBです。音の小さな差で優劣は決められません。
 
 アイドル時の電力で24時間動かし続けたとして、2台分の電気代を計算すると次のようになります。
 
@@ -224,10 +207,11 @@ HDD代だけを見ると、4TBを3台並べる構成が割安に見えます。�
 | 2台の組み合わせ | 1年 | 5年 |
 |---|---|---|
 | WD Red Plus 4TB×2台（2.9W） | 約1,575円 | 約7,900円 |
-| IronWolf 4TB×2台（3.96W） | 約2,150円 | 約10,800円 |
-| IronWolf Pro 8TB×2台（7.8W） | 約4,240円 | 約21,200円 |
+| IronWolf 4TB×2台（3.2W） | 約1,738円 | 約8,690円 |
+| 東芝 N300 8TB×2台（5.74W） | 約3,118円 | 約15,588円 |
+| IronWolf Pro 8TB×2台（7.8W） | 約4,236円 | 約21,182円 |
 
-WD Red Plus 4TBとIronWolf Pro 8TBの差は、5年で約1.3万円です。HDD代の差に比べると小さいものの、ゼロではありません。実際には読み書きの時間が加わるため、これより少し増えます。
+WD Red Plus 4TBとIronWolf Pro 8TBの差は、5年で約1.3万円、東芝 N300 8TBとなら約7,700円です。HDD代の差に比べると小さいものの、ゼロではありません。実際には読み書きの時間が加わるため、これより少し増えます。ほかのHDDの公式の値は[機材のデータ表](/data/#cat-hdd)に、NAS本体やクラウドまで含めた総額は[5年間の総額](/sogaku/)にあります。
 
 ### 寝室やリビングに置くなら
 
@@ -246,16 +230,15 @@ RAID1で1台が壊れると、新しいHDDに全データを書き写す「再�
 | WD Red Plus 4TB | 180MB/s | 4,000,000MB ÷ 180 | 約6.2時間 |
 | IronWolf 4TB | 202MB/s | 4,000,000MB ÷ 202 | 約5.5時間 |
 | IronWolf Pro 8TB | 255MB/s | 8,000,000MB ÷ 255 | 約8.7時間 |
+| 東芝 N300 8TB | 281MB/s | 8,000,000MB ÷ 281 | 約7.9時間 |
 
-※転送速度は、WDが「内部転送速度」、Seagateが「最大連続転送速度」で、定義が異なります。
+※転送速度は、WDが「内部転送速度」、Seagateが「最大連続転送速度」、東芝が「最大データ転送速度（持続・標準）」で、定義が異なります。
 
 HDDはディスクの内側ほど遅くなり、再構築中も普段の読み書きが続くので、実際はこれより長くなります。1日以上かかることも見込んでおいてください。
 
-容量は2倍でも、今回の組み合わせなら最短の時間は約1.4〜1.6倍にとどまります。**再構築の時間だけを理由に8TBを避ける必要は、小さいと考えられます。** それより、故障の前にバックアップを取ってあるかのほうが大切です。
+容量は2倍でも、今回の組み合わせなら最短の時間は約1.3〜1.6倍にとどまります。**再構築の時間だけを理由に8TBを避ける必要は、小さいと考えられます。** それより、故障の前にバックアップを取ってあるかのほうが大切です。
 
 ## 4台のHDDを比べる
-
-<!-- COMPARE -->
 
 選び方は、次のように絞り込めます。
 
@@ -322,7 +305,7 @@ A. スマートフォンの写真が中心で、年100〜200GBほどの増え方
 - 「今の使用量 ＋ 1年で増える量 × 5」が3.2TBまでなら4TB、6.4TBまでなら8TB
 - 2ベイのRAID1なら、HDD代は4TB×2台で約6万円、8TB×2台で約10.6万円（東芝 N300の場合。IronWolf Proなら約11.3万円。いずれも2026年11月28日時点の目安）
 - 使える容量を8TBにしたいだけなら、4ベイに4TBを並べるより、2ベイに8TBを2台入れるほうが安い
-- 電気代と音は機種で変わる。今回公表値を確認できた中では、7,200rpmの8TBのほうが、5,400rpmの4TBより大きい
+- 電気代と音は機種で変わる。公式の値では、7,200rpmの8TBのほうが、5,400rpmの4TBより大きい（8TBの中では東芝 N300 がIronWolf Proより少ない）
 - 8TBにするなら、バックアップ先の容量も一緒に見込む
 
 関連記事もあわせてご覧ください。
@@ -331,4 +314,4 @@ A. スマートフォンの写真が中心で、年100〜200GBほどの増え方
 - [NASバックアップの3-2-1ルール実践ガイド](/articles/nas-backup-3-2-1-rule-guide/)
 
 ---
-※価格は2026年11月28日時点のAmazon.co.jpでの実売価格の目安で、その後変動します。WDとSeagateの消費電力・転送速度・動作音・保証年数・MTBFは、Western Digital（2025年9月版）とSeagateの仕様書の公表値です。東芝 N300の年間ワークロードは販売店の商品ページの記載で、メーカーの仕様書は確認できていません。容量を広げる手順は、Synologyの公式ガイドによります。DSM 7.3での変更は報道によるもので、Synologyの公式ページでは確認できていません（いずれも2026年12月16日確認）。使える年数、総額、電気代、再構築の時間は編集部による計算で、実測値ではありません。購入前に最新の仕様と価格をご確認ください。
+※価格は2026年11月28日時点のAmazon.co.jpでの実売価格の目安で、その後変動します。WD・Seagate・東芝の消費電力・転送速度・動作音・保証年数・MTBF・年間ワークロードは、各社の仕様書の公表値です（2026年12月24日確認。東芝の保証年数は欧州向けの資料）。容量を広げる手順は、Synologyの公式ガイドによります。DSM 7.3での変更は報道によるもので、Synologyの公式ページでは確認できていません（いずれも2026年12月16日確認）。使える年数、総額、電気代、再構築の時間は編集部による計算で、実測値ではありません。購入前に最新の仕様と価格をご確認ください。

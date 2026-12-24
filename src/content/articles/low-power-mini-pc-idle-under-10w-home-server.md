@@ -102,7 +102,7 @@ chart:
 | 部品 | 電力 | 1年の電気代 | 出どころ |
 |---|---|---|---|
 | ミニPC（Beelink Mini S12 Pro） | 6〜9W | 約1,629〜2,444円 | 第三者の実測（上の表） |
-| HDD 2台（WD Red Plus 4TB） | 3.1W×2＝6.2W | 約1,684円 | [WD の公式データシート](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)（英語）、アイドル |
+| HDD 2台（WD Red Plus 4TB・WD40EFPX） | 3.1W×2＝6.2W | 約1,684円 | [WD の公式データシート](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)（英語）、アイドル |
 | UPS（オムロン BW55T） | 10W | 約2,716円 | [オムロンの仕様書](https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/ups/bw_t/bw-t_shiyosho_ko.pdf)、無負荷の本体の消費（通常） |
 | **合計** | **22.2〜25.2W** | **約6,029〜6,843円** | |
 
