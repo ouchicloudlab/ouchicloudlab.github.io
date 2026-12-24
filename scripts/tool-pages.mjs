@@ -301,11 +301,11 @@ export function sogakuPageBody(models) {
   function setDrives(on){
     DRIVES=on; var hs=hsel();
     if(on){ $('a_hdd_w').value=0; if(hs){hs.value='';hs.disabled=true;} SRC.a_hdd_w='drives'; msg.textContent='選んだ値はHDDを入れた状態で測った値なので、「HDD 1台の消費電力」を0にしました（HDDの一覧は、二重に数えないように選べなくしています）。'; msg.hidden=false; }
-    else { if(hs)hs.disabled=false; if(SRC.a_hdd_w==='drives'){SRC.a_hdd_w='';} msg.hidden=true; }
+    else { if(hs)hs.disabled=false; if(SRC.a_hdd_w==='drives'){SRC.a_hdd_w=''; $('a_hdd_w').value='';} msg.hidden=true; }
   }
   function pick(s){
     var to=s.getAttribute('data-to');
-    if(s.value===''){ if(to==='a_body_w') setDrives(false); return; }
+    if(s.value===''){ $(to).value=''; SRC[to]=''; if(to==='a_body_w') setDrives(false); return; }
     if(to==='a_hdd_w'&&DRIVES){ s.value=''; $('a_hdd_w').value=0; msg.textContent='選んだNASの値はHDD込みなので、HDDの電力は0のままにしました（足すと二重になります）。'; msg.hidden=false; return; }
     $(to).value=s.value; SRC[to]='list:'+s.options[s.selectedIndex].text;
     if(to==='a_body_w') setDrives(s.options[s.selectedIndex].getAttribute('data-drives')==='1');
