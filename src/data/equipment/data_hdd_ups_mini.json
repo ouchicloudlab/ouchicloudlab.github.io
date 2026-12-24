@@ -1050,6 +1050,12 @@
     "url": "https://www.cyberpower.com/jp/ja/product/sku/cpj500",
     "lang": "ja",
     "region": "日本向け"
+   },
+   "WR": {
+    "title": "CyberPower保証条件（サイバーパワー・ジャパン）",
+    "url": "https://www.cyberpower.com/jp/ja/warranty/terms",
+    "lang": "ja",
+    "region": "日本向け"
    }
   },
   "values": {
@@ -1117,11 +1123,11 @@
     "note": "製品ページの可聴騒音の欄は空欄"
    },
    "warranty": {
-    "value": null,
-    "source": "S1",
-    "checked": "2026-12-24",
-    "status": "not_published",
-    "note": "データシートと製品ページに保証期間の記載なし"
+    "value": "36か月",
+    "condition": "お買い上げ日から。サイバーパワー・ジャパンが日本国内に出荷した製品",
+    "source": "WR",
+    "checked": "2026-12-25",
+    "status": "ok"
    }
   }
  },
