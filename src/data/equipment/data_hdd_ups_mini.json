@@ -95,7 +95,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は高さ26.1・長さ147・幅101.6。幅×奥行×高さに並べかえた。長さと高さは最大値"
+    "note": "原文の並びは高さ26.1・長さ147・幅101.6。長さと高さは最大値。"
    },
    "weight_kg": {
     "value": 0.57,
@@ -209,7 +209,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は高さ26.1・長さ147・幅101.6。幅×奥行×高さに並べかえた。長さと高さは最大値（max）"
+    "note": "原文の並びは高さ26.1・長さ147・幅101.6。長さと高さは最大値"
    },
    "weight_kg": {
     "value": 0.72,
@@ -276,7 +276,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "通電 8760時間/年 の記載あり"
+    "condition": "年8,760時間の通電が前提"
    },
    "power_sleep_w": {
     "value": 0.25,
@@ -323,7 +323,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は Height・Width(max)・Depth(max)。幅×奥行×高さに並べかえた"
+    "note": "原文の並びはHeight・Width(max)・Depth(max)。"
    },
    "weight_kg": {
     "value": 0.49,
@@ -398,7 +398,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "より新しい版 DS2129.8-2612US にも ST8000NT001 の列があるが、値は確かめていない"
+    "_internal": "より新しい版 DS2129.8-2612US にも ST8000NT001 の列があるが、値は確かめていない"
    },
    "power_idle_w": {
     "value": 7.8,
@@ -437,7 +437,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は Height・Width(max)・Depth(max)。幅×奥行×高さに並べかえた"
+    "note": "原文の並びはHeight・Width(max)・Depth(max)。"
    },
    "weight_kg": {
     "value": 0.72,
@@ -966,7 +966,7 @@
   "id": "raspberrypi-5",
   "category": "minipc",
   "maker": "Raspberry Pi",
-  "model": "Raspberry Pi 5",
+  "model": "5",
   "sources": {
    "S1": {
     "title": "Raspberry Pi 5 Product Brief（PDF、公開日表記 November 2026）",
@@ -1029,8 +1029,7 @@
     "condition": "電源オフ時。初期設定／POWER_OFF_ON_HALT=1",
     "source": "S2",
     "checked": "2026-12-24",
-    "status": "ok",
-    "note": "スリープではなく電源オフの値なので別キーにした"
+    "status": "ok"
    },
    "power_idle_w": {
     "value": null,

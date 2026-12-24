@@ -10,6 +10,12 @@
     "url": "https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/24-year/DS224+/jpn/Product_Spec_DS224+_jpn.pdf",
     "lang": "ja",
     "region": "日本向け"
+   },
+   "KB": {
+    "title": "Synology ナレッジセンター「Synology デバイスの消費電力はどのようにテストされますか」（2023年7月20日更新）",
+    "url": "https://kb.synology.com/ja-jp/DSM/tutorial/How_is_power_consumption_tested_on_Synology_devices",
+    "lang": "ja",
+    "region": "日本語"
    }
   },
   "values": {
@@ -19,14 +25,16 @@
     "condition": "HDD ハイバネーション",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_idle_w": {
     "value": null,
     "source": "S1",
     "checked": "2026-12-24",
     "status": "not_published",
-    "note": "仕様書の消費電力は「アクセス」と「HDD ハイバネーション」の2つだけ。アイドル（HDD回転中）の値はない"
+    "note": "仕様書にアイドル（HDD回転中）の値はない"
    },
    "power_access_w": {
     "value": 14.69,
@@ -34,7 +42,9 @@
     "condition": "アクセス",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_max_w": {
     "value": null,
@@ -49,7 +59,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は「高さ×幅×深さ」で 165×108×232.2。幅×奥行×高さに並べかえた"
+    "note": "原文の並びは「高さ×幅×深さ」で 165×108×232.2。"
    },
    "weight_kg": {
     "value": 1.3,
@@ -126,6 +136,12 @@
     "url": "https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/23-year/DS223j/jpn/Product_Spec_DS223j_jpn.pdf",
     "lang": "ja",
     "region": "日本向け"
+   },
+   "KB": {
+    "title": "Synology ナレッジセンター「Synology デバイスの消費電力はどのようにテストされますか」（2023年7月20日更新）",
+    "url": "https://kb.synology.com/ja-jp/DSM/tutorial/How_is_power_consumption_tested_on_Synology_devices",
+    "lang": "ja",
+    "region": "日本語"
    }
   },
   "values": {
@@ -135,14 +151,16 @@
     "condition": "HDD ハイバネーション",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_idle_w": {
     "value": null,
     "source": "S1",
     "checked": "2026-12-24",
     "status": "not_published",
-    "note": "仕様書の消費電力は「アクセス」と「HDD ハイバネーション」の2つだけ。アイドル（HDD回転中）の値はない"
+    "note": "仕様書にアイドル（HDD回転中）の値はない"
    },
    "power_access_w": {
     "value": 16.31,
@@ -150,7 +168,9 @@
     "condition": "アクセス",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_max_w": {
     "value": null,
@@ -165,7 +185,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は「高さ×幅×深さ」で 165×100×225.5。幅×奥行×高さに並べかえた"
+    "note": "原文の並びは「高さ×幅×深さ」で 165×100×225.5。"
    },
    "weight_kg": {
     "value": 0.88,
@@ -241,6 +261,12 @@
     "url": "https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/25-year/DS225+/jpn/Product_Spec_DS225+_jpn.pdf",
     "lang": "ja",
     "region": "日本向け"
+   },
+   "KB": {
+    "title": "Synology ナレッジセンター「Synology デバイスの消費電力はどのようにテストされますか」（2023年7月20日更新）",
+    "url": "https://kb.synology.com/ja-jp/DSM/tutorial/How_is_power_consumption_tested_on_Synology_devices",
+    "lang": "ja",
+    "region": "日本語"
    }
   },
   "values": {
@@ -250,14 +276,16 @@
     "condition": "HDD ハイバネーション",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_idle_w": {
     "value": null,
     "source": "S1",
     "checked": "2026-12-24",
     "status": "not_published",
-    "note": "仕様書の消費電力は「アクセス」と「HDD ハイバネーション」の2つだけ。アイドル（HDD回転中）の値はない"
+    "note": "仕様書にアイドル（HDD回転中）の値はない"
    },
    "power_access_w": {
     "value": 16.98,
@@ -265,7 +293,9 @@
     "condition": "アクセス",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_max_w": {
     "value": null,
@@ -280,7 +310,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は「高さ×幅×深さ」で 165×108×232.2。幅×奥行×高さに並べかえた"
+    "note": "原文の並びは「高さ×幅×深さ」で 165×108×232.2。"
    },
    "weight_kg": {
     "value": 1.3,
@@ -358,6 +388,12 @@
     "url": "https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/25-year/DS425+/jpn/Product_Spec_DS425+_jpn.pdf",
     "lang": "ja",
     "region": "日本向け"
+   },
+   "KB": {
+    "title": "Synology ナレッジセンター「Synology デバイスの消費電力はどのようにテストされますか」（2023年7月20日更新）",
+    "url": "https://kb.synology.com/ja-jp/DSM/tutorial/How_is_power_consumption_tested_on_Synology_devices",
+    "lang": "ja",
+    "region": "日本語"
    }
   },
   "values": {
@@ -367,14 +403,16 @@
     "condition": "HDD ハイバネーション",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_idle_w": {
     "value": null,
     "source": "S1",
     "checked": "2026-12-24",
     "status": "not_published",
-    "note": "仕様書の消費電力は「アクセス」と「HDD ハイバネーション」の2つだけ。アイドル（HDD回転中）の値はない"
+    "note": "仕様書にアイドル（HDD回転中）の値はない"
    },
    "power_access_w": {
     "value": 28.25,
@@ -382,7 +420,9 @@
     "condition": "アクセス",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true,
+    "note": "Synologyの測定方法の案内では、3.5インチ対応の機種はドライブを全部入れた状態で測る"
    },
    "power_max_w": {
     "value": null,
@@ -397,7 +437,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は「高さ×幅×深さ」で 166×199×223。幅×奥行×高さに並べかえた"
+    "note": "原文の並びは「高さ×幅×深さ」で 166×199×223。"
    },
    "weight_kg": {
     "value": 2.18,
@@ -475,6 +515,12 @@
     "url": "https://www.qnap.com/ja-jp/product/ts-464/specs/hardware",
     "lang": "ja",
     "region": "日本向け"
+   },
+   "HW": {
+    "title": "QNAP Hardware Specs TS-464-8G（英語PDF）",
+    "url": "https://www.qnap.com/en-us/product/ts-464/specs/hardware/TS-464-8G.pdf",
+    "lang": "en",
+    "region": "米国向け"
    }
   },
   "values": {
@@ -484,7 +530,8 @@
     "condition": "ディスクスタンバイモード。ドライブを全部取り付けた状態でテスト",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true
    },
    "power_idle_w": {
     "value": null,
@@ -499,7 +546,8 @@
     "condition": "動作モード（標準）。ドライブを全部取り付けた状態でテスト",
     "source": "S1",
     "checked": "2026-12-24",
-    "status": "ok"
+    "status": "ok",
+    "includes_drives": true
    },
    "power_max_w": {
     "value": null,
@@ -515,7 +563,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は「HxWxD」で 165 × 170 × 226.5。幅×奥行×高さに並べかえた"
+    "note": "原文の並びは「HxWxD」で 165 × 170 × 226.5。"
    },
    "weight_kg": {
     "value": 2.26,
@@ -527,10 +575,10 @@
    },
    "noise_db": {
     "value": null,
-    "source": "S1",
-    "checked": "2026-12-24",
     "status": "not_published",
-    "note": "ハードウェア仕様ページに騒音の欄がない（データシートは開いていない）"
+    "source": "HW",
+    "checked": "2026-12-24",
+    "note": "仕様書（英語PDF）に騒音の欄がない"
    },
    "warranty": {
     "value": "標準保証3年",
@@ -594,6 +642,12 @@
     "url": "https://www.tp-link.com/jp/business-networking/poe-switch/tl-sg1005p/#specifications",
     "lang": "ja",
     "region": "日本向け"
+   },
+   "WR": {
+    "title": "TP-Link 製品保証・交換について",
+    "url": "https://www.tp-link.com/jp/support/replacement-warranty/",
+    "lang": "ja",
+    "region": "日本向け"
    }
   },
   "values": {
@@ -644,7 +698,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "同じ欄に PD未接続時の最大 4.29W（220V/50Hz）もある。100Vでの値はない"
+    "note": "PD機器をつながない時の最大は4.29W。どちらも220V・50Hzの値（100Vの値は公表なし）"
    },
    "size_mm": {
     "value": "99.8×98×25",
@@ -669,11 +723,10 @@
     "note": "騒音の欄がない（ファンレス）"
    },
    "warranty": {
-    "value": null,
-    "source": "S1",
-    "checked": "2026-12-24",
-    "status": "not_published",
-    "note": "製品ページに保証の記載がない（保証の案内ページは開いていない）"
+    "value": "条件付き生涯保証",
+    "status": "ok",
+    "source": "WR",
+    "checked": "2026-12-24"
    }
   }
  },
@@ -686,6 +739,12 @@
    "S1": {
     "title": "TP-Link TL-SG105S-M2 製品ページの仕様（日本）",
     "url": "https://www.tp-link.com/jp/business-networking/soho-switch-unmanaged/tl-sg105s-m2/",
+    "lang": "ja",
+    "region": "日本向け"
+   },
+   "WR": {
+    "title": "TP-Link 製品保証・交換について",
+    "url": "https://www.tp-link.com/jp/support/replacement-warranty/",
     "lang": "ja",
     "region": "日本向け"
    }
@@ -735,7 +794,7 @@
     "source": "S1",
     "checked": "2026-12-24",
     "status": "ok",
-    "note": "原文は「寸法」だけで、縦横の順の記載なし。日本向けページは確認日の時点で「発売予定」の表示"
+    "note": "縦横の順の記載なし"
    },
    "weight_kg": {
     "value": null,
@@ -753,12 +812,13 @@
    },
    "warranty": {
     "value": null,
-    "source": "S1",
-    "checked": "2026-12-24",
     "status": "not_published",
-    "note": "製品ページに保証の記載がない（保証の案内ページは開いていない）"
+    "source": "WR",
+    "checked": "2026-12-24",
+    "note": "保証の案内ページの型番の一覧にない"
    }
-  }
+  },
+  "name_note": "日本の公式ページは「発売予定」の表示（2026-12-24）"
  },
  {
   "id": "netgear-gs305p",
