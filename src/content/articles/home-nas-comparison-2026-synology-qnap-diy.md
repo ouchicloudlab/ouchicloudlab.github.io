@@ -86,7 +86,7 @@ chart:
 
 ここでの電力と仕様は、各社の公式の仕様書の値です（[DS223j](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/23-year/DS223j/jpn/Product_Spec_DS223j_jpn.pdf)・[DS425+](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/25-year/DS425+/jpn/Product_Spec_DS425+_jpn.pdf)・[TS-464](https://www.qnap.com/ja-jp/product/ts-464/specs/hardware)、2026年12月24日確認）。当サイトで機材を動かして測った値ではありません。
 
-## 2ベイか4ベイか：使える容量で決める
+## 2ベイのRAID1で使えるのはHDD 1台分：5年後の量で2ベイか4ベイかを決める
 
 NASは、HDDが1台こわれても止まらないように組むのがふつうです（RAID）。そのぶん、入れたHDDの全部は使えません。4TBと8TBのHDDで数えると、こうなります。
 
@@ -134,7 +134,7 @@ NASは1日中つけておく物です。公式の電力は「アクセス時」�
 
 **値はHDDを入れた状態の物です**。HDDの電力を別に足すと、二重に数えます。各社が測ったHDDの台数と種類はちがうので、機種どうしの差は目安です。HDDを休ませる設定にすると電気代は下がりますが、休ませるかどうかは使い方で決めてください。5年の総額は、[5年間の総額](/sogaku/)でクラウドやミニPCとも比べられます。
 
-## Synology・QNAP・自作：何がちがうか
+## Synology・QNAP・自作は、動画の変換・メモリ・故障の時の直し方がちがう
 
 | | Synology（DS223j・DS425+） | QNAP（TS-464） | 自作（ミニPC＋TrueNAS など） |
 |---|---|---|---|
@@ -145,7 +145,7 @@ NASは1日中つけておく物です。公式の電力は「アクセス時」�
 
 自作は、ミニPCのSATAの口が少ないことが多いので、3.5インチHDDを何台もつなぐ前に、口の数と電源を確かめてください。本体の候補は[ミニPCおすすめ5選](/articles/mini-pc-osusume-2026/)にあります。
 
-<h2 id="ssd-cache">SSDキャッシュは要るか</h2>
+<h2 id="ssd-cache">SSDキャッシュは最初に買わない：写真や動画の保存では速さはHDDとLANで決まる</h2>
 
 下の商品カードの市販の3機種（DS223j・DS425+・TS-464）のうち、M.2のSSDをキャッシュとして足せるのは DS425+ と TS-464 です（どちらもM.2×2。各社の仕様書）。DS224+・DS225+ は、仕様書でM.2の有無を確かめてください。**最初に買う物ではありません。** 次の3つを確かめてから決めます。SSDの値段は、この記事の価格の目安に入れていません。
 
@@ -164,7 +164,7 @@ NASは1日中つけておく物です。公式の電力は「アクセス時」�
 
 メモリが8GBのままだと、L2ARCの管理に4割ほどを使う計算です。自作では、SSDを足す前に、メモリを増やせるかを先に見てください（ミニPCのメモリの上限は[ミニPCの比較](/articles/mini-pc-osusume-2026/)）。
 
-## NASのほかに、最初の予算に入れる物
+## NASのほかに、CMRのHDDと控えの置き場所を最初の予算に入れる
 
 - **HDD**：NAS用で、CMR方式の物にします。WD Red（無印）の2〜6TBは、RAIDの作り直しが遅くなりやすいSMR方式です（[WD の資料](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-hdd/product-brief-western-digital-wd-red-hdd.pdf)、英語）。型番ごとの電力は[データ表のHDD](/data/#cat-hdd)と[NAS用HDDの比較](/articles/nas-hdd-comparison-wd-red-ironwolf/)にあります。
 - **控えの置き場所**：RAIDは、HDDが1台こわれた時のための物で、消したファイル・ランサムウェア・落雷や盗難からは守れません。コピーを3つ、2種類の媒体に、1つは別の場所に置くのが基本です（[米CISA のバックアップの案内](https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf)、英語）。外付けHDDかクラウドを、最初から予算に入れてください。くわしくは[3-2-1ルールの記事](/articles/nas-backup-3-2-1-rule-guide/)にあります。

@@ -105,7 +105,7 @@ products:
 
 どれだけ要るか分からないときは、[診断](/shindan/)で、そもそもNASが要るかから確かめられます。
 
-## 公式の値を並べる
+## 5機種はどれもCMR：電力・音・保証の公式の値
 
 | 機種 | 回転数 | アイドル | 読み書き | 音（アイドル） | 年間の読み書きの目安 | 保証 |
 |---|---|---|---|---|---|---|
@@ -118,12 +118,12 @@ products:
 出典：[WD Red Plus](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)・[WD Red Pro](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf)・[IronWolf](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf)・[IronWolf Pro](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-pro-12tb/ironwolf-pro-20tb-DS2129-4-2311US-en_US.pdf)の公式の資料（英語PDF）、[東芝 N300 のデータシート](https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/apc/ja/storage/product/internal-specialty/HDD-NSJPE.pdf)。2026年12月24日に確認。
 
 - ※東芝の日本語の資料には保証の欄がなく、3年は[欧州向けの資料](https://www.toshiba-storage.com/wp/wp-content/uploads/2024/11/TOSHIBA-Datasheet-2026-N300-barrierfree-EN_180526.pdf)の値です。日本で買うときの保証は、販売店の条件を確かめてください。
-- 音は、社ごとに測り方が違います（WDは平均、Seagateは標準的な値、東芝は「アクティブアイドル時」のdB）。同じ社の中で比べるのが確かです。
+- 音は、社ごとに測り方が違います（WDは平均、Seagateは標準的な値、東芝は「アクティブアイドル時」のdB）。同じ社の中で比べるのが確かです。公式の値では、4TB・5,400rpmの2機種がアイドル23〜24dBA、8TB・7,200rpmは28〜34dBなので、寝室に置くなら4TBの2機種のほうが静かな側です。NAS本体のファンの音も加わります。
 - 「年間の読み書きの目安」（ワークロード）は、1年に何TB読み書きする前提で作ったかの値です。家で写真や動画をためるくらいなら、180TBで困ることは少ないはずですが、NASの管理画面で実際の量を見られます。
 
 ほかのHDDも含めた値は、[機材のデータ表のHDD](/data/#cat-hdd)にあります。
 
-## 5年使うといくらか：本体の価格＋電気代
+## 電気代を足した5年の1TBあたりは、東芝 N300 8TBがいちばん安い
 
 HDDは24時間回すので、電気代も足して比べます。ここでは**ずっとアイドルだった場合**（HDDを止めず、読み書きもしない想定）で数えます。読み書きが多いと、表の「読み書き」の値に近づき、電気代は増えます。
 
@@ -147,9 +147,11 @@ HDDは24時間回すので、電気代も足して比べます。ここでは**�
 - **東芝 N300 8TB は、電気代を足しても安いままです。** 本体の価格がもともと安く（1TBあたり約6,594円）、アイドルも同じ8TB・7,200rpmの IronWolf Pro より約2W少ないためです。
 - **WD Red Pro 8TB は、電力は少ないものの、価格の差が大きく、5年でもいちばん高くなります。** 保証5年が要るなら、IronWolf Pro と比べて選ぶことになります。
 
+HDDを止める設定にすると、止まっている間の電力は下がります。公式の資料では、スタンバイ・スリープは約0.25〜1.0Wです（東芝は記載なし）。ただし1日に何度もアクセスするなら、止まる時間は短くなります。
+
 NASの本体やほかの方法（クラウド、ミニPC＋外付けHDD）まで含めた総額は、[5年間の総額](/sogaku/)で計算できます。
 
-## 2台で組むと、使える容量は半分
+## 2台のRAID1で使えるのは1台分：2ベイで8TB使うなら8TBを2台
 
 2ベイのNASで、2台に同じ物を書くRAID1にすると、使える容量は1台分です。
 
@@ -165,11 +167,11 @@ NASの本体やほかの方法（クラウド、ミニPC＋外付けHDD）まで
 
 RAIDは、1台が壊れても動き続けるための仕組みで、バックアップではありません。消したファイルや、NASごとの故障には効かないので、別の場所にもう1つ写しを置きます（[3-2-1のバックアップ](/articles/nas-backup-3-2-1-rule-guide/)）。
 
-## 買う前に確かめること
+## 買う前に、型番でCMRとNASの互換性リストを確かめる
 
 - **型番で、CMRかを確かめる**：同じシリーズの名前でも、記録方式が違う製品があります。ここの5機種は公式の資料にCMRとありますが、ほかの型番を買うときは、その型番の資料を見てください。
 - **同じ4TBでも型番で値が違う**：WD Red Plus 4TB には WD40EFZZ（Amazon限定パッケージ）と WD40EFPX があり、公式の資料では、キャッシュ128MB／256MB、アイドル2.9W／3.1W と少し違います。上の表は WD40EFZZ の値です（[機材のデータ表](/data/#cat-hdd)には両方を載せています）。
-- **NASの互換性リスト**：NASのメーカーは、動作を確かめたHDDの一覧を出しています（例：[Synology の互換性リスト](https://www.synology.com/ja-jp/compatibility)）。載っていない型番は、サポートの対象外になる場合があります（各社の条件を確かめてください）。
+- **NASの互換性リスト**：NASのメーカーは、動作を確かめたHDDの一覧を出しています（例：[Synology の互換性リスト](https://www.synology.com/ja-jp/compatibility)）。載っていない型番は、サポートの対象外になる場合があります（各社の条件を確かめてください）。WDとSeagateなど、メーカーを混ぜてRAIDを組むときも、同じ容量で、お使いのNASのリストに載った型番かを確かめます。
 - **中のデータが消える**：NASに入れるときや、OSを入れ直すときは、HDDの中のデータが消えます。使っていたHDDを入れるなら、先に別の場所へ写しを取ってください。
 - **データ復旧サービス**：Seagate の IronWolf と IronWolf Pro は、公式の資料で3年間のデータ復旧サービスが付くとしています（国によって使えない）。
 
@@ -178,17 +180,6 @@ RAIDは、1台が壊れても動き続けるための仕組みで、バックア
 <!-- FIGURE -->
 
 <!-- PRODUCTS -->
-
-## よくある質問
-
-**Q. WD と Seagate を混ぜてRAIDを組めますか？**
-A. 同じ容量なら組めることが多いですが、NASによっては互換性リストに載った型番だけを勧めています。お使いのNASのリストを見てください。
-
-**Q. 8TB・7,200rpmは、寝室に置くとうるさいですか？**
-A. 公式の値では、4TB・5,400rpmの2機種がアイドル23〜24dBA、8TBは28〜34dB（測り方が社ごとに違う）です。置く場所が寝室なら、4TBの2機種のほうが静かな側です。NAS本体のファンの音も加わります。
-
-**Q. HDDを止めれば電気代は下がりますか？**
-A. 公式の資料では、スタンバイ・スリープは約0.25〜1.0Wです（東芝は記載なし）。アクセスが少ない時間に止める設定をNASで使えますが、1日に何度もアクセスするなら、止まる時間は短くなります。
 
 ---
 ※価格は2026年11月28日に確認した目安で、変わります。公式の値は2026年12月24日に確認しました。電気代は計算で、当サイトで測った値ではありません。
