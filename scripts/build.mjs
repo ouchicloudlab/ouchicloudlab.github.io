@@ -244,7 +244,7 @@ function checkArticleQuality(article) {
     const am = href.match(/^\/articles\/([^/]+)\/?$/);
     const known =
       (am && knownSlugs.has(am[1])) ||
-      /^\/(category\/[^/]+|about|privacy|disclaimer|contact)\/?$/.test(href) ||
+      /^\/(category\/[^/]+|about|privacy|disclaimer|contact|data|sogaku|shindan)\/?$/.test(href) ||
       href === "/" ||
       href.startsWith("/tools/");
     if (!known) {
