@@ -224,15 +224,44 @@ USB Copyは、NASのフォルダをUSBの外付けHDDへコピーする機能で
 
 ### Linux（自作NAS・ミニPC）：rsync＋cron
 
-UbuntuやDebianなら、[rsync](https://download.samba.org/pub/rsync/rsync.1) の `--link-dest` で、変更のないファイルを前回分へのハードリンクにしながら日付ごとの世代を残せます。スクリプトの中心は次のとおりです。日付は最初に1回だけ取ります（途中で何度も取ると、0時をまたいだときにリンクがこわれます）。rsyncが成功したら `latest` を今回の分に向け直すので、次回は変更のあったファイルだけが新しく保存されます。古い世代を消さないとHDDが満杯になるので、最後に新しい30世代だけ残します。これをcronで毎日深夜に動かします。
+UbuntuやDebianなら、[rsync](https://download.samba.org/pub/rsync/rsync.1) の `--link-dest` で、変更のないファイルを前回分へのハードリンクにしながら日付ごとの世代を残せます。スクリプトは次のとおりです（本番の記事と同じ）。日付は最初に1回だけ取ります（途中で何度も取ると、0時をまたいだときにリンクがこわれます）。rsyncが成功したら `latest` を今回の分に向け直すので、次回は変更のあったファイルだけが新しく保存されます。古い世代を消さないとHDDが満杯になるので、最後に新しい30世代だけ残します。これをcronで毎日深夜に動かします。
 
 ```bash
-D=$(date +%F)
-mountpoint -q /mnt/usb-backup || exit 1
-rsync -aH --delete --link-dest=/mnt/usb-backup/latest /srv/data/ "/mnt/usb-backup/$D/" \
-  && ln -sfn "/mnt/usb-backup/$D" /mnt/usb-backup/latest
-ls -1d /mnt/usb-backup/20??-??-?? | head -n -30 | xargs -r rm -rf
+#!/bin/bash
+set -eu
+SRC="/srv/data/"                 # バックアップしたいフォルダ（末尾の / に注意）
+DEST_ROOT="/mnt/usb-backup"
+TODAY=$(date +%F)
+KEEP=30                          # 残す世代数
+
+# HDDがマウントされていなければ中止（内蔵ディスクに書き込む事故を防ぐ）
+mountpoint -q "$DEST_ROOT" || { echo "backup disk is not mounted"; exit 1; }
+
+# バックアップ元が空なら中止（元ディスクが外れた日に空の世代で古い世代を押し出す事故を防ぐ）
+[ -n "$(ls -A "$SRC")" ] || { echo "source is empty"; exit 1; }
+
+# 前回分とのハードリンクで、変更のあったファイルだけを新たに保存する
+rsync -aH --delete --link-dest="$DEST_ROOT/latest" "$SRC" "$DEST_ROOT/$TODAY/"
+ln -sfn "$DEST_ROOT/$TODAY" "$DEST_ROOT/latest"
+
+# 古い世代を削除（日付名で並べ、新しい $KEEP 個だけ残す）
+ls -1d "$DEST_ROOT"/20??-??-?? | head -n -"$KEEP" | xargs -r rm -rf
 ```
+
+実行権限を付けて、cronで毎日深夜に動かします。
+
+```bash
+sudo chmod +x /usr/local/bin/backup-usb.sh
+sudo crontab -e
+```
+
+開いた画面の最後に次の1行を足して保存します（毎日3:30に実行し、結果をログに残す）。
+
+```
+30 3 * * * /usr/local/bin/backup-usb.sh >> /var/log/backup-usb.log 2>&1
+```
+
+このスクリプトは、当サイトでこのとおりに動かして確かめた物ではありません。最初は試し用のフォルダで、2日分の控えができることと、1つ戻せることを確かめてから使ってください。
 
 スクリプトには「HDDがマウントされていなければ中止」「バックアップ元が空なら中止」の確認を入れます。外付けHDDをext4で初期化すると中身はすべて消えるので、`lsblk` で対象のディスクを必ず確かめてください。TrueNASやUnraidでは、GUIのタスク機能やプラグインで設定します。
 
