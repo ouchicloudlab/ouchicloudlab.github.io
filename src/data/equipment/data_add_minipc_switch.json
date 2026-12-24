@@ -1061,5 +1061,192 @@
    }
   },
   "name_note": "電源内蔵のスマートスイッチ（法人向け）"
+ },
+ {
+  "id": "elecom-ehc-lq01-5",
+  "category": "switch",
+  "maker": "エレコム",
+  "model": "EHC-LQ01-5",
+  "sources": {
+   "S1": {
+    "title": "エレコム EHC-LQ01-5 製品ページの仕様",
+    "url": "https://www.elecom.co.jp/products/EHC-LQ01-5.html",
+    "lang": "ja",
+    "region": "日本向け"
+   }
+  },
+  "values": {
+   "ports": {
+    "value": "2.5Gbps(2.5GBASE-T)／1000／100／10Mbps RJ45×5",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "fan": {
+    "value": "ファンレス",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok",
+    "note": "仕様表「冷却ファン なし」"
+   },
+   "power_max_w": {
+    "value": 5.3,
+    "unit": "W",
+    "condition": "消費電力（最大）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "size_mm": {
+    "value": "121×75×26",
+    "unit": "mm",
+    "condition": "幅×奥行×高さ（本体のみ、約）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": 0.27,
+    "unit": "kg",
+    "condition": "本体のみ（約270g）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   }
+  }
+ },
+ {
+  "id": "beelink-eqr7",
+  "category": "minipc",
+  "maker": "Beelink",
+  "model": "EQR7",
+  "sources": {
+   "S1": {
+    "title": "Beelink EQR7 製品ページ（英語）",
+    "url": "https://www.bee-link.com/products/beelink-eqr7",
+    "lang": "en",
+    "region": "海外向け（日本向けのページは見つからない）"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Ryzen 7 7735U／7735HS",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok",
+    "note": "ページの題名は7735U、本文には7735HSもある。届いた物で確かめる"
+   },
+   "ram_max_gb": {
+    "value": 24,
+    "unit": "GB",
+    "condition": "LPDDR5（基板に直付け。16GB・24GBの構成）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok",
+    "note": "あとから増やせない"
+   },
+   "m2_slots": {
+    "value": 2,
+    "unit": "個",
+    "condition": "M.2 2280 PCIe 4.0 x4（合計8TBまで）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "lan": {
+    "value": "2.5GbE×2",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "not_published",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの定格は消費電力ではない"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "not_published",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの定格は消費電力ではない"
+   },
+   "size_mm": {
+    "value": "126×126×44.2",
+    "unit": "mm",
+    "condition": "ゴム足なし",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "weight_kg": {
+    "value": 0.52,
+    "unit": "kg",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "noise_db": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "not_published",
+    "note": "「32dB」とあるが、測った条件の記載がない"
+   }
+  }
+ },
+ {
+  "id": "minisforum-um870-slim",
+  "category": "minipc",
+  "maker": "MINISFORUM",
+  "model": "UM870 Slim",
+  "sources": {
+   "S1": {
+    "title": "MINISFORUM UM870 Slim 製品ページの仕様（英語）",
+    "url": "https://store.minisforum.com/products/minisforum-um870-slim-mini-pc",
+    "lang": "en",
+    "region": "海外向け"
+   }
+  },
+  "values": {
+   "cpu": {
+    "value": "Ryzen 7 8745H（8コア16スレッド）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "ram_max_gb": {
+    "value": 96,
+    "unit": "GB",
+    "condition": "DDR5 SO-DIMM×2（4800／5600MT/s）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "m2_slots": {
+    "value": 2,
+    "unit": "個",
+    "condition": "M.2 2280 NVMe PCIe 4.0 x4（1枚4TBまで）",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
+   "power_idle_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "not_published",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの定格は消費電力ではない"
+   },
+   "power_max_w": {
+    "value": null,
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "not_published",
+    "note": "製品ページの仕様に消費電力の値はない。ACアダプターの定格は消費電力ではない"
+   }
+  }
  }
 ]
