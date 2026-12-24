@@ -3,7 +3,7 @@ title: 複数台用の外付けHDDケースはNAS代わりになる？USB接続�
 slug: usb-hdd-enclosure-multi-bay-nas-alternative
 description: 2〜4台用のUSB外付けHDDケースをミニPCにつないでNAS代わりにできるかを解説。市販NASとの違い、HDD台数別の総額、USB Gen1/Gen2の帯域計算、電源連動やZFS・RAIDの注意点、Linuxでの設定例まで5製品で比較します。
 date: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 category: nas
 type: comparison
 priceCheckedOn: "2026年11月28日"
@@ -253,7 +253,7 @@ HDDは温度が上がると寿命に影響するとされ、複数台を詰め�
 - **ミニPCで24時間使い、電源連動を切っておきたい** → LHR-4BNHUC。SYNCボタンで連動を切れる（センチュリーの3機種は切れない）
 - **4台を同時に動かす時間が長く、冷却も重視** → ゲートハウス 4Bay。Gen2と92mmファン（ZFSやソフトウェアRAIDを組む場合のリスクは後述の「つまずきポイント」を参照）
 - **常用ディスクと保管用ディスクを同居させたい** → カプセルホテル Ver.3。独立電源スイッチで使うときだけ動かせる
-- **WindowsやMacで2台をケース側RAIDでまとめたい** → テラスハウス（RAID 0・RAID 1・コンバイン・スタンダードの4モード）
+- **WindowsやMacで2台をケース側RAIDでまとめたい** → テラスハウス（RAID 0・RAID 1・コンバイン・スタンダードの4モード）。RAID を組むときはフォーマットが必要で、**入っているデータは消えます**。RAID を組んだあとに大きい HDD へ入れ替えても、容量は増えません（[センチュリーのFAQ](https://www.century.co.jp/support/faq/crts35u32c-faq.html)）
 
 ## つまずきポイント
 
