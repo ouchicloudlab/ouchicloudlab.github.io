@@ -173,7 +173,7 @@ NASと大容量データをやり取りしたり、仮想環境間で高速通�
 |---|---|
 | Pi-hole + Uptime Kuma + Vaultwarden | 2GB未満 |
 | ＋ Nextcloud | 4〜8GB |
-| ＋ Immich（写真バックアップ） | Immich の公式の要件は、Immich だけで最低6GB・推奨8GB |
+| ＋ Immich（写真バックアップ） | [Immich の公式の要件](https://docs.immich.app/install/requirements)（英語）は、Immich だけで最低6GB・推奨8GB |
 | ＋ Jellyfin、複数VM | 16〜32GB |
 | ローカルLLM（Ollama）を併用 | 32GB以上 |
 
