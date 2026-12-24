@@ -35,6 +35,14 @@
     "checked": "2026-12-24",
     "status": "ok"
    },
+   "transfer_mbs": {
+    "value": 180,
+    "unit": "MB/s",
+    "condition": "Internal transfer rate（up to）。各社で定義が違う",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
    "workload_tb_yr": {
     "value": 180,
     "unit": "TB/年",
@@ -147,6 +155,14 @@
     "unit": "MB",
     "source": "S1",
     "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "transfer_mbs": {
+    "value": 180,
+    "unit": "MB/s",
+    "condition": "Internal transfer rate（up to）。各社で定義が違う",
+    "source": "S1",
+    "checked": "2026-12-25",
     "status": "ok"
    },
    "workload_tb_yr": {
@@ -264,6 +280,14 @@
     "checked": "2026-12-24",
     "status": "ok"
    },
+   "transfer_mbs": {
+    "value": 267,
+    "unit": "MB/s",
+    "condition": "Internal transfer rate（max）。各社で定義が違う",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
    "workload_tb_yr": {
     "value": 550,
     "unit": "TB/年",
@@ -378,6 +402,14 @@
     "checked": "2026-12-24",
     "status": "ok"
    },
+   "transfer_mbs": {
+    "value": 202,
+    "unit": "MB/s",
+    "condition": "Max. Sustained Transfer Rate OD。各社で定義が違う",
+    "source": "S1",
+    "checked": "2026-12-25",
+    "status": "ok"
+   },
    "workload_tb_yr": {
     "value": 180,
     "unit": "TB/年",
@@ -490,6 +522,14 @@
     "unit": "MB",
     "source": "S1",
     "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "transfer_mbs": {
+    "value": 255,
+    "unit": "MB/s",
+    "condition": "Max. Sustained Transfer Rate OD。各社で定義が違う",
+    "source": "S1",
+    "checked": "2026-12-25",
     "status": "ok"
    },
    "workload_tb_yr": {
@@ -610,6 +650,14 @@
     "unit": "MiB",
     "source": "S1",
     "checked": "2026-12-24",
+    "status": "ok"
+   },
+   "transfer_mbs": {
+    "value": 281,
+    "unit": "MB/s",
+    "condition": "Max. data transfer speed（sustained, Typ.）。各社で定義が違う",
+    "source": "S2",
+    "checked": "2026-12-25",
     "status": "ok"
    },
    "workload_tb_yr": {

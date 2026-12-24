@@ -1,7 +1,7 @@
 ---
 title: Proxmox Backup Serverの構築手順｜自宅のVMをバックアップ【2026年版】
 slug: proxmox-backup-server-home-setup
-description: Proxmox VEのVM・LXCを、Proxmox Backup Server（PBS）で自宅にバックアップする手順を解説。標準のvzdumpとの違い、どの機材に入れるか、必要容量の計算、データストア作成からprune・GC・verifyの設定まで、つまずきやすい点も含めてまとめます。
+description: Proxmox VEのVM・LXCを、Proxmox Backup Server（PBS）で自宅にバックアップする方法を解説。どの機械に入れるか、必要容量と4TB・8TBの選び方、電気代を含めた5年の総額、構築手順の要点とつまずきやすい点をまとめます。
 date: 2026-12-05
 updated: 2026-12-24
 category: guide

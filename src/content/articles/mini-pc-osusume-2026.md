@@ -1,7 +1,7 @@
 ---
-title: 【2026年】自宅サーバー向けミニPCおすすめ5選｜消費電力と拡張性で比較
+title: 自宅サーバー向けミニPC 5機種｜拡張性と電気代の差で選ぶ
 slug: mini-pc-osusume-2026
-description: 2023年のIntel NUC事業移管以降、自宅サーバー（homelab）用ミニPCの本命はどれか。Minisforum・Beelink・GMKtecを、公開仕様の消費電力・10GbE対応・拡張性と、4年間の電気代込み総コストで比較します。
+description: Minisforum・Beelink・GMKtec の5機種を、10GbE・メモリ・M.2の拡張性と価格で比較。アイドル電力の差が4年で何円になるかと、公式の値がある機種での比べ方もまとめます。
 date: 2026-07-05
 updated: 2026-12-24
 priceCheckedOn: "2026年11月28日"

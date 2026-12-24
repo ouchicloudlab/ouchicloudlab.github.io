@@ -1,7 +1,7 @@
 ---
-title: NAS用HDDおすすめ比較2026 WD RedとIronWolfの違いと選び方
+title: NAS用HDD 5機種を公式の値で比較｜WD Red・IronWolf・東芝 N300 の5年の費用と選び方
 slug: nas-hdd-comparison-wd-red-ironwolf
-description: 自宅サーバー・NAS向けHDDをWD Red PlusやSeagate IronWolfなど5製品で比較。CMR/SMRの違いや電気代試算、RAID構成の注意点まで解説。
+description: WD Red Plus・Red Pro、Seagate IronWolf・IronWolf Pro、東芝 N300 を、公式の資料の電力・音・保証で比較。本体の価格に5年の電気代を足した1TBあたりの費用と、2台で組んだときの総額から選び方をまとめます。
 date: 2026-08-23
 updated: 2026-12-24
 category: nas

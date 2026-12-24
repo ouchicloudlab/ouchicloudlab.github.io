@@ -15,7 +15,7 @@ export const ELEC = { value: 31, title: "全国家庭電気製品公正取引協
 
 export const CATEGORIES = {
   nas: { label: "NAS", cols: ["bays", "cpu", "ram_std_gb", "ram_max_gb", "lan", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "size_mm", "weight_kg", "warranty"], main: ["bays", "power_sleep_w", "power_access_w", "warranty"] },
-  hdd: { label: "HDD", cols: ["capacity_tb", "rpm", "cache_mb", "workload_tb_yr", "mtbf_h", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "warranty"], main: ["capacity_tb", "power_idle_w", "power_access_w", "warranty"] },
+  hdd: { label: "HDD", cols: ["capacity_tb", "rpm", "cache_mb", "transfer_mbs", "workload_tb_yr", "mtbf_h", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "warranty"], main: ["capacity_tb", "power_idle_w", "power_access_w", "warranty"] },
   ups: { label: "UPS", cols: ["va", "w", "waveform", "runtime", "ups_self_w", "ups_self_fullload_w", "battery_replace", "size_mm", "weight_kg", "warranty"], main: ["w", "waveform", "ups_self_w", "battery_replace"] },
   switch: { label: "スイッチ", cols: ["ports", "poe_budget_w", "fan", "power_sleep_w", "power_idle_w", "power_max_w", "size_mm", "weight_kg", "warranty"], main: ["ports", "poe_budget_w", "fan", "power_max_w"] },
   minipc: { label: "ミニPC", cols: ["cpu", "ram_max_gb", "m2_slots", "lan", "power_off_w", "power_idle_w", "power_typical_w", "power_access_w", "power_max_w", "size_mm", "weight_kg", "noise_db", "warranty"], main: ["cpu", "ram_max_gb", "lan", "power_typical_w"] },
@@ -26,12 +26,12 @@ export const LABELS = {
   power_sleep_w: "電力：HDD休止・スタンバイ", power_idle_w: "電力：アイドル", power_access_w: "電力：動作時",
   power_max_w: "電力：最大", ups_self_w: "本体の消費（無負荷）", ups_self_fullload_w: "本体の消費（定格・全負荷）",
   power_off_w: "電力：電源オフ", power_typical_w: "電力：通常（メーカーの区分・最小構成）", size_mm: "大きさ（幅×奥行×高さ）", weight_kg: "重さ",
-  noise_db: "騒音", warranty: "保証", capacity_tb: "容量", rpm: "回転数", cache_mb: "キャッシュ", workload_tb_yr: "年間ワークロード",
+  noise_db: "騒音", warranty: "保証", capacity_tb: "容量", rpm: "回転数", cache_mb: "キャッシュ", transfer_mbs: "転送速度", workload_tb_yr: "年間ワークロード",
   mtbf_h: "MTBF", va: "出力（VA）", w: "出力（W）", waveform: "出力の波形", runtime: "給電できる時間（公式の目安）",
   battery_replace: "電池の交換", ports: "口の数と速さ", poe_budget_w: "PoEの給電の合計", fan: "ファン",
 };
 
-const NUMERIC = new Set(["power_typical_w", "ram_std_gb", "ram_max_gb", "m2_slots", "bays", "power_sleep_w", "power_idle_w", "power_access_w", "power_max_w", "ups_self_w", "weight_kg", "noise_db", "capacity_tb", "rpm", "cache_mb", "workload_tb_yr", "mtbf_h", "va", "w", "poe_budget_w"]);
+const NUMERIC = new Set(["power_typical_w", "ram_std_gb", "ram_max_gb", "m2_slots", "bays", "power_sleep_w", "power_idle_w", "power_access_w", "power_max_w", "ups_self_w", "weight_kg", "noise_db", "capacity_tb", "rpm", "cache_mb", "transfer_mbs", "workload_tb_yr", "mtbf_h", "va", "w", "poe_budget_w"]);
 const POWER = ["power_sleep_w", "power_idle_w", "power_access_w", "power_max_w"];
 
 export function loadEquipment(root) {

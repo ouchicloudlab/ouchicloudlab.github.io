@@ -1,7 +1,7 @@
 ---
-title: 自宅サーバーのUPS（無停電電源）おすすめと選び方【2026年版】
+title: 自宅サーバーのUPSの選び方｜4機種の給電時間・本体の電気代・電池の寿命を公式の値で比較
 slug: homelab-ups-osusume-2026
-description: 迷ったら交換用の電池があるオムロン BW55T。必要な容量の計算、正弦波と矩形波の違い、NASとの自動シャットダウンの対応表の見方までまとめました。
+description: オムロン BW55T・APC BE425M-JP・BR1000S-JP・CyberPower CPJ500 を、公式の給電できる時間、本体の消費電力、電池の期待寿命で比較。つなぐ機器の電力の数え方と、NASとの自動シャットダウンの設定までまとめます。
 date: 2026-07-10
 updated: 2026-12-24
 category: network

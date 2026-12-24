@@ -1,7 +1,7 @@
 ---
 title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlex選び方2026
 slug: used-business-mini-pc-home-server-guide
-description: "中古法人ミニPCは第8世代以降の「T」付きCPUが定番。M.2がSATA限定の個体に注意。アイドル6〜8Wなら電気代は年約1,629〜2,173円の試算。6機種を比較します。"
+description: 中古法人ミニPC（ThinkCentre・EliteDesk・ProDesk・OptiPlex）で自宅サーバーを始める選び方。CPU型番とM.2の接続を公式仕様で確認。ProDesk 400 G5は通常5Wで電気代は年約1,358円。6機種を比較します。
 date: 2026-09-14
 updated: 2026-12-25
 category: mini-pc
