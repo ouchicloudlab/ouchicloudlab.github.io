@@ -62,7 +62,7 @@ products:
       - IronWolf Health Management に対応したNASでは状態を監視しやすい
       - 本体用とバックアップ用でメーカーを分けたいときの選択肢になる
     cons:
-      - 今回の価格目安ではWD Red Plus 4TBより5,000円前後高い
+      - 2026年11月28日の価格の目安ではWD Red Plus 4TBより5,000円前後高い
       - 元データが1.5TB前後で年350GB以上増える、または年550GB以上増える家庭では、サムネイル分の15%を足すと5年以内に4TB（OS表示で約3.6TB）が足りなくなる計算になる
     affiliate:
       amazon: "B0D8KTQBYS"

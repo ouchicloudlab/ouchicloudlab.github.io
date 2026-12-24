@@ -1,13 +1,13 @@
 ---
-title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・OptiPlexの選び方とCPU・M.2の確かめ方
+title: 中古法人ミニPCで自宅サーバー化｜ThinkCentre・EliteDesk・ProDeskの選び方とCPU・M.2の確かめ方
 slug: used-business-mini-pc-home-server-guide
-description: 中古法人ミニPC（ThinkCentre・EliteDesk・ProDesk・OptiPlex）で自宅サーバーを始める選び方。CPU型番とM.2の接続を公式仕様で確認。ProDesk 400 G5は通常5Wで電気代は年約1,358円。6機種を比較します。
+description: 中古法人ミニPC（ThinkCentre・EliteDesk・ProDesk）で自宅サーバーを始める選び方。CPU型番とM.2の接続を公式仕様で確認。ProDesk 400 G5は通常5Wで電気代は年約1,358円。4機種を比較します。
 date: 2026-09-14
 updated: 2026-12-25
 category: mini-pc
 type: comparison
 priceCheckedOn: "2026年11月28日"
-tags: [中古ミニPC, ThinkCentre, OptiPlex, 自宅サーバー, Proxmox]
+tags: [中古ミニPC, ThinkCentre, ProDesk, 自宅サーバー, Proxmox]
 products:
   - name: Lenovo ThinkCentre M720q（第8・9世代Core）
     price: "¥12,000前後"
@@ -21,23 +21,7 @@ products:
     price: "¥18,000前後"
     spec: "第8・9世代Core（T型番）・Celeron・Pentiumの構成がある / DDR4 SO-DIMM×2・最大32GB / SSD用M.2×1（NVMe）＋2.5インチ×1 / 1GbE×1 / Q370チップセット・Intel AMT 12.0の構成あり（LenovoのPSREF）"
     pros: ["vPro（Intel AMT 12.0）の構成がある。使えるかは出品のCPU型番で確かめる", "メモリ・M.2・2.5インチの構成はM720qと同じ（PSREF）", "i5-9500Tなど第9世代の個体を選べば、Windows 11の対応CPUにも入る"]
-    cons: ["この記事の6機種で最も高い（約18,000円、2026年11月28日の目安）", "Celeron・Pentiumの個体もあるので、CPU型番を必ず見る", "2.5インチのディスクと、PCIeのカードは同時に使えない（PSREF）"]
-    affiliate:
-      amazon: "search"
-      rakuten: ""
-  - name: Dell OptiPlex 3060 Micro
-    price: "¥10,000前後"
-    spec: "CPUは出品のCPU型番で確認 / メモリ・M.2の対応（NVMe／SATA）は、型番の公式仕様で確認"
-    pros: ["この記事の6機種で2番目に安い（約10,000円、2026年11月28日の目安）", "Pi-holeなど軽い用途を、まず安く試すのに向く"]
-    cons: ["M.2の対応（NVMe／SATA）は、買う前に型番の公式仕様で確かめる", "メモリの上限と消費電力も、買う前に型番の公式仕様で確かめる"]
-    affiliate:
-      amazon: ""
-      rakuten: ""
-  - name: Dell OptiPlex 5070 Micro
-    price: "¥16,000前後"
-    spec: "CPUは出品のCPU型番で確認 / M.2の対応（NVMe／SATA）とメモリの上限は、型番の公式仕様で確認"
-    pros: ["i5-9500Tなど第9世代のCoreの出品なら、Windows 11の対応CPUにも入る（出品のCPU型番で確認）"]
-    cons: ["OptiPlex 3060 Microより約6,000円高い（2026年11月28日の目安）", "M.2・メモリ・消費電力は、買う前に型番の公式仕様で確かめる"]
+    cons: ["この記事の4機種で最も高い（約18,000円、2026年11月28日の目安）", "Celeron・Pentiumの個体もあるので、CPU型番を必ず見る", "2.5インチのディスクと、PCIeのカードは同時に使えない（PSREF）"]
     affiliate:
       amazon: "search"
       rakuten: ""
@@ -52,7 +36,7 @@ products:
   - name: HP ProDesk 400 G5 Desktop Mini
     price: "¥9,000前後"
     spec: "Celeron G4930T／Core i3-9100T／i5-9500T／i5-9600T（構成で違う）/ DDR4 SODIMM×2・最大64GB / M.2 2280 NVMe（PCIe x4）/ 1GbE×1 / 消費電力 通常5W・最大30W（Core i3・i5、HPの公式仕様）"
-    pros: ["この記事の6機種で最も安い（約9,000円、2026年11月28日の目安）", "消費電力の公式の値がある（通常5W・最大30W。最小構成・本体のみ）", "HPの仕様表のメモリ上限は64GB（注文時の構成は32GBまで）"]
+    pros: ["この記事の4機種で最も安い（約9,000円、2026年11月28日の目安）", "消費電力の公式の値がある（通常5W・最大30W。最小構成・本体のみ）", "HPの仕様表のメモリ上限は64GB（注文時の構成は32GBまで）"]
     cons: ["Celeronの個体もあるので、CPU型番を必ず見る", "HPの公式仕様のM.2はNVMe。M.2 SATAのSSDは公式資料に記載がないため選ばない", "有線LANはRealtekの1GbE"]
     affiliate:
       amazon: "search"
@@ -82,15 +66,15 @@ chart:
 
 ## 中古の法人ミニPCで始めてよい。ただし同じ型名でもCPUとM.2は出品ごとに違う
 
-中古の法人向けミニPC（ThinkCentre Tiny、EliteDesk／ProDesk Mini、OptiPlex Micro）は、自宅サーバーの最初の1台に使えます。Linux や Proxmox VE を入れ、Pi-hole や Docker のアプリを動かす用途です。ただし同じ型名でも、中のCPUやディスクは出品ごとに違います。
+中古の法人向けミニPC（ThinkCentre Tiny、EliteDesk／ProDesk Mini など）は、自宅サーバーの最初の1台に使えます。Linux や Proxmox VE を入れ、Pi-hole や Docker のアプリを動かす用途です。ただし同じ型名でも、中のCPUやディスクは出品ごとに違います。
 
 | やりたいこと | 選ぶもの | 理由（公式の仕様） |
 |---|---|---|
-| まず安く、軽いアプリを動かす | **HP ProDesk 400 G5 Mini**（約9,000円） | 6機種で最も安く、消費電力の公式の値（通常5W）がある。メモリ上限64GB、M.2はNVMe |
+| まず安く、軽いアプリを動かす | **HP ProDesk 400 G5 Mini**（約9,000円） | 4機種で最も安く、消費電力の公式の値（通常5W）がある。メモリ上限64GB、M.2はNVMe |
 | Proxmoxで仮想マシンを複数 | **ThinkCentre M920q** か **M720q**（第9世代のi5の個体） | メモリは2枚で最大32GB。M.2のNVMeと2.5インチを同時に積める |
 | OSが止まっている時も、画面やBIOSを遠くから操作したい | **ThinkCentre M920q**（vProのCPUの個体） | Q370チップセットで、Intel AMT 12.0の構成がある。M720qにはない（電源を入れるだけなら、どちらもWake-on-LANでできる） |
 | OS用とデータ用のSSDを分けたい | **EliteDesk 800 G4 Mini** | SSD用のM.2が2つある |
-| OptiPlexが安く出ている | 買う前に**型番の公式仕様**を見る | M.2がNVMeかSATAか、メモリの上限を、当サイトでは確かめられていない |
+| ほかの機種（OptiPlex など）が安く出ている | 買う前に**型番の公式仕様**を見る | M.2がNVMeかSATAか、メモリの上限は、型番ごとに違う |
 
 価格はどれも2026年11月28日時点の中古の目安です。仕様の出典は、Lenovoの [M720 Tiny の PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tiny/ThinkCentre_M720_Tiny_Spec.pdf) と [M920 Tiny の PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M920_Tiny/ThinkCentre_M920_Tiny_Spec.pdf)、HPの [EliteDesk 800 G4 の QuickSpecs](https://h20195.www2.hp.com/v2/getpdf.aspx/c06040430.pdf) と [ProDesk 400 G5 DM の仕様表](https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/desktops/spec_pdf/400g5dm_cto.pdf) です（いずれも英語または日本語のPDF、2026年12月24日確認）。同じ値は [機材のデータ表](/data/#cat-minipc) にもまとめています。
 
@@ -98,20 +82,18 @@ chart:
 
 <!-- AD -->
 
-## 6機種の公式の仕様：内蔵の有線LANは、確かめた4機種とも1GbE
+## 4機種の公式の仕様：内蔵の有線LANは、4機種とも1GbE
 
-Lenovo と HP は、上の公式の資料の値です。OptiPlex は、Dell のサポートの型番ごとの仕様で確かめてください。
+Lenovo と HP の、上の公式の資料の値です。
 
 | 機種 | 中古の目安 | CPU（構成で違う） | メモリ上限 | ストレージ | 有線LAN |
 |---|---|---|---|---|---|
 | ThinkCentre M720q | 約12,000円 | 第8・9世代Core（T型番）、Celeron、Pentium | 32GB（2枚） | M.2 NVMe×1＋2.5インチ×1 | 1GbE（I219-V） |
 | ThinkCentre M920q | 約18,000円 | 同上。vPro（AMT 12.0）の構成あり | 32GB（2枚） | M.2 NVMe×1＋2.5インチ×1 | 1GbE（I219-LM） |
-| OptiPlex 3060 Micro | 約10,000円 | 出品のCPU型番で確認 | 型番の公式仕様で確認 | M.2の接続は型番の公式仕様で確認 | 型番の公式仕様で確認 |
-| OptiPlex 5070 Micro | 約16,000円 | 出品のCPU型番で確認 | 型番の公式仕様で確認 | M.2の接続は型番の公式仕様で確認 | 型番の公式仕様で確認 |
 | EliteDesk 800 G4 Mini | 約14,000円 | 第8世代Coreほか | 32GB（2枚） | SSD用M.2×2（2230／2280） | 1GbE（I219-LM） |
 | ProDesk 400 G5 Mini | 約9,000円 | Celeron G4930T、i3-9100T、i5-9500T、i5-9600T | 64GB（2枚） | M.2 2280 NVMe（PCIe x4）×1 | 1GbE（Realtek） |
 
-公式の仕様を確かめた4機種は、内蔵の有線LANがどれも1GbEです（OptiPlexは未確認）。2.5GbE が要るなら、USB の 2.5GbE アダプターなどを足すことになります。考え方は [自宅の2.5GbE](/articles/home-2-5gbe-network-2026/) にまとめています。
+4機種とも、内蔵の有線LANは1GbEです。2.5GbE が要るなら、USB の 2.5GbE アダプターなどを足すことになります。考え方は [自宅の2.5GbE](/articles/home-2-5gbe-network-2026/) にまとめています。
 
 ### M920q と M720q の約6,000円の差は、おもに vPro の構成
 
@@ -121,9 +103,9 @@ Lenovo の PSREF で比べると、2台はメモリ・M.2・2.5インチ・大�
 
 どちらも、**2.5インチのディスクと PCIe のカードは同時に使えない**と PSREF に書かれています。LAN のカードを足したい人は、2.5インチのベイをあきらめる前提で考えてください。
 
-### OptiPlex の M.2 は、型番ごとの公式の仕様で確かめる
+### M.2 は、型番ごとの公式の仕様で確かめる
 
-「M.2スロットあり」と書かれていても、NVMe の SSD が使えるとは限りません。SATA だけに対応する M.2 に NVMe の SSD を挿しても、認識しません。OptiPlex Micro は、**買う前に、Dell のサポートの「仕様」の資料で、その型番の M.2 が NVMe か SATA かを確かめてください**。サービスタグ（本体のラベルの番号）で調べると、その1台の出荷時の構成も分かります。同じ値段なら、当サイトで公式の仕様を確かめられた ThinkCentre か HP のほうが、届いてからの食い違いを減らせます。
+「M.2スロットあり」と書かれていても、NVMe の SSD が使えるとは限りません。SATA だけに対応する M.2 に NVMe の SSD を挿しても、認識しません。この記事の4機種は上の表で、ほかの機種は**買う前に、メーカーの型番ごとの仕様の資料で、M.2 が NVMe か SATA かを確かめてください**。
 
 なお、HP ProDesk 400 G5 Desktop Mini は、HP の公式仕様では M.2（PCIe x4）の NVMe です。M.2 の SATA の SSD は公式資料に記載がないため、選ばないでください。
 
@@ -152,7 +134,7 @@ EliteDesk 800 G4 は、QuickSpecs の中にアイドルの値が2つ（シリー
 | 15W | 仮の値 | 約4,073円 | 約20,367円 |
 | 30W | ProDesk 400 G5 の「最大」（公式） | 約8,147円 | 約40,734円 |
 
-6W・8W・15W は、**出典のない仮の値**です。ThinkCentre・EliteDesk・OptiPlex は公式の値を確かめられていないので、機種の名前を付けて並べていません。かりに6〜8Wなら、年に約1,629〜2,172円です。動画の変換などで CPU を使う時間が長いと、電力は上がります。自分の1台の値は、[5年間の総額の「電気代の出し方」](/sogaku/#denkidai) の方法で確かめられます。
+6W・8W・15W は、**出典のない仮の値**です。ThinkCentre M720q・M920q は公式の資料に消費電力の値がなく、EliteDesk 800 G4 は資料の中にアイドルの値が2つあってどちらか決められないので、機種の名前を付けて並べていません。かりに6〜8Wなら、年に約1,629〜2,172円です。動画の変換などで CPU を使う時間が長いと、電力は上がります。自分の1台の値は、[5年間の総額の「電気代の出し方」](/sogaku/#denkidai) の方法で確かめられます。
 
 <!-- FIGURE -->
 
@@ -177,7 +159,7 @@ ProDesk 400 G5 を5年使う総額は、本体 約9,000円＋電気代 約6,789�
 ## 選ぶ順番：CPU型番 → M.2 → メモリ → ACアダプター → vPro
 
 1. **CPU の型番**：同じ型名でも、Celeron から Core i7 まであります。Windows も使うなら、第8世代以降の Core を選んでください。第6・7世代の Core i5 は、Windows 11 の [対応CPU一覧](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors) にありません。Windows 10 のサポートは2025年10月14日に終わりました（個人向けの延長セキュリティ更新は2027年10月12日まで。[Microsoft](https://www.microsoft.com/windows/extended-security-updates)）。Linux だけで使うなら、この条件は関係ありません。
-2. **M.2 の接続（NVMe か SATA か）**：上の表で確かめ、OptiPlex は Dell の型番ごとの仕様で確かめます。
+2. **M.2 の接続（NVMe か SATA か）**：上の表で確かめます。ほかの機種は、メーカーの型番ごとの仕様で確かめます。
 3. **メモリ**：仮想マシンを複数動かすなら、2枚で32GBまで積める機種を選びます。積んでいる量は出品ごとに違うので、足りない分を買う費用も見込んでください。
 4. **AC アダプター**：付いていない出品があります。ThinkCentre の純正は 65W・90W・135W の3種類（PSREF）です。本体の型番と、純正のアダプターのW数を確かめてから用意してください。
 5. **vPro**：電源を入れるだけなら Wake-on-LAN で足ります。OS が動いていない時に、画面や BIOS を遠くから操作したいときだけ選びます。M920q は Q370 の構成、ほかの機種は出品の CPU 型番で確かめます。
@@ -246,7 +228,7 @@ Ubuntu Serverでは、最初から動いている systemd-resolved が53番ポ�
 
 ## 届いてから困ること：NVMe が認識しない、Celeron だった、SSD がすり減っていた
 
-- **M.2 の規格違い**：SATA 専用の M.2 に NVMe の SSD を挿しても認識しません。OptiPlex は型番ごとの公式の仕様で、ほかの機種は上の表で確かめてください。
+- **M.2 の規格違い**：SATA 専用の M.2 に NVMe の SSD を挿しても認識しません。この記事の4機種は上の表で、ほかの機種は型番ごとの公式の仕様で確かめてください。
 - **CPU が思ったものと違う**：型名だけで買うと、Celeron の個体のことがあります。出品の説明か写真で CPU の型番を見てください。
 - **付いてきた SSD の消耗**：前の持ち主の使い方で、すり減り方が違います。Linux なら `smartctl` で書き込み量や異常の記録を見られます。24時間動かすなら、新しい SSD に換える費用も最初の予算に入れておきます。
 - **SSD を換えると中身は消える**：付いてきた SSD から新しい SSD に換えるときは、新しい SSD に OS を入れ直します。前の SSD に置いたデータは、先に別の場所へ写してください。
@@ -255,9 +237,9 @@ Ubuntu Serverでは、最初から動いている systemd-resolved が53番ポ�
 
 - **保証やサポートが要る**：中古品の保証は、売る店によって違います（なし、または短い期間のことがあります）。メーカーの保証が要るなら、新品のミニPCを [自宅サーバー向けミニPCの選び方](/articles/mini-pc-osusume-2026/) から選んでください。
 - **大きなデータを2台のディスクに重ねて守りたい**：3.5インチHDDを2台入れる作りではないので、大容量を2台に重ねて保存したい人にはNASが向きます。
-- **GPU を使う重い処理（AI の推論など）**：この6機種で確かめた構成は、CPU 内蔵のグラフィックスです。ThinkCentre の PCIe は low-profile の1本で、電源も AC アダプターです。
+- **GPU を使う重い処理（AI の推論など）**：この4機種で確かめた構成は、CPU 内蔵のグラフィックスです。ThinkCentre の PCIe は low-profile の1本で、電源も AC アダプターです。
 
 ほかの省電力の機種と比べたい人は、[ミニPCの選び方の電気代の節](/articles/mini-pc-osusume-2026/#denkidai)、メモリと SSD を増やせるかは [ミニPCの比較の「メモリとSSDを増やせるか」](/articles/mini-pc-osusume-2026/#memory-ssd) をご覧ください。
 
 ---
-※中古の価格は2026年11月28日時点の目安で、状態や付属品で変わります。仕様と消費電力は、LenovoのPSREF、HPのQuickSpecs・仕様表の記載です（2026年12月24日確認）。OptiPlexはDellの公式資料を確かめられていません。電気代は31円/kWhで編集部が計算した値で、実測ではありません。6W・8W・15Wは仮の値です。購入前に最新の出品と仕様をご確認ください。
+※中古の価格は2026年11月28日時点の目安で、状態や付属品で変わります。仕様と消費電力は、LenovoのPSREF、HPのQuickSpecs・仕様表の記載です（2026年12月24日確認）。電気代は31円/kWhで編集部が計算した値で、実測ではありません。6W・8W・15Wは仮の値です。購入前に最新の出品と仕様をご確認ください。

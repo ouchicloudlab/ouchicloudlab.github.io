@@ -50,21 +50,21 @@
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認"
    },
    "power_idle_w": {
     "value": null,
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認"
    },
    "power_max_w": {
     "value": null,
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認"
    },
    "size_mm": {
     "value": "179×183×34.5",
@@ -153,21 +153,21 @@
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認"
    },
    "power_idle_w": {
     "value": null,
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認"
    },
    "power_max_w": {
     "value": null,
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認（lenovo.com が403）"
+    "note": "PSREF仕様書に消費電力の値はない。電源は65W・90W・135WのACアダプター（出力の容量で消費電力ではない）。ECO宣言書は未確認"
    },
    "size_mm": {
     "value": "179×183×34.5",

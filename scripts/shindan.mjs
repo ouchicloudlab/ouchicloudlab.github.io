@@ -93,7 +93,7 @@ function cost(d,a){
     case 'nas2': var n=P.nas2body+P.hdd4*2+e; return {min:n,max:n,parts:'DS223j ＋ WD Red Plus 4TB×2 ＋ 控えの外付けHDD ＝ '+yen(P.nas2body)+'＋'+yen(P.hdd4*2)+'＋'+yen(e)};
     case 'nas4': var m=P.nas2body+P.hdd4*2+e; return {min:m,max:null,parts:'4ベイの本体とHDD（2ベイの例の'+yen(m)+'より高くなります）'};
     case 'minipc': return {min:P.minipc+e,max:P.minipc+e,parts:'MINI-S13 Pro ＋ 外付けHDD 4TB ＝ '+yen(P.minipc)+'＋'+yen(e)};
-    case 'used': if(a.use==='lab') return {min:P.usedMin,max:P.usedMax,parts:'中古の法人向けミニPC（記事の6機種で約'+yen(P.usedMin)+'〜'+yen(P.usedMax)+'）'};
+    case 'used': if(a.use==='lab') return {min:P.usedMin,max:P.usedMax,parts:'中古の法人向けミニPC（記事の4機種で約'+yen(P.usedMin)+'〜'+yen(P.usedMax)+'）'};
       return {min:P.usedMin+e,max:P.usedMax+e,parts:'中古の法人向けミニPC（約'+yen(P.usedMin)+'〜'+yen(P.usedMax)+'）＋ 録画をためる外付けHDD 4TB（'+yen(e)+'）'};
   }
 }
