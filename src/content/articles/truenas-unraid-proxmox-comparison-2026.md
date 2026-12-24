@@ -84,6 +84,8 @@ chart:
 | HDDが**1台だけ** | どれも急がない | 1台では、壊れたときの備えが作れない。まず2台目を買うか、市販のNASを検討 |
 | NASと仮想マシンを**1台で両方** | Proxmox VE＋中にTrueNAS | HBA（拡張カード）を挿せるPCに限る。HBA を挿せないミニPCでは、この方法はとれない |
 
+**最初にプールやアレイを作る前に、使うHDDの中身を全部別の場所へ写してください。** Unraid は、新しく足すデータ用のディスクを0で埋めてからフォーマットし、フォーマットでそのディスクの中身はすべて消えます（[Unraid の公式](https://docs.unraid.net/unraid-os/using-unraid-to/manage-storage/array/adding-disks-to-array/)、英語）。パリティ用に回すディスクにも、残したいデータを入れたままにしないでください。TrueNAS の[プールを作る手順](https://www.truenas.com/docs/scale/25.04/scaletutorials/storage/createpoolwizard/)（英語）にも、ディスクの中身を残したまま作る方法は書かれていません。使うディスクの中身はなくなるものとして準備します。
+
 迷ったら、5つの質問に答える [診断](/shindan/) でも、どの機材から始めるかを決められます。そもそもミニPCとNASのどちらを買うか迷っている場合は、先に [ミニPCとNASのどっちを買うか](/articles/mini-pc-vs-nas-docchi/) をご覧ください。
 
 なお、TrueNASにはかつてFreeBSDベースの「CORE」とLinuxベースの「SCALE」がありましたが、25.04からは「TrueNAS Community Edition」の名前で、Linuxベースの版を出しています。古い解説でCORE/SCALEと書かれているものは、読み替えてください。
