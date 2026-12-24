@@ -10,6 +10,7 @@ const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmt = (x) => Math.round(x).toLocaleString("ja-JP");
 
+export const CLOUD = { title: "Google One の公式のプランと料金", url: "https://one.google.com/about/plans?hl=ja", plan: "2TB のプラン（Google AI Plus、月単位）", value: 1450, checked: "2026-12-24" };
 export const ELEC = { value: 31, title: "全国家庭電気製品公正取引協議会", url: "https://www.eftc.or.jp/qa/", note: "令和4年7月22日改定、税込", checked: "2026-12-24" };
 
 export const CATEGORIES = {
@@ -63,13 +64,13 @@ function cell(m, key) {
   const cite = src.url
     ? ` <a class="dt-src" href="${esc(src.url)}" target="_blank" rel="noopener" title="${esc(src.title || "出典")}（${esc(v.checked || "")}確認）">出典</a>`
     : "";
-  if (v.status === "not_published") return { html: `<span class="dt-np">公表なし</span>${cite}${more(v.note)}`, sort: "", cond: "", kind: "np" };
+  if (v.status === "not_published") return { html: `<div class="dt-cv"><span class="dt-np">公表なし</span>${cite}${more(v.note)}</div>`, sort: "", cond: "", kind: "np" };
   if (v.status === "not_checked") return { html: `<span class="dt-na">未確認</span>`, sort: "", cond: "", kind: "nc" };
   if (v.status !== "ok") return { html: `<span class="dt-na">未確認</span>`, sort: "", cond: "", kind: "nc" };
   const val = `${esc(v.value)}${v.unit ? `<span class="dt-unit">${esc(v.unit)}</span>` : ""}`;
   const extra = [v.condition, v.note].filter(Boolean).join("。");
   const num = NUMERIC.has(key) && typeof v.value === "number" ? v.value : "";
-  return { html: `${val}${cite}${more(extra)}`, sort: num, cond: v.condition || "", kind: "ok" };
+  return { html: `<div class="dt-cv"><span class="dt-v">${val}</span>${cite}${more(extra)}</div>`, sort: num, cond: v.condition || "", kind: "ok" };
 }
 
 // 同じ条件で比べられる電力の組（2機種以上）から、「この表で分かること」を作る
@@ -86,8 +87,12 @@ function findings(ms) {
       arr.sort((a, b) => a.w - b.w);
       const lo = arr[0], hi = arr[arr.length - 1];
       if (hi.w === lo.w) continue;
+      const per1000 = (hi.w - lo.w) * 1000 / 1000 * ELEC.value;
       const yen = ((hi.w - lo.w) * 24 * 365) / 1000 * ELEC.value;
-      out.push(`${esc(LABELS[k].replace("電力：", ""))}${cond ? `（${esc(cond)}）` : ""}の電力は、${arr.length}機種で${lo.w}W（${esc(modelName(lo.m))}）〜${hi.w}W（${esc(modelName(hi.m))}）。この状態で1年中動かすと、電気代の差は1年で約${fmt(yen)}円です。`);
+      const tail = k === "power_sleep_w"
+        ? `HDDが休んでいる間だけの差で、休んでいる時間1,000時間あたり約${fmt(per1000)}円の電気代の差です（1日中休んでいるわけではないので、1年の差はこの使い方しだいです）。`
+        : `この状態のまま1年中動かした場合（いちばん多く見積もった目安）、電気代の差は1年で約${fmt(yen)}円です。実際は、休んでいる時間があるので、これより小さくなります。`;
+      out.push(`${esc(LABELS[k].replace("電力：", ""))}${cond ? `（${esc(cond)}）` : ""}の電力は、${arr.length}機種で${lo.w}W（${esc(modelName(lo.m))}）〜${hi.w}W（${esc(modelName(hi.m))}）。${tail}`);
     }
   }
   return out;
@@ -229,8 +234,10 @@ export function sogakuPageBody(models) {
   <h1>自宅サーバーの5年間の総額：NAS・ミニPC・クラウドを比べる</h1>
   <div class="article-body">
   <p><strong>A：NAS／B：ミニPC＋外付けHDD／C：クラウドだけ</strong>を、機材・電気代・HDDの買いかえまで入れて、同じ年数で比べます。</p>
-  <p class="sg-warn">最初に入っている値段は<strong>例の値段</strong>です。買う日の値段に変えてください。電力は、Aは<a href="/data/">データ表</a>の Synology DS224+ の公式の値（HDD込み）、Bは例の値（ミニPC 6W・外付けHDD 5W）です。</p>
+  <p class="sg-warn">最初に入っている値段は<strong>例の値段</strong>です（3つとも2TBを保存する例）。買う日の値段に変えてください。</p>
   <p class="sg-btns"><button type="button" id="sg-example">例を入れる</button> <button type="button" id="sg-clear">全部消す</button></p>
+
+  <div id="sg-out" aria-live="polite"></div>
 
   <form id="sg" class="sg-form" onsubmit="return false">
   <fieldset><legend>まず入れる所</legend>
@@ -240,7 +247,7 @@ export function sogakuPageBody(models) {
     ${num("a_hdd_price", "A：HDD 1台の値段", "円")}
     ${num("b_body", "B：ミニPCの値段", "円")}
     ${num("b_hdd_price", "B：外付けHDD 1台の値段", "円")}
-    ${num("c_month", "C：クラウドの月の料金", "円/月", "使いたい容量のプランの料金を、サービスの公式の料金表で確かめて入れます。")}
+    ${num("c_month", "C：クラウドの月の料金", "円/月", `使いたい容量のプランの料金を、サービスの公式の料金表で確かめて入れます。例の1,450円/月は、<a href="${CLOUD.url}" target="_blank" rel="noopener">${CLOUD.title}</a>の${CLOUD.plan}の月額（${CLOUD.checked}確認）。`)}
   </fieldset>
   <details class="sg-more"><summary>くわしく（電力・台数・買いかえ・UPS・電気代の単価）</summary>
   <fieldset><legend>共通</legend>
@@ -269,8 +276,6 @@ export function sogakuPageBody(models) {
   </details>
   </form>
 
-  <div id="sg-out" aria-live="polite"></div>
-
   <h2>計算のしかた</h2>
   <ul>
     <li>1年の電気代（円）＝ 消費電力（W）× 1日に動かす時間 × 365 ÷ 1,000 × 電気代の単価（円/kWh）</li>
@@ -283,8 +288,9 @@ export function sogakuPageBody(models) {
 </article>
 <script>
 (function(){
-  var EX={cap:4,years:5,a_body:45000,a_hdd_price:15000,b_body:30000,b_hdd_price:15000,c_month:1300,hours:24,price_kwh:${ELEC.value},a_body_w:"",a_hdd_n:2,a_hdd_w:"",a_hdd_life:"",a_ups:"",a_ups_w:"",b_body_w:6,b_hdd_n:1,b_hdd_w:5,b_hdd_life:""};
+  var EX={cap:2,years:5,a_body:45000,a_hdd_price:12000,b_body:30000,b_hdd_price:12000,c_month:1450,hours:24,price_kwh:${ELEC.value},a_body_w:"",a_hdd_n:2,a_hdd_w:"",a_hdd_life:"",a_ups:"",a_ups_w:"",b_body_w:6,b_hdd_n:1,b_hdd_w:5,b_hdd_life:""};
   var EXSEL={a_body_w:1};
+  var EXMODE={a:false,b:false};
   var $=function(id){return document.getElementById(id);};
   var n=function(id){var e=$(id); if(!e)return null; var v=parseFloat(e.value);return isFinite(v)?v:null;};
   var yen=function(x){return Math.round(x).toLocaleString('ja-JP')+'円';};
@@ -298,11 +304,11 @@ export function sogakuPageBody(models) {
     }
   }
   document.querySelectorAll('#sg select[data-to]').forEach(function(s){s.addEventListener('change',function(){pick(s);calc();});});
-  document.querySelectorAll('#sg input').forEach(function(i){i.addEventListener('input',calc);});
+  document.querySelectorAll('#sg input').forEach(function(i){i.addEventListener('input',function(){ if(/^a_body_w|a_hdd_w$/.test(i.id))EXMODE.a=false; if(/^b_(body|hdd)_w$/.test(i.id))EXMODE.b=false; calc();});});
   function fill(ex){
     Object.keys(EX).forEach(function(k){var e=$(k); if(e) e.value=ex?EX[k]:'';});
     document.querySelectorAll('#sg select[data-to]').forEach(function(s){s.value=''; var k=s.getAttribute('data-to'); if(ex&&(k in EXSEL)&&s.options.length>1+EXSEL[k]){ s.selectedIndex=1+EXSEL[k]; pick(s);} });
-    if(!ex) msg.hidden=true; calc();
+    EXMODE={a:!!ex,b:!!ex}; if(!ex) msg.hidden=true; calc();
   }
   $('sg-example').addEventListener('click',function(){fill(true);});
   $('sg-clear').addEventListener('click',function(){fill(false);});
@@ -336,7 +342,13 @@ export function sogakuPageBody(models) {
     keys.forEach(function(k){ var t='<tr><th scope="row">'+names[k]+'</th>'; for(var yy=1;yy<=Y;yy++) t+='<td>'+yen(r[k].at(yy))+'</td>'; yearsRows+=t+'</tr>'; });
     var bars=keys.map(function(k){return '<div class="sg-bar"><span>'+names[k]+'</span><i style="width:'+(r[k].at(Y)/max*100)+'%"></i><b>'+yen(r[k].at(Y))+'</b></div>';}).join('');
     var warn=keys.filter(function(k){return k!=='C'&&r[k].noPower;}).map(function(k){return names[k];});
-    out.innerHTML='<h2>結果</h2><p class="sg-answer">'+sentence+'</p>'+bars+
+    var safe='';
+    if(r.B&&(n('b_hdd_n')||0)===1&&r.A&&(n('a_hdd_n')||0)>=2){
+      var hp=n('b_hdd_price')||0, hw=n('b_hdd_w')||0, add=hp+hw*H*365/1000*K*Y+((r.B.life&&r.B.life<=Y)?hp:0);
+      safe='<p class="sg-safe"><strong>Bは外付けHDDが1台なので、こわれるとデータが消えます。</strong>Aは2台で、1台こわれても残せる組み方（ミラーリング）ができます。Bに控え用のHDDをもう1台足すと、'+Y+'年で約'+yen(add)+'増えて、Bの総額は約'+yen(r.B.at(Y)+add)+'です。</p>';
+    }
+    var pnote='<p class="sg-note">電力：'+(EXMODE.a?'Aはデータ表のSynology DS224+の動作時（アクセス）の公式の値（HDD込み）。':'')+(EXMODE.b?'Bの6W・5Wは<strong>仮の値</strong>で、公式の出典はありません（ミニPCの公式の値は、データ表にまだそろっていません）。':'')+'電力は「くわしく」で変えられます。</p>';
+    out.innerHTML='<h2>結果</h2><p class="sg-answer">'+sentence+'</p>'+safe+pnote+bars+
       '<div class="table-wrap"><table><thead><tr><th>案</th><th>最初の機材</th><th>電気代など</th><th>買いかえ</th><th>'+Y+'年の総額</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
       '<details class="sg-years"><summary>年ごとの合計を見る</summary><div class="table-wrap"><table><thead><tr><th>案</th>'+yearsHead+'</tr></thead><tbody>'+yearsRows+'</tbody></table></div></details>'+
       (warn.length?'<p class="sg-note">'+warn.join('・')+'は、消費電力が入っていないので、電気代を0円で計算しています（「くわしく」で入れられます）。</p>':'')+

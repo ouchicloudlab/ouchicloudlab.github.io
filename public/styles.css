@@ -357,3 +357,15 @@ a:hover { text-decoration: underline; }
   .dt-toggle { display: block; margin-top: .3em; font-size: .85rem; background: none; border: 0; color: var(--accent-2); padding: .2em 0; cursor: pointer; }
 }
 @media (min-width: 601px) { .dt-toggle { display: none; } }
+
+.dt-cv { display: block; }
+.dt-v { white-space: nowrap; }
+.sg-safe { background: var(--surface); border-left: 3px solid #e0a83a; padding: .5em .8em; font-size: .92em; }
+
+.sd-q { border: 1px solid var(--border); border-radius: 8px; padding: .5em 1em; margin: 0 0 .8em; }
+.sd-q legend { font-weight: 700; padding: 0 .3em; }
+.sd-q label { display: block; padding: .35em 0; }
+.sd-answer { background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: .6em 1em; margin: 0 0 1.2em; }
+.sd-answer h2 { margin: .2em 0 .5em; font-size: 1.15rem; }
+.sd-label { margin: 0; font-size: .8em; color: var(--accent); font-weight: 700; }
+.sd-note { font-size: .9em; color: var(--muted); }

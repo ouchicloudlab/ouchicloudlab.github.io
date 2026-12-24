@@ -1,0 +1,47 @@
+// 診断の答えを、全部の組み合わせ（3^5 = 243通り）で通す。おかしな答えがあれば数を出して止まる。
+// 使い方：node scripts/test-shindan.mjs [--md]
+import { QUESTIONS, ANSWERS, DECIDE, WHY, NEXT } from "./shindan.mjs";
+
+const decide = new Function(`${DECIDE}; return decide;`)();
+const combos = [];
+const rec = (i, a) => {
+  if (i === QUESTIONS.length) { combos.push({ ...a }); return; }
+  for (const [v] of QUESTIONS[i].opts) rec(i + 1, { ...a, [QUESTIONS[i].id]: v });
+};
+rec(0, {});
+
+// 決まり（どれか1つでも破れたら「おかしい」）
+const RULES = [
+  ["答えと理由がある", (a, d) => ANSWERS[d.ans] && d.why.length > 0 && d.why.every((k) => WHY[k]) && NEXT[d.ans]],
+  ["写真・書類で1TBまで→クラウド", (a, d) => !(a.use === "files" && a.cap === "s") || d.ans === "cloud"],
+  ["1日中つけない人にNASを出さない", (a, d) => a.place !== "off" || !["nas2", "nas4"].includes(d.ans)],
+  ["1日中つけない人にミニPCを出すのは「試す」用途だけ", (a, d) => a.place !== "off" || !["minipc", "used"].includes(d.ans) || a.use === "lab"],
+  ["外付けHDDを持つ人に、外付けHDDを2台買わせない", (a, d) => !(a.have === "ext" && d.ans === "ext_buy")],
+  ["予算3万円までにNAS・新品ミニPCを出さない", (a, d) => a.budget !== "low" || !["nas2", "nas4", "minipc"].includes(d.ans)],
+  ["4ベイは予算7万円より多い時だけ", (a, d) => d.ans !== "nas4" || a.budget === "high"],
+  ["動画と試す用途にクラウドを出さない", (a, d) => a.use === "files" || d.ans !== "cloud"],
+  ["外付けHDDを持っていない人に ext_own を出さない", (a, d) => d.ans !== "ext_own" || a.have === "ext"],
+  ["手持ちのPCがない人に pc_reuse を出さない", (a, d) => d.ans !== "pc_reuse" || a.have === "pc"],
+];
+
+let bad = 0;
+const byAns = {};
+const fails = [];
+for (const a of combos) {
+  const d = decide(a);
+  byAns[d.ans] = (byAns[d.ans] || 0) + 1;
+  for (const [name, ok] of RULES) if (!ok(a, d)) { bad++; fails.push([name, a, d.ans]); }
+}
+
+const noBuy = Object.entries(byAns).filter(([k]) => !ANSWERS[k].buy).reduce((s, [, n]) => s + n, 0);
+if (noBuy === 0) { bad++; fails.push(["「買わなくてよい」が1つも出ない", {}, "-"]); }
+const md = process.argv.includes("--md");
+if (md) {
+  const lab = (q, v) => QUESTIONS.find((x) => x.id === q).opts.find((o) => o[0] === v)[1];
+  console.log(`| # | ${QUESTIONS.map((q) => q.q).join(" | ")} | 答え | 理由のキー |`);
+  console.log(`|---|${QUESTIONS.map(() => "---").join("|")}|---|---|`);
+  combos.forEach((a, i) => { const d = decide(a); console.log(`| ${i + 1} | ${QUESTIONS.map((q) => lab(q.id, a[q.id])).join(" | ")} | ${ANSWERS[d.ans].title} | ${d.why.join("・")} |`); });
+}
+console.log(`組み合わせ ${combos.length} 通り／買わなくてよい ${noBuy} 通り／答えの数：${Object.entries(byAns).map(([k, n]) => `${k} ${n}`).join("、")}／決まりを破った数 ${bad}`);
+for (const [name, a, ans] of fails.slice(0, 20)) console.log("NG", name, JSON.stringify(a), ans);
+if (bad) process.exit(1);

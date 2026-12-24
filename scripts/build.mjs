@@ -21,6 +21,7 @@ import {
   quickPicksBox,
 } from "../src/lib/templates.mjs";
 import { loadEquipment, dataPageBody, sogakuPageBody } from "./tool-pages.mjs";
+import { shindanPageBody } from "./shindan.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -496,7 +497,13 @@ function main() {
       title: `自宅サーバーの5年間の総額：NAS・ミニPC・クラウドを比べる | ${site.name}`,
       description: "機材・HDD・UPS・電気代・HDDの買いかえを入れて、NAS／ミニPC＋外付けHDD／クラウドの5年間の総額を比べる計算。式と電気代の単価の出典つき。",
       canonical: absUrl("/sogaku/"),
-      body: sogakuPageBody(equipment, { value: 31, title: "全国家庭電気製品公正取引協議会", url: "https://www.eftc.or.jp/qa/", note: "令和4年7月22日改定、税込", checked: "2026-12-24" }),
+      body: sogakuPageBody(equipment),
+    }));
+    writePage("shindan", layout({
+      title: `自宅サーバー、どれを買う？ 買わなくてよい場合も出す診断 | ${site.name}`,
+      description: "用途・容量・予算・置き場所・持っている物の5つの質問から、クラウドで足りる・外付けHDDで足りるも含めて、向いている形と理由を出す診断。データ表と5年間の総額につながる。",
+      canonical: absUrl("/shindan/"),
+      body: shindanPageBody(),
     }));
   }
   buildSitemap(articles, pages);
