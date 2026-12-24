@@ -204,10 +204,10 @@ function checkArticleQuality(article) {
     .join("");
   const chars = (prose + productText).replace(/\s/g, "").length;
 
-  if (chars < 4500) {
-    buildProblems++;
+  // 2026-12-24：字数を合わせるための加筆はしない方針に変えたので、止めずに知らせるだけにする。
+  if (chars < 2000) {
     console.warn(
-      `⚠️  ${article.slug}: 本文が ${chars} 字しかありません（図版・コード除く。最低4,500字）。加筆してください。`
+      `ℹ️  ${article.slug}: 本文が ${chars} 字です（図版・コード除く）。答えと根拠が足りているか確かめてください。`
     );
   }
   if (!md.includes("<figure") && !article.chart) {
