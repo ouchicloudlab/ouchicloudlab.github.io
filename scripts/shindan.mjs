@@ -2,7 +2,8 @@
 //  「どれを買うか」の診断（/shindan/）
 //  決め方は DECIDE（1つの関数）だけ。ページとテスト（scripts/test-shindan.mjs）が同じ物を使う。
 // =============================================================
-import { CLOUD } from "./tool-pages.mjs";
+import { CLOUD, PRICE } from "./tool-pages.mjs";
+export { PRICE };
 
 export const QUESTIONS = [
   { id: "use", q: "何に使いますか？", opts: [["files", "写真や書類を保存して、家族と共有したい"], ["video", "録画や動画を、家のテレビやスマホで見たい"], ["lab", "仮想マシンやいろいろなソフトを試したい"]] },
@@ -76,7 +77,6 @@ function decide0(a){
 }`;
 
 // 最初の費用。値は /articles/jitaku-server-nyumon/ の「最初にかかるお金」と同じ（1か所の表。記事の値を変えたら、ここも変える）
-export const PRICE = { checked: "2026年11月28日", ext: 33000, nas2body: 33000, hdd4: 29990, minipc: 53900, usedMin: 9000, usedMax: 18000, cloud: CLOUD.value };
 export const CAP = { low: 30000, mid: 70000, high: null };
 export const BUDGET_LABEL = { low: "3万円まで", mid: "3万〜7万円", high: "7万円より多く" };
 

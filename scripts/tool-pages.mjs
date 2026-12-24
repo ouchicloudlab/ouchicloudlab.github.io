@@ -11,6 +11,10 @@ const esc = (s = "") =>
 const fmt = (x) => Math.round(x).toLocaleString("ja-JP");
 
 export const CLOUD = { title: "Google One の公式のプランと料金", url: "https://one.google.com/about/plans?hl=ja", plan: "2TB のプラン（Google AI Plus、月単位）", value: 1450, checked: "2026-12-24" };
+// 最初の費用の値段（/articles/jitaku-server-nyumon/ と /articles/used-business-mini-pc-home-server-guide/ の値と同じ。診断と総額の例が、この1か所を使う）
+export const PRICE = { checked: "2026年11月28日", ext: 33000, nas2body: 33000, hdd4: 29990, minipc: 53900, usedMin: 9000, usedMax: 18000, prodesk: 9000, minipcW: 10, cloud: 1450 };
+// 外付けHDD（HD-LE4U3-BB）の電力。メーカーの製品ページの「エネルギー消費効率」（省エネ法の測定方法の消費電力÷記憶容量）×4,000GB と、最大消費電力
+export const EXT_HDD = { name: "バッファロー HD-LE4U3-BB（4TB）", url: "https://www.buffalo.jp/product/detail/hd-le4u3-bb.html", eco: 0.00113, gb: 4000, max: 18, checked: "2026-12-25" };
 export const ELEC = { value: 31, title: "全国家庭電気製品公正取引協議会", url: "https://www.eftc.or.jp/qa/", note: "令和4年7月22日改定、税込", checked: "2026-12-24" };
 
 export const CATEGORIES = {
@@ -258,11 +262,46 @@ function powerOptions(models, cats, keys = ["power_sleep_w", "power_idle_w", "po
       if (!v || v.status !== "ok") continue;
       let w = typeof v.value === "number" ? v.value : null, part = "";
       if (w === null && typeof v.value === "string") { const mm = v.value.match(/通常\s*([\d.]+)/); if (mm) { w = +mm[1]; part = "通常"; } }
+      if (w === null && typeof v.value === "string") {
+        // 「4（Celeron）／5（Core i3・i5）」のように、CPUごとに値がある物は、1つずつ選べるようにする
+        const pairs = [...v.value.matchAll(/([\d.]+)（([^）]+)）/g)];
+        for (const p of pairs) out.push({ label: `${modelName(m)}：${(LABELS[k] || k).replace("電力：", "")}${v.condition ? `（${v.condition}）` : ""} ${p[2]} ${+p[1]}W`, w: +p[1], drives: !!v.includes_drives });
+        continue;
+      }
       if (w === null) continue;
       out.push({ label: `${modelName(m)}：${k.startsWith("ups_") ? "本体の消費" : (LABELS[k] || k).replace("電力：", "")}${v.condition ? `（${v.condition}）` : ""} ${part}${w}W`, w, drives: !!v.includes_drives });
     }
   }
   return out;
+}
+
+// 総額の例（固定の表。JavaScript が動かなくても読める）。値は PRICE・EXT_HDD・データ表から計算する
+function sogakuExamples(models) {
+  const P = PRICE, K = ELEC.value, Y = 5, perW = 24 * 365 / 1000 * K * Y;
+  const get = (id, key) => { const v = ((models.find((m) => m.id === id) || {}).values || {})[key]; return v && v.status === "ok" ? v.value : null; };
+  const pick = (s, re) => { const m = String(s ?? "").match(re); return m ? +m[1] : null; };
+  const dsS = get("synology-ds223j", "power_sleep_w") ?? 4, dsA = get("synology-ds223j", "power_access_w") ?? 16.31;
+  const pdT = pick(get("hp-prodesk-400-g5-dm", "power_typical_w"), /([\d.]+)（Core/) ?? 5, pdM = get("hp-prodesk-400-g5-dm", "power_max_w") ?? 30;
+  const extW = Math.round(EXT_HDD.eco * EXT_HDD.gb * 100) / 100, extM = EXT_HDD.max;
+  const y = (n) => Math.round(n).toLocaleString("ja-JP") + "円";
+  const w = (n) => `${Math.round(n * 100) / 100}W`;
+  const rows = [
+    { k: "A：2ベイのNAS", buy: `DS223j ${y(P.nas2body)}＋WD Red Plus 4TB×2 ${y(P.hdd4 * 2)}＋控えの外付けHDD ${y(P.ext)}`, first: P.nas2body + P.hdd4 * 2 + P.ext, lo: dsS, hi: dsA, pw: `${w(dsS)}（HDD休止）〜${w(dsA)}（アクセス）。DS223j の公式の値で、HDDを入れた状態` },
+    { k: "B：新品のミニPC＋外付けHDD", buy: `MINI-S13 Pro ${y(P.minipc)}＋外付けHDD 4TB ${y(P.ext)}（データ用）＋${y(P.ext)}（控え）`, first: P.minipc + P.ext * 2, lo: P.minipcW + extW, hi: P.minipcW + extM, pw: `ミニPC ${w(P.minipcW)}（<strong>仮の値</strong>。公式の値がないため）＋外付けHDD ${w(extW)}〜${w(extM)}（最大）` },
+    { k: "B：中古のミニPC＋外付けHDD", buy: `ProDesk 400 G5 DM（中古）約${y(P.prodesk)}＋外付けHDD 4TB ${y(P.ext)}×2（データ用と控え）`, first: P.prodesk + P.ext * 2, lo: pdT + extW, hi: pdM + extM, pw: `ミニPC ${w(pdT)}（通常・Core i3／i5）〜${w(pdM)}（最大）。HPの仕様表の最小構成・本体のみの値＋外付けHDD ${w(extW)}〜${w(extM)}（最大）` },
+  ];
+  const all = [...rows.map((r) => ({ k: r.k, v: r.first + r.lo * perW })), { k: "C", v: P.cloud * 12 * Y }].sort((a, b) => a.v - b.v);
+  const tr = rows.map((r) => `<tr><th scope="row">${r.k}</th><td>${r.buy}</td><td>${y(r.first)}</td><td>${r.pw}</td><td>${y(r.first + r.lo * perW)}〜${y(r.first + r.hi * perW)}</td></tr>`).join("");
+  return `
+  <h2 id="rei">例：2TBを保存して5年使うと</h2>
+  <p>下の表は、例の値段と電力で計算した結果です。値段は${esc(P.checked)}時点の目安で、<a href="/articles/jitaku-server-nyumon/">自宅サーバー入門</a>と<a href="/articles/used-business-mini-pc-home-server-guide/">中古の法人向けミニPC</a>の記事と同じ値です。どの案も、こわれた時のための<strong>控えのHDDを1台</strong>入れています。電気代は1日24時間・${K}円/kWh。電力は、少ない側と多い側の幅で出しています。</p>
+  <div class="table-wrap"><table><thead><tr><th>案</th><th>買う物</th><th>最初の費用</th><th>電力</th><th>5年の総額</th></tr></thead><tbody>${tr}
+  <tr><th scope="row">C：クラウドだけ</th><td>${esc(CLOUD.plan)}</td><td>0円</td><td>—</td><td>${y(P.cloud * 12 * Y)}（月${y(P.cloud)}×60か月）</td></tr></tbody></table></div>
+  <ul>
+    <li>外付けHDDの電力は、<a href="${EXT_HDD.url}" target="_blank" rel="noopener">${esc(EXT_HDD.name)}の製品ページ</a>の「エネルギー消費効率」${EXT_HDD.eco}（省エネ法の測定方法の消費電力を、記憶容量で割った値）に4,000GBをかけた約${w(extW)}と、最大消費電力${w(extM)}です（${esc(EXT_HDD.checked)}確認）。控えのHDDは、控えを取る時だけつなぐ前提で、電気代に入れていません。</li>
+    <li>Bの多い側は、最大消費電力で24時間動かした計算なので、多めの見積もりです。自分の機材の値の出し方は<a href="#denkidai">電気代の出し方</a>を見てください。</li>
+    <li>この例の少ない側の5年の総額は、安い順に${all.map((r) => `${r.k.split("：")[0] === "C" ? "C：クラウドだけ" : r.k}（${y(r.v)}）`).join("、")}です。NASは最初の費用が高いぶん、1日中つけておく共有と、HDD 2台で1台こわれても残せる組み方ができます。</li>
+  </ul>`;
 }
 
 export function sogakuPageBody(models) {
@@ -279,8 +318,8 @@ export function sogakuPageBody(models) {
   <h1>自宅サーバーの5年間の総額：NAS・ミニPC・クラウドを比べる</h1>
   <div class="article-body">
   <p><strong>A：NAS／B：ミニPC＋外付けHDD／C：クラウドだけ</strong>を、機材・電気代・HDDの買いかえまで入れて、同じ年数で比べます。</p>
-  <p class="sg-warn">最初に入っている値段は<strong>例の値段</strong>です（3つとも2TBを保存する例）。買う日の値段に変えてください。</p>
-  <p class="sg-btns"><button type="button" id="sg-example">例を入れる</button> <button type="button" id="sg-clear">全部消す</button></p>
+  <p class="sg-warn">最初に入っている値段は<strong>例の値段</strong>です（${esc(PRICE.checked)}時点の目安。3つとも2TBを保存する例で、AとBには控えのHDDを1台ずつ入れています）。買う日の値段に変えてください。</p>
+  <p class="sg-btns"><button type="button" id="sg-example">例を入れる（電力は少ない側）</button> <button type="button" id="sg-example-hi">例を入れる（電力は多い側）</button> <button type="button" id="sg-clear">全部消す</button></p>
 
   <div id="sg-out" aria-live="polite"></div>
 
@@ -291,7 +330,9 @@ export function sogakuPageBody(models) {
     ${num("a_body", "A：NAS本体の値段", "円")}
     ${num("a_hdd_price", "A：HDD 1台の値段", "円")}
     ${num("b_body", "B：ミニPCの値段", "円")}
+    ${num("a_bk", "A：控えの外付けHDDの値段（使わなければ空欄）", "円", "控えを取る時だけつなぐので、電気代には入れません。")}
     ${num("b_hdd_price", "B：外付けHDD 1台の値段", "円")}
+    ${num("b_bk", "B：控えの外付けHDDの値段（使わなければ空欄）", "円")}
     ${num("c_month", "C：クラウドの月の料金", "円/月", `使いたい容量のプランの料金を、サービスの公式の料金表で確かめて入れます。例の1,450円/月は、<a href="${CLOUD.url}" target="_blank" rel="noopener">${CLOUD.title}</a>の${CLOUD.plan}の月額（${CLOUD.checked}確認）。`)}
   </fieldset>
   <details class="sg-more"><summary>くわしく（電力・台数・買いかえ・UPS・電気代の単価）</summary>
@@ -321,10 +362,13 @@ export function sogakuPageBody(models) {
   </details>
   </form>
 
+${sogakuExamples(models)}
+
   <h2>計算のしかた</h2>
   <ul>
     <li>1年の電気代（円）＝ 消費電力（W）× 1日に動かす時間 × 365 ÷ 1,000 × 電気代の単価（円/kWh）</li>
     <li>A の消費電力 ＝ NAS本体 ＋ HDD 1台の電力 × 台数 ＋ UPS本体の消費。B ＝ ミニPC ＋ 外付けHDD 1台の電力 × 台数</li>
+    <li>最初の機材の値段 ＝ 本体 ＋ HDDの値段 × 台数 ＋ 控えの外付けHDD（＋ AのUPS）</li>
     <li>◯年目までの合計 ＝ 最初の機材の値段 ＋ 1年の電気代 × ◯ ＋ 買いかえの費用（買いかえる年をすぎていれば、HDDの値段 × 台数）。C ＝ 月の料金 × 12 × ◯</li>
     <li>消費電力は一定として計算します。実際は、HDDが休む時間などで上下します。値段・電気代の単価・料金は、入れた値をそのまま使います。</li>
   </ul>
@@ -335,7 +379,7 @@ export function sogakuPageBody(models) {
   <ul>
     <li><a href="/data/">機材のデータ表</a>の電力は、メーカーが測った条件（HDD休止・アイドル・動作時など）ごとに分かれています。1年の電気代は、<strong>休止の値で出した額と、動作時の値で出した額の間</strong>に入ります（どこに入るかは、HDDが休んでいる時間の長さしだいです）。例：Synology DS223j は公式の値がHDD休止時4W・アクセス時16.31Wなので、1年で約${fmt(4 * 8.76 * ELEC.value)}円〜約${fmt(16.31 * 8.76 * ELEC.value)}円です。</li>
     <li>NASの値は、HDDを入れた状態で測った値です（データ表の「NAS」の注）。HDDの電力を別に足すと二重に数えます。上の計算で、データ表からNASを選ぶとHDDの電力を0にしているのはこのためです。</li>
-    <li>ミニPCは、アイドルの電力を公式に出していない機種が多くあります。値がない時は、例の6Wのような<strong>仮の値</strong>で計算し、仮の値だと分かるようにしておきます。</li>
+    <li>ミニPCは、アイドルの電力を公式に出していない機種が多くあります。値がない時は、例の${PRICE.minipcW}Wのような<strong>仮の値</strong>で計算し、仮の値だと分かるようにしておきます。</li>
     <li>UPSを使うなら、つないだ機器とは別に、UPS本体の消費（データ表の「本体の消費（無負荷）」）を足します。</li>
   </ul>
   <h3>2. 単価は、自分の契約の値に変える</h3>
@@ -355,8 +399,9 @@ export function sogakuPageBody(models) {
 </article>
 <script>
 (function(){
-  var EX={cap:2,years:5,a_body:45000,a_hdd_price:12000,b_body:30000,b_hdd_price:12000,c_month:1450,hours:24,price_kwh:${ELEC.value},a_body_w:"",a_hdd_n:2,a_hdd_w:"",a_hdd_life:"",a_ups:"",a_ups_w:"",b_body_w:6,b_hdd_n:1,b_hdd_w:5,b_hdd_life:""};
-  var EXSEL={a_body_w:1};
+  var EXT_W=${Math.round(EXT_HDD.eco * EXT_HDD.gb * 100) / 100}, EXT_MAX=${EXT_HDD.max};
+  var EX={cap:2,years:5,a_body:${PRICE.nas2body},a_hdd_price:${PRICE.hdd4},a_bk:${PRICE.ext},b_body:${PRICE.minipc},b_hdd_price:${PRICE.ext},b_bk:${PRICE.ext},c_month:${PRICE.cloud},hours:24,price_kwh:${ELEC.value},a_body_w:"",a_hdd_n:2,a_hdd_w:"",a_hdd_life:"",a_ups:"",a_ups_w:"",b_body_w:${PRICE.minipcW},b_hdd_n:1,b_hdd_w:EXT_W,b_hdd_life:""};
+  var EXSEL={a_body_w:"Synology DS223j：HDD休止"}, EXSEL_HI={a_body_w:"Synology DS223j：動作時"};
   var SRC={};  // 電力の出どころ：'ex'＝例の仮の値、'list:名前'＝データ表から選んだ、'input'＝入力、'drives'＝NASの値にHDDが含まれる
   var DRIVES=false;
   var $=function(id){return document.getElementById(id);};
@@ -378,19 +423,22 @@ export function sogakuPageBody(models) {
   }
   document.querySelectorAll('#sg select[data-to]').forEach(function(s){s.addEventListener('change',function(){pick(s);calc();});});
   document.querySelectorAll('#sg input').forEach(function(i){i.addEventListener('input',function(){ if(/^(a_body_w|a_hdd_w|b_body_w|b_hdd_w)$/.test(i.id)) SRC[i.id]='input'; if(i.id==='a_body_w') setDrives(false); calc();});});
-  function fill(ex){
+  function fill(ex,hi){
     Object.keys(EX).forEach(function(k){var e=$(k); if(e) e.value=ex?EX[k]:'';});
-    SRC=ex?{b_body_w:'ex',b_hdd_w:'ex'}:{}; setDrives(false);
-    document.querySelectorAll('#sg select[data-to]').forEach(function(s){s.value=''; var k=s.getAttribute('data-to'); if(ex&&(k in EXSEL)&&s.options.length>1+EXSEL[k]){ s.selectedIndex=1+EXSEL[k]; pick(s);} });
+    if(ex&&hi) $('b_hdd_w').value=EXT_MAX;
+    SRC=ex?{b_body_w:'ex',b_hdd_w:(hi?'extmax':'ext')}:{}; setDrives(false);
+    var SEL=hi?EXSEL_HI:EXSEL;
+    document.querySelectorAll('#sg select[data-to]').forEach(function(s){s.value=''; var k=s.getAttribute('data-to'); if(ex&&(k in SEL)){ for(var i=1;i<s.options.length;i++){ if(s.options[i].text.indexOf(SEL[k])===0){ s.selectedIndex=i; pick(s); break; } } } });
     calc();
   }
   $('sg-example').addEventListener('click',function(){fill(true);});
+  $('sg-example-hi').addEventListener('click',function(){fill(true,true);});
   $('sg-clear').addEventListener('click',function(){fill(false);});
   function plan(p,H,K){
     var body=n(p+'_body'), hn=n(p+'_hdd_n')||0, hp=n(p+'_hdd_price'), bw=n(p+'_body_w')||0, hw=n(p+'_hdd_w')||0, life=n(p+'_hdd_life');
-    var ups=p==='a'?(n('a_ups')||0):0, upsw=p==='a'?(n('a_ups_w')||0):0;
+    var ups=p==='a'?(n('a_ups')||0):0, upsw=p==='a'?(n('a_ups_w')||0):0, bk=n(p+'_bk')||0;
     if(body===null||(hn>0&&hp===null))return null;
-    var w=bw+hw*hn+upsw, kwh=w*H*365/1000, yr=kwh*K, first=body+(hp||0)*hn+ups, repl=(hp||0)*hn;
+    var w=bw+hw*hn+upsw, kwh=w*H*365/1000, yr=kwh*K, first=body+(hp||0)*hn+ups+bk, repl=(hp||0)*hn;
     return {w:w,kwh:kwh,yr:yr,first:first,life:life,repl:repl,noPower:(bw===0&&hw===0),
       at:function(y){return first+yr*y+((life&&life>=1&&life<=y)?repl:0);}};
   }
@@ -417,11 +465,11 @@ export function sogakuPageBody(models) {
     var bars=keys.map(function(k){return '<div class="sg-bar"><span>'+names[k]+'</span><i style="width:'+(r[k].at(Y)/max*100)+'%"></i><b>'+yen(r[k].at(Y))+'</b></div>';}).join('');
     var warn=keys.filter(function(k){return k!=='C'&&r[k].noPower;}).map(function(k){return names[k];});
     var safe='';
-    if(r.B&&(n('b_hdd_n')||0)===1&&r.A&&(n('a_hdd_n')||0)>=2){
+    if(r.B&&(n('b_hdd_n')||0)===1&&!(n('b_bk')>0)&&r.A&&(n('a_hdd_n')||0)>=2){
       var hp=n('b_hdd_price')||0, hw=n('b_hdd_w')||0, add=hp+hw*H*365/1000*K*Y+((r.B.life&&r.B.life<=Y)?hp:0);
       safe='<p class="sg-safe"><strong>Bは外付けHDDが1台なので、こわれるとデータが消えます。</strong>Aは2台で、1台こわれても残せる組み方（ミラーリング）ができます。Bに控え用のHDDをもう1台足すと、'+Y+'年で約'+yen(add)+'増えて、Bの総額は約'+yen(r.B.at(Y)+add)+'です。</p>';
     }
-    var say=function(id,who){var x=SRC[id]||''; if(x.indexOf('list:')===0) return who+'は、データ表の「'+x.slice(5)+'」（公式の値）。'; if(x==='ex') return who+'の'+$(id).value+'Wは<strong>仮の値</strong>（公式の出典はありません）。'; if(x==='drives') return who+'は、NASの値に含まれるので0W。'; if(x==='input') return who+'は、入力した値。'; return '';};
+    var say=function(id,who){var x=SRC[id]||''; if(x.indexOf('list:')===0) return who+'は、データ表の「'+x.slice(5)+'」（公式の値）。'; if(x==='ex') return who+'の'+$(id).value+'Wは<strong>仮の値</strong>（公式の出典はありません）。'; if(x==='drives') return who+'は、NASの値に含まれるので0W。'; if(x==='ext') return who+'の'+$(id).value+'Wは、${esc(EXT_HDD.name)}の製品ページのエネルギー消費効率から出した値（控えのHDDは、つなぐ時だけなので入れていません）。'; if(x==='extmax') return who+'の'+$(id).value+'Wは、${esc(EXT_HDD.name)}の製品ページの最大消費電力（多めの見積もり）。'; if(x==='input') return who+'は、入力した値。'; return '';};
     var dbl=(DRIVES&&(n('a_hdd_w')||0)>0)?'<strong>NASの値はHDD込みなので、HDDの電力を足すと二重になります。</strong>':'';
     var pnote='<p class="sg-note">電力：'+dbl+say('a_body_w','Aの本体')+say('a_hdd_w','AのHDD')+say('b_body_w','BのミニPC')+(SRC.b_body_w==='ex'?'（ミニPCは、アイドルの公式の値を出していない機種が多いため）':'')+say('b_hdd_w','Bの外付けHDD')+'電力は「くわしく」で変えられます。UPSはAにだけ足しています（Bにも付けるなら、同じ額が足されます）。HDDの買いかえは1回だけ数えます。</p>';
     out.innerHTML='<h2>結果</h2><p class="sg-answer">'+sentence+'</p>'+safe+pnote+bars+
