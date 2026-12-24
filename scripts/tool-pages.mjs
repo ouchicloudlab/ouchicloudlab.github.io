@@ -18,18 +18,20 @@ export const EXT_HDD = { name: "バッファロー HD-LE4U3-BB（4TB）", url: "
 export const ELEC = { value: 31, title: "全国家庭電気製品公正取引協議会", url: "https://www.eftc.or.jp/qa/", note: "令和4年7月22日改定、税込", checked: "2026-12-24" };
 
 export const CATEGORIES = {
-  nas: { label: "NAS", cols: ["bays", "cpu", "ram_std_gb", "ram_max_gb", "lan", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "size_mm", "weight_kg", "warranty"], main: ["bays", "power_sleep_w", "power_access_w", "warranty"] },
+  nas: { label: "NAS", cols: ["bays", "cpu", "ram_std_gb", "ram_max_gb", "lan", "power_sleep_w", "power_idle_w", "power_access_w", "power_max_w", "noise_db", "size_mm", "weight_kg", "warranty"], main: ["bays", "power_sleep_w", "power_access_w", "warranty"] },
   hdd: { label: "HDD", cols: ["capacity_tb", "rpm", "cache_mb", "transfer_mbs", "workload_tb_yr", "mtbf_h", "power_sleep_w", "power_idle_w", "power_access_w", "noise_db", "warranty"], main: ["capacity_tb", "power_idle_w", "power_access_w", "warranty"] },
+  // 外付けHDD（USB接続・ACアダプター式）は、内蔵HDDと公表される項目が違う（消費電力は最大だけ、大きさ・重さがある）ので分ける
+  exthdd: { label: "外付けHDD", cols: ["capacity_tb", "power_max_w", "size_mm", "weight_kg", "warranty"], main: ["capacity_tb", "power_max_w", "warranty"] },
   ups: { label: "UPS", cols: ["va", "w", "waveform", "runtime", "ups_self_w", "ups_self_fullload_w", "battery_replace", "size_mm", "weight_kg", "warranty"], main: ["w", "waveform", "ups_self_w", "battery_replace"] },
   switch: { label: "スイッチ", cols: ["ports", "poe_budget_w", "fan", "power_sleep_w", "power_idle_w", "power_max_w", "size_mm", "weight_kg", "warranty"], main: ["ports", "poe_budget_w", "fan", "power_max_w"] },
-  minipc: { label: "ミニPC", cols: ["cpu", "ram_max_gb", "m2_slots", "lan", "power_off_w", "power_idle_w", "power_typical_w", "power_access_w", "power_max_w", "size_mm", "weight_kg", "noise_db", "warranty"], main: ["cpu", "ram_max_gb", "lan", "power_typical_w"] },
+  minipc: { label: "ミニPC", cols: ["cpu", "ram_max_gb", "m2_slots", "lan", "power_off_w", "power_idle_w", "power_typical_w", "power_access_w", "power_max_w", "size_mm", "weight_kg", "noise_db", "warranty"], main: ["cpu", "ram_max_gb", "lan", "power_idle_w", "power_typical_w"] },
 };
 
 export const LABELS = {
   cpu: "CPU", ram_std_gb: "メモリ（標準）", ram_max_gb: "メモリ（上限）", m2_slots: "M.2の数", lan: "LAN", bays: "ベイ数",
   power_sleep_w: "電力：HDD休止・スタンバイ", power_idle_w: "電力：アイドル", power_access_w: "電力：動作時",
   power_max_w: "電力：最大", ups_self_w: "本体の消費（無負荷）", ups_self_fullload_w: "本体の消費（定格・全負荷）",
-  power_off_w: "電力：電源オフ", power_typical_w: "電力：通常（メーカーの区分・最小構成）", size_mm: "大きさ（幅×奥行×高さ）", weight_kg: "重さ",
+  power_off_w: "電力：電源オフ", power_typical_w: "電力：通常（メーカーの区分）", size_mm: "大きさ（幅×奥行×高さ）", weight_kg: "重さ",
   noise_db: "騒音", warranty: "保証", capacity_tb: "容量", rpm: "回転数", cache_mb: "キャッシュ", transfer_mbs: "転送速度", workload_tb_yr: "年間ワークロード",
   mtbf_h: "MTBF", va: "出力（VA）", w: "出力（W）", waveform: "出力の波形", runtime: "給電できる時間（公式の目安）",
   battery_replace: "電池の交換", ports: "口の数と速さ", poe_budget_w: "PoEの給電の合計", fan: "ファン",
@@ -108,7 +110,8 @@ const EXTRA_FINDINGS = {
   hdd: "HDDのアイドル時の電力は、メーカーごとに測る条件の書き方が違うため、同じ条件で並べられる組がありません。台数をかけて電気代の目安を出すときは、条件を見てから使ってください。",
   ups: "UPS本体の消費は、つないだ機器とは別に、UPSそのものが使う電力です。1年中つけておくので、電気代に足して考えます（無負荷で10Wなら、1年で約2,716円）。",
   switch: "PoEの給電の合計は、PoEでつなぐ機器（カメラ・アクセスポイントなど）の電力の合計がこの値を超えると、全部には給電できない目安です。",
-  minipc: "ミニPCは、アイドルの電力を公式に出している機種が少なく、HPは「通常（最小構成）」の値、Lenovo・ASUSは公表していません。条件のちがう値どうしは比べないでください。中古で流通する機種は、新品の保証が当てはまりません。",
+  exthdd: '外付けHDDの消費電力は、メーカーが最大の値だけを出しています。1年中つないでおく時の電気代を最大の値で出すと、多めの見積もりになります。<a href="/sogaku/#rei">5年間の総額の例</a>では、注にある省エネ法のエネルギー消費効率から出した値を少ない側、最大の値を多い側に使っています。',
+  minipc: "ミニPCは、待機中（アイドル）の電力を公式に出している機種が一部だけです。HPは「通常」の値で、アイドルとは書いていません（どの構成の値かは、各機種の注に書いています）。Lenovo・ASUSは公表していません。条件のちがう値どうしは比べないでください。中古で流通する機種は、新品の保証が当てはまりません。",
 };
 
 // 寝室・居間に置くときに、騒音の列で何を見るか（2026-12-24。寝室の静音化の記事の転送先。src/data/redirects.json）
@@ -208,7 +211,7 @@ ${rows}
   <nav class="breadcrumb"><a href="/">ホーム</a> › <span>機材のデータ表</span></nav>
   <h1>自宅サーバーの機材のデータ表（公式の値だけ）</h1>
   <div class="article-body">
-  <p>NAS・HDD・UPS・スイッチ・ミニPCの仕様を、<strong>メーカーの公式ページと公式の仕様書の値だけ</strong>で並べました。値ごとに「出典」のリンクと確認日があります。価格は日によって変わるため、入れていません。</p>
+  <p>NAS・HDD・外付けHDD・UPS・スイッチ・ミニPCの仕様を、<strong>メーカーの公式ページと公式の仕様書の値だけ</strong>で並べました。値ごとに「出典」のリンクと確認日があります。価格は日によって変わるため、入れていません。</p>
   <ul>
     <li><strong>公表なし</strong>：メーカーの公式の資料に、その項目が書かれていない。<strong>未確認</strong>：当サイトがまだ公式の資料で確かめていない。</li>
     <li>消費電力は、メーカーによって測る条件（HDD休止・アイドル・動作時など）が違うので、条件ごとに別の列にしています。並べかえ（⇅）は、条件の文が同じ値どうしをまとめて、その中で並べます。</li>
@@ -254,7 +257,7 @@ ${rows}
 }
 
 // ---------------- 5年間の総額 ----------------
-function powerOptions(models, cats, keys = ["power_sleep_w", "power_idle_w", "power_access_w"]) {
+export function powerOptions(models, cats, keys = ["power_sleep_w", "power_idle_w", "power_access_w"]) {
   const out = [];
   for (const m of models.filter((x) => cats.includes(x.category))) {
     for (const k of keys) {

@@ -358,7 +358,7 @@
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "アイドルと書いた値はない。「通常」の値は power_access_w"
+    "note": "アイドルと書いた値はない。HPの「通常」の値は、「電力：通常」の列にある"
    },
    "power_max_w": {
     "value": 30,
@@ -459,7 +459,7 @@
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "アイドルと書いた値はない。「通常」の値は power_access_w"
+    "note": "アイドルと書いた値はない。HPの「通常」の値は、「電力：通常」の列にある"
    },
    "power_max_w": {
     "value": "43（i3）／42（i5）／44（i7）",
@@ -559,7 +559,7 @@
     "status": "not_published",
     "source": "S1",
     "checked": "2026-12-24",
-    "note": "アイドルと書いた値はない。「通常」の値は power_access_w"
+    "note": "アイドルと書いた値はない。HPの「通常」の値は、「電力：通常」の列にある"
    },
    "power_max_w": {
     "value": "43（i3）／44（i5・i7）",

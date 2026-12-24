@@ -75,11 +75,11 @@ products:
 
 ## 要るメモリで上限を決め、LANの口数で絞り、電気代はHDDとUPSから見る
 
-- **Proxmox VE の上で TrueNAS や Immich も動かす（16GB以上要る）** → メモリの上限が32GB以上の機種。データ表では、UM870 Slim・NUC 14 Pro（96GB）、Pro Mini 400 G9・Elite Mini 800 G9・ProDesk 400 G5（64GB）、ThinkCentre M720q・M920q・EliteDesk 800 G4（32GB）です。要るメモリの出し方は[下の節](#memory-ssd)にあります
+- **Proxmox VE の上で TrueNAS や Immich も動かす（16GB以上要る）** → メモリの上限が32GB以上の機種。データ表では、UM870 Slim・NUC 14 Pro（96GB）、Pro Mini 400 G9・Elite Mini 800 G9・ProDesk 400 G5・ProDesk 4 Mini G1i・EliteDesk 8 Mini G1i（64GB）、ThinkCentre M720q・M920q・EliteDesk 800 G4（32GB）です。Mac mini（M6、32GB）は Proxmox VE を入れられないので、この使い方からは外しています。要るメモリの出し方は[下の節](#memory-ssd)にあります
 - **Pi-hole などの軽い物だけ** → 上限16GBの機種（Intel N150 の NUC 14 Essential など）でも足ります
 - **有線LANを2口使いたい（NAS用と外向けを分ける）** → データ表で2口なのは Beelink EQR7（2.5GbE×2）だけです。ほかは1口です。EQR7 はメモリが最大24GBで、あとから増やせないので、最初から足りる容量の版を選びます。1GbEの版があるとする第三者の資料もあるので、販売ページで確かめてください
-- **システムとデータを別のSSDに分けたい** → SSD用のM.2が2つある機種（EQR7・UM870 Slim・NUC 14 Essential・NUC 14 Pro・EliteDesk 800 G4・Elite Mini 800 G9）
-- **電気代を抑えたい** → ミニPCの本体の差より、HDDの台数とUPSのほうが大きく効きます（[電気代の内わけ](#denkidai)）。本体の公式の値があるのは、HPの3機種（「通常」4〜8W）だけです
+- **システムとデータを別のSSDに分けたい** → SSD用のM.2が2つある機種（EQR7・UM870 Slim・NUC 14 Essential・NUC 14 Pro・EliteDesk 800 G4・Elite Mini 800 G9・ProDesk 4 Mini G1i・EliteDesk 8 Mini G1i）
+- **電気代を抑えたい** → ミニPCの本体の差より、HDDの台数とUPSのほうが大きく効きます（[電気代の内わけ](#denkidai)）。本体の公式の値があるのは、HPの5機種（「通常」4〜8W）と Mac mini（M6）（待機中4W）だけです
 
 なお2026年は、メモリとストレージの値上がりでミニPCの価格が大きく動いています。この記事の商品カードの価格は**2026年11月28日にAmazon.co.jpで確認した実売価格**です。判断が変わるほど動くことがあるので、購入前にリンク先で必ず現在の価格を確認してください。
 
@@ -101,6 +101,9 @@ products:
 | ASUS NUC 14 Pro | 96GB（48GB×2） | 2 | 2.5GbE×1 |
 | Beelink EQR7 | 24GB（基板に直付けで増やせない。16GB・24GBの構成） | 2 | 2.5GbE×2 |
 | MINISFORUM UM870 Slim | 96GB（SO-DIMM×2） | 2 | データ表に値なし（カードの記載は2.5GbE×1） |
+| HP ProDesk 4 Mini G1i | 64GB | 2 | 1GbE×1 |
+| HP EliteDesk 8 Mini G1i | 64GB | 2 | 1GbE×1（2.5GbEを追加できる） |
+| Apple Mac mini（M6） | 32GB | なし（SSDは作り付け） | 2.5GbE×1（購入時に10GbEへ変更可） |
 | Raspberry Pi 5 | 16GB（1〜16GBの版を選ぶ） | 0（別売のHATが要る） | 1GbE×1 |
 
 Intel N150 は、Intelの[公式の仕様](https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html)（英語）で、使えるメモリが最大16GB・メモリのチャネルが1つです。前の世代の [N100](https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html) も同じです（2026年12月24日確認）。N150・N100 の機種は、どの版を買っても16GBより増やせません（上の表の NUC 14 Essential も16GBです）。
@@ -146,7 +149,7 @@ NASと大きなデータをやり取りしたり、仮想マシンのディス�
 
 <h2 id="denkidai">電気代は本体よりHDDとUPSで決まる：3つ足すと年に約6,029〜6,843円</h2>
 
-自宅サーバーは1日の大半がアイドルなので、カタログの最大消費電力よりも、**アイドルの電力**が電気代を決めます。ただ、ミニPCのアイドルの値を公式に出している機種は少なく、データ表でもアイドルと書いた公式の値はありません。差が大きく出るのは、本体よりも、つなぐHDDとUPSです。3.5インチHDDは1台でアイドル約3〜8W、UPSは本体だけで約10W使う物があります（どちらも公式の値）。省電力にするなら、本体の数Wより先に、HDDの台数とUPSを決めてください。
+自宅サーバーは1日の大半がアイドルなので、カタログの最大消費電力よりも、**アイドルの電力**が電気代を決めます。ただ、ミニPCのアイドルの値を公式に出している機種は少なく、データ表でも、アイドル（待機中）の公式の値があるのは Mac mini（M6）の4W（Appleの測定条件つき）だけです。差が大きく出るのは、本体よりも、つなぐHDDとUPSです。3.5インチHDDは1台でアイドル約3〜8W、UPSは本体だけで約10W使う物があります（どちらも公式の値）。省電力にするなら、本体の数Wより先に、HDDの台数とUPSを決めてください。
 
 ミニPCにHDDとUPSをつないだ、よくある組み方で数えます。HDDとUPSは公式の値、ミニPCは下の第三者の実測の幅です。
 
@@ -165,7 +168,7 @@ NASと大きなデータをやり取りしたり、仮想マシンのディス�
 
 <!-- FIGURE -->
 
-この組み方では、**UPS 1台の電力（10W）が、ミニPCの本体の電力より大きい**ことが分かります。ミニPCの行を、HPの公式の「通常」の値（ProDesk 400 G5 DM の4〜5W、Elite Mini 800 G9 の約7W。どちらも最小構成・本体のみで、HPはアイドルかどうかを書いていない）に置きかえても、UPSの10Wのほうが大きくなります。HDDを8TB・7,200rpmにすると、1台のアイドルは約4.9〜7.8W（WD Red Pro・東芝 N300・IronWolf Pro の公式の値。[データ表のHDD](/data/#cat-hdd)）で、4TBの2台と比べて年に約980〜2,550円増えます。HDDやUPSの機種ごとの公式の値は、[機材のデータ表](/data/)にまとめています。5年の総額は[5年間の総額](/sogaku/)で計算できます。
+この組み方では、**UPS 1台の電力（10W）が、ミニPCの本体の電力より大きい**ことが分かります。ミニPCの行を、HPの公式の「通常」の値（ProDesk 400 G5 DM の4〜5W、Elite Mini 800 G9 の約7Wは、どちらも最小構成・本体のみ。新しい ProDesk 4 Mini G1i は約6W、EliteDesk 8 Mini G1i は約7Wで、測った構成の記載はない。HPはどれもアイドルかどうかを書いていない。[HPの仕様表の値](/data/#cat-minipc)）に置きかえても、UPSの10Wのほうが大きくなります。HDDを8TB・7,200rpmにすると、1台のアイドルは約4.9〜7.8W（WD Red Pro・東芝 N300・IronWolf Pro の公式の値。[データ表のHDD](/data/#cat-hdd)）で、4TBの2台と比べて年に約980〜2,550円増えます。HDDやUPSの機種ごとの公式の値は、[機材のデータ表](/data/)にまとめています。5年の総額は[5年間の総額](/sogaku/)で計算できます。
 
 ### 電力の差が何円になるか
 

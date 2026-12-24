@@ -1,0 +1,1408 @@
+[
+  {
+    "id": "omron-bw40t",
+    "category": "ups",
+    "maker": "オムロン",
+    "model": "BW40T",
+    "sources": {
+      "S1": {
+        "title": "オムロン BW-Tシリーズ 仕様ページ",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/product/bw40-120t/bw40-120t_spec.html",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "S2": {
+        "title": "オムロン BW-Tシリーズ 仕様書 NUD-D-18008O（PDF）",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/ups/bw_t/bw-t_shiyosho_ko.pdf",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "ups_self_w": {
+        "value": "通常10／最大20",
+        "unit": "W",
+        "condition": "無負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ups_self_fullload_w": {
+        "value": "通常15／最大25",
+        "unit": "W",
+        "condition": "定格負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "va": {
+        "value": 400,
+        "unit": "VA",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "w": {
+        "value": 250,
+        "unit": "W",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "waveform": {
+        "value": "正弦波",
+        "condition": "商用運転時／バックアップ時とも（常時商用給電方式）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "runtime": {
+        "value": "20W:105分／40W:60分／50W:50分／100W:22分／200W:8分／250W:5.4分",
+        "condition": "25℃、新品初期状態の参考値",
+        "source": "S2",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "battery_replace": {
+        "value": "ユーザー側で交換可能（ホットスワップ）、交換用 BWB55T（希望小売価格 18,590円・税込）。期待寿命5年",
+        "condition": "周囲温度25℃の場合",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "size_mm": {
+        "value": "90×291×165",
+        "unit": "mm",
+        "condition": "ゴム足高さ含まず（貼付時 +約1.0mm）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "weight_kg": {
+        "value": 4.5,
+        "unit": "kg",
+        "condition": "約・本体質量",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": "40以下",
+        "unit": "dB",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "起動時とバックアップ運転時は45dB以下。測定距離の記載なし"
+      },
+      "warranty": {
+        "value": "3年（バッテリ3年間無償提供サービス）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "バッテリの無償提供は購入後1か月以内のユーザー登録が条件"
+      }
+    },
+    "name_note": "PowerAttendant 対応"
+  },
+  {
+    "id": "omron-bw100t",
+    "category": "ups",
+    "maker": "オムロン",
+    "model": "BW100T",
+    "sources": {
+      "S1": {
+        "title": "オムロン BW-Tシリーズ 仕様ページ",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/product/bw40-120t/bw40-120t_spec.html",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "S2": {
+        "title": "オムロン BW-Tシリーズ 仕様書 NUD-D-18008O（PDF）",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/ups/bw_t/bw-t_shiyosho_ko.pdf",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "ups_self_w": {
+        "value": "通常15／最大35",
+        "unit": "W",
+        "condition": "無負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ups_self_fullload_w": {
+        "value": "通常30／最大45",
+        "unit": "W",
+        "condition": "定格負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "va": {
+        "value": 1000,
+        "unit": "VA",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "w": {
+        "value": 610,
+        "unit": "W",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "waveform": {
+        "value": "正弦波",
+        "condition": "商用運転時／バックアップ時とも（常時商用給電方式）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "runtime": {
+        "value": "20W:220分／50W:100分／100W:50分／200W:20分／300W:13分／400W:8分／500W:5分／610W:4.3分",
+        "condition": "25℃、新品初期状態の参考値",
+        "source": "S2",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "battery_replace": {
+        "value": "ユーザー側で交換可能（ホットスワップ）、交換用 BWB120T（希望小売価格 42,020円・税込）。期待寿命5年",
+        "condition": "周囲温度25℃の場合",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "size_mm": {
+        "value": "85×342×235",
+        "unit": "mm",
+        "condition": "ゴム足高さ含まず（貼付時 +約1.0mm）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "weight_kg": {
+        "value": 7.9,
+        "unit": "kg",
+        "condition": "約・本体質量",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": "40以下",
+        "unit": "dB",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "起動時とバックアップ運転時は45dB以下。測定距離の記載なし"
+      },
+      "warranty": {
+        "value": "3年（バッテリ3年間無償提供サービス）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "バッテリの無償提供は購入後1か月以内のユーザー登録が条件"
+      }
+    },
+    "name_note": "PowerAttendant 対応"
+  },
+  {
+    "id": "omron-by50s",
+    "category": "ups",
+    "maker": "オムロン",
+    "model": "BY50S",
+    "sources": {
+      "S1": {
+        "title": "オムロン BY-Sシリーズ 仕様ページ",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/product/by35-120s/by35-120s_spec.html",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "BK": {
+        "title": "オムロン UPS バックアップ時間の一覧（PDF）",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/support/backup.pdf",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "ups_self_w": {
+        "value": "通常12／最大25",
+        "unit": "W",
+        "condition": "無負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ups_self_fullload_w": {
+        "value": "通常20／最大30",
+        "unit": "W",
+        "condition": "定格負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "va": {
+        "value": 500,
+        "unit": "VA",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "w": {
+        "value": 300,
+        "unit": "W",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "waveform": {
+        "value": "正弦波",
+        "condition": "商用運転時／バックアップ時とも（常時商用給電方式）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "runtime": {
+        "value": "20W:90分／50W:40分／100W:15分／200W:6.5分／300W:3.5分",
+        "condition": "一覧PDFの注は周囲温度25℃・バッテリ初期状態の参考値（仕様ページの最大負荷時の値の注は20℃）",
+        "source": "BK",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "battery_replace": {
+        "value": "ユーザー側で交換可能（ホットスワップ）、交換用 BYB50S（希望小売価格 19,140円・税込）。期待寿命4～5年",
+        "condition": "周囲温度20℃の場合",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "size_mm": {
+        "value": "92×285×165",
+        "unit": "mm",
+        "condition": "ゴム足装着時は高さ +約0.8mm",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "weight_kg": {
+        "value": 4.5,
+        "unit": "kg",
+        "condition": "約・本体質量",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": "40以下",
+        "unit": "dB",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "測定距離の記載なし"
+      },
+      "warranty": {
+        "value": "3年（バッテリ3年間無償提供サービス）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "バッテリの無償提供は購入後1か月以内のユーザー登録が条件"
+      }
+    },
+    "name_note": "PowerAttendant 対応"
+  },
+  {
+    "id": "omron-by80s",
+    "category": "ups",
+    "maker": "オムロン",
+    "model": "BY80S",
+    "sources": {
+      "S1": {
+        "title": "オムロン BY-Sシリーズ 仕様ページ",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/product/by35-120s/by35-120s_spec.html",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "BK": {
+        "title": "オムロン UPS バックアップ時間の一覧（PDF）",
+        "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/support/backup.pdf",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "ups_self_w": {
+        "value": "通常12／最大25",
+        "unit": "W",
+        "condition": "無負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ups_self_fullload_w": {
+        "value": "通常20／最大30",
+        "unit": "W",
+        "condition": "定格負荷時（内部消費電力）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "va": {
+        "value": 800,
+        "unit": "VA",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "w": {
+        "value": 500,
+        "unit": "W",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "waveform": {
+        "value": "正弦波",
+        "condition": "商用運転時／バックアップ時とも（常時商用給電方式）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "runtime": {
+        "value": "20W:170分／50W:100分／100W:40分／200W:15分／300W:9分／400W:6分／500W:4分",
+        "condition": "一覧PDFの注は周囲温度25℃・バッテリ初期状態の参考値（仕様ページの最大負荷時の値の注は20℃）",
+        "source": "BK",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "battery_replace": {
+        "value": "ユーザー側で交換可能（ホットスワップ）、交換用 BYB80S（希望小売価格 39,820円・税込）。期待寿命4～5年",
+        "condition": "周囲温度20℃の場合",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "size_mm": {
+        "value": "85×315×235",
+        "unit": "mm",
+        "condition": "ゴム足装着時は高さ +約1.6mm",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "weight_kg": {
+        "value": 6.4,
+        "unit": "kg",
+        "condition": "約・本体質量",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": "40以下",
+        "unit": "dB",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "測定距離の記載なし"
+      },
+      "warranty": {
+        "value": "3年（バッテリ3年間無償提供サービス）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "バッテリの無償提供は購入後1か月以内のユーザー登録が条件"
+      }
+    },
+    "name_note": "PowerAttendant 対応"
+  },
+  {
+    "id": "cyberpower-cp750pfclcd",
+    "category": "ups",
+    "maker": "CyberPower",
+    "model": "CP750PFCLCD",
+    "sources": {
+      "S1": {
+        "title": "CyberPower CP750PFCLCD JP／CP1200PFCLCD JP データシート（日本語PDF）",
+        "url": "https://www.cyberpower.com/jp/ja/File/GetCyberpowerFileByDocId/DS-23060003-01",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "S2": {
+        "title": "CyberPower CP750PFCLCD 製品ページ",
+        "url": "https://www.cyberpower.com/jp/ja/product/sku/cp750pfclcd_jp",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "W": {
+        "title": "CyberPower 保証条件（サイバーパワー・ジャパン）",
+        "url": "https://www.cyberpower.com/jp/ja/warranty/terms",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "ups_self_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "本体の消費電力(W)の欄はない。「オンライン熱分散 27.5 BTU/時」の記載はあるが条件がないので換算していない"
+      },
+      "va": {
+        "value": 750,
+        "unit": "VA",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "w": {
+        "value": 525,
+        "unit": "W",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "waveform": {
+        "value": "純粋正弦波",
+        "condition": "バッテリー動作時（ラインインタラクティブ）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "runtime": {
+        "value": "半負荷:7.1分／全負荷:1.5分",
+        "condition": "半負荷／全負荷。満充電の新品バッテリのテストに基づく（製品ページの注）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "battery_replace": {
+        "value": "ユーザー交換可能、交換用 RBP0053",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "期待寿命と交換用の価格はこの2つの資料に記載なし"
+      },
+      "size_mm": {
+        "value": "100×260×246",
+        "unit": "mm",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "原文は WxHxD。製品ページは高さが1.5mm大きい（データシートの値を採用）"
+      },
+      "weight_kg": {
+        "value": 6.9,
+        "unit": "kg",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "S2",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "製品ページの可聴騒音の欄に値がない。データシートに欄がない"
+      },
+      "warranty": {
+        "checked": "2026-12-25",
+        "status": "ok",
+        "value": "36か月（お買い上げ日から）",
+        "source": "W",
+        "note": "保証書と購入履歴の証明が必要。並行輸入品・中古品は対象外"
+      }
+    },
+    "name_note": "型番は CP750PFCLCD JP。PowerPanel Personal 推奨"
+  },
+  {
+    "id": "cyberpower-cp1200pfclcd",
+    "category": "ups",
+    "maker": "CyberPower",
+    "model": "CP1200PFCLCD",
+    "sources": {
+      "S1": {
+        "title": "CyberPower CP750PFCLCD JP／CP1200PFCLCD JP データシート（日本語PDF）",
+        "url": "https://www.cyberpower.com/jp/ja/File/GetCyberpowerFileByDocId/DS-23060003-01",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "S2": {
+        "title": "CyberPower CP1200PFCLCD 製品ページ",
+        "url": "https://www.cyberpower.com/jp/ja/product/sku/cp1200pfclcd_jp",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "W": {
+        "title": "CyberPower 保証条件（サイバーパワー・ジャパン）",
+        "url": "https://www.cyberpower.com/jp/ja/warranty/terms",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "ups_self_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "本体の消費電力(W)の欄はない。「オンライン熱分散 52 BTU/時」の記載はあるが条件がないので換算していない"
+      },
+      "va": {
+        "value": 1200,
+        "unit": "VA",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "w": {
+        "value": 780,
+        "unit": "W",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "waveform": {
+        "value": "純粋正弦波",
+        "condition": "バッテリー動作時（ラインインタラクティブ）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "runtime": {
+        "value": "半負荷:10.8分／全負荷:2.8分",
+        "condition": "半負荷／全負荷。満充電の新品バッテリのテストに基づく（製品ページの注）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "battery_replace": {
+        "value": "ユーザー交換可能、交換用 RBP0122",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "期待寿命と交換用の価格はこの2つの資料に記載なし"
+      },
+      "size_mm": {
+        "value": "100×355×280",
+        "unit": "mm",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "原文は WxHxD。製品ページは高さが1.5mm大きい（データシートの値を採用）"
+      },
+      "weight_kg": {
+        "value": 11.3,
+        "unit": "kg",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "S2",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "製品ページの可聴騒音の欄に値がない。データシートに欄がない"
+      },
+      "warranty": {
+        "checked": "2026-12-25",
+        "status": "ok",
+        "value": "36か月（お買い上げ日から）",
+        "source": "W",
+        "note": "保証書と購入履歴の証明が必要。並行輸入品・中古品は対象外"
+      }
+    },
+    "name_note": "型番は CP1200PFCLCD JP。PowerPanelビジネス 推奨"
+  },
+  {
+    "id": "hp-prodesk-4-mini-g1i",
+    "category": "minipc",
+    "maker": "HP",
+    "model": "ProDesk 4 Mini G1i",
+    "sources": {
+      "S1": {
+        "title": "HP ProDesk 4 Mini G1i 仕様表（日本HP、PDF）",
+        "url": "https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/desktops/spec_pdf/pro_4_g1i_mini.pdf",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "cpu": {
+        "value": "Core Ultra 5 225T／235T、Core Ultra 7 265T",
+        "condition": "注文時の選択肢",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ram_max_gb": {
+        "value": 64,
+        "unit": "GB",
+        "condition": "DDR5 SO-DIMM×2スロット",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "m2_slots": {
+        "value": 2,
+        "unit": "個",
+        "condition": "ストレージ用（PCIe x4、2280）。ほかにWLAN用が1",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "lan": {
+        "value": "ギガビット×1（Intel I219-LM）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "power_idle_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "アイドルと書いた値はない。HPの「通常」の値は、「電力：通常」の列にある"
+      },
+      "power_typical_w": {
+        "value": 6,
+        "unit": "W",
+        "condition": "消費電力（通常/最大）の「通常」。約。測定した構成の記載なし",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "HPの表記は「通常」で、アイドルかどうかは書いていない。省エネ法の年間消費電力量は34.7kWh/年"
+      },
+      "power_max_w": {
+        "value": 43,
+        "unit": "W",
+        "condition": "消費電力（通常/最大）の「最大」。約",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "size_mm": {
+        "value": "177×181×34.2",
+        "unit": "mm",
+        "condition": "W×D×H",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "weight_kg": {
+        "value": 1.19,
+        "unit": "kg",
+        "condition": "約。タワースタンド含まず。「約1.19kg～」",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様表に騒音の欄がない"
+      },
+      "warranty": {
+        "value": "1年保証（1年間翌営業日オンサイト対応、1年間パーツ保証）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "標準保証"
+      }
+    }
+  },
+  {
+    "id": "hp-elitedesk-8-mini-g1i",
+    "category": "minipc",
+    "maker": "HP",
+    "model": "EliteDesk 8 Mini G1i",
+    "sources": {
+      "S1": {
+        "title": "HP EliteDesk 8 Mini G1i 仕様表（日本HP、PDF）",
+        "url": "https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/desktops/spec_pdf/elite_8_g1i_mini.pdf",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "cpu": {
+        "value": "Core Ultra 5 225T／235T、Core Ultra 7 265T、Core Ultra 9 285T",
+        "condition": "注文時の選択肢",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ram_max_gb": {
+        "value": 64,
+        "unit": "GB",
+        "condition": "DDR5 SO-DIMM×2スロット",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "m2_slots": {
+        "value": 2,
+        "unit": "個",
+        "condition": "ストレージ用（PCIe x4、2280）。ほかにWLAN用が1",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "lan": {
+        "value": "ギガビット×1（Intel I219LM）。2.5GbE（Intel I226V）を追加できる",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "power_idle_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "アイドルと書いた値はない。HPの「通常」の値は、「電力：通常」の列にある"
+      },
+      "power_typical_w": {
+        "value": 7,
+        "unit": "W",
+        "condition": "消費電力（通常/最大）の「通常」。約。測定した構成の記載なし",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "HPの表記は「通常」で、アイドルかどうかは書いていない。省エネ法の年間消費電力量は28kWh/年"
+      },
+      "power_max_w": {
+        "value": 43,
+        "unit": "W",
+        "condition": "消費電力（通常/最大）の「最大」。約",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "size_mm": {
+        "value": "177×181×34",
+        "unit": "mm",
+        "condition": "W×D×H",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "weight_kg": {
+        "value": 1.42,
+        "unit": "kg",
+        "condition": "約。タワースタンド含まず",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様表に騒音の欄がない"
+      },
+      "warranty": {
+        "value": "3年保証（3年間翌営業日オンサイト対応、3年間パーツ保証）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "標準保証"
+      }
+    }
+  },
+  {
+    "id": "apple-mac-mini-m6",
+    "category": "minipc",
+    "maker": "Apple",
+    "model": "Mac mini（M6）",
+    "sources": {
+      "S1": {
+        "title": "Mac miniの仕様 - Apple（日本）",
+        "url": "https://www.apple.com/jp/mac-mini/specs/",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "S2": {
+        "title": "Mac miniの電力消費と熱出力（BTU）に関する情報 - Appleサポート（2026年9月24日公開）",
+        "url": "https://support.apple.com/ja-jp/103253",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "W": {
+        "title": "Apple 製品 1 年限定保証 - Mac",
+        "url": "https://www.apple.com/jp/legal/warranty/products/mac-warranty-japanese.html",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "cpu": {
+        "value": "Apple M6（12コアCPU）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ram_max_gb": {
+        "value": 32,
+        "unit": "GB",
+        "condition": "ユニファイドメモリ（購入時に選ぶ）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "m2_slots": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "M.2の口はない（SSDは購入時に容量を選ぶ作り付け）"
+      },
+      "lan": {
+        "value": "2.5GbE×1（購入時に10GbEへ変更可）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "power_idle_w": {
+        "value": 4,
+        "unit": "W",
+        "condition": "待機中（Finderだけが開き、省エネ設定は初期のまま）。16GBメモリ・256GB SSD。壁のコンセントで測定",
+        "source": "S2",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "power_max_w": {
+        "value": 70,
+        "unit": "W",
+        "condition": "最大。16GBメモリ・256GB SSD",
+        "source": "S2",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "size_mm": {
+        "value": "127×127×50",
+        "unit": "mm",
+        "condition": "幅×奥行×高さ",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "原文はcm"
+      },
+      "weight_kg": {
+        "value": 0.67,
+        "unit": "kg",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "構成と製造工程によって異なる"
+      },
+      "noise_db": {
+        "value": 5,
+        "unit": "dB",
+        "condition": "アイドル時の音圧レベル（オペレータポジション、dBA）。標準構成",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "warranty": {
+        "checked": "2026-12-25",
+        "status": "ok",
+        "value": "1年限定保証",
+        "source": "W",
+        "note": "最初に購入した日から1年間"
+      }
+    },
+    "name_note": "OSはmacOS"
+  },
+  {
+    "id": "qnap-ts-264",
+    "category": "nas",
+    "maker": "QNAP",
+    "model": "TS-264",
+    "sources": {
+      "S1": {
+        "title": "QNAP TS-264 ハードウェア仕様（日本語ページ）",
+        "url": "https://www.qnap.com/ja-jp/product/ts-264/specs/hardware",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "HW": {
+        "title": "QNAP Hardware Specs TS-264-8G（英語PDF）",
+        "url": "https://www.qnap.com/en-us/product/ts-264/specs/hardware/TS-264-8G.pdf",
+        "lang": "en",
+        "region": "米国向け"
+      }
+    },
+    "values": {
+      "power_sleep_w": {
+        "value": 18.288,
+        "unit": "W",
+        "condition": "ディスクスタンバイモード。ドライブを全部取り付けた状態でテスト",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "includes_drives": true
+      },
+      "power_idle_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は「ディスクスタンバイモード」と「動作モード（標準）」の2つだけ"
+      },
+      "power_access_w": {
+        "value": 29.086,
+        "unit": "W",
+        "condition": "動作モード（標準）。ドライブを全部取り付けた状態でテスト",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "includes_drives": true
+      },
+      "power_max_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "最大の欄がない（アダプターの定格は消費電力ではない）"
+      },
+      "size_mm": {
+        "value": "105×226.5×165",
+        "unit": "mm",
+        "condition": "幅×奥行×高さ。フットパッドを含まない",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "原文の並びは H×W×D"
+      },
+      "weight_kg": {
+        "value": 1.55,
+        "unit": "kg",
+        "condition": "正味",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "HW",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様書（英語PDF）に騒音の欄がない"
+      },
+      "warranty": {
+        "value": "標準保証3年",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "bays": {
+        "value": 2,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "cpu": {
+        "value": "Intel Celeron N5095（4コア4スレッド、最大2.9GHz）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ram_std_gb": {
+        "value": 8,
+        "unit": "GB",
+        "condition": "TS-264-8G の値",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ram_max_gb": {
+        "value": 16,
+        "unit": "GB",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "lan": {
+        "value": "2.5GbE×2",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "m2_slots": {
+        "value": 2,
+        "condition": "M.2 2280 PCIe Gen3 x1",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "id": "qnap-ts-233",
+    "category": "nas",
+    "maker": "QNAP",
+    "model": "TS-233",
+    "sources": {
+      "S1": {
+        "title": "QNAP TS-233 ハードウェア仕様（日本語ページ）",
+        "url": "https://www.qnap.com/ja-jp/product/ts-233/specs/hardware",
+        "lang": "ja",
+        "region": "日本向け"
+      },
+      "HW": {
+        "title": "QNAP Hardware Specs TS-233（英語PDF）",
+        "url": "https://www.qnap.com/en-us/product/ts-233/specs/hardware/TS-233.pdf",
+        "lang": "en",
+        "region": "米国向け"
+      }
+    },
+    "values": {
+      "power_sleep_w": {
+        "value": 3.43,
+        "unit": "W",
+        "condition": "ディスクスタンバイモード。ドライブを全部取り付けた状態でテスト",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "includes_drives": true
+      },
+      "power_idle_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は「ディスクスタンバイモード」と「動作モード（標準）」の2つだけ"
+      },
+      "power_access_w": {
+        "value": 10.81,
+        "unit": "W",
+        "condition": "動作モード（標準）。ドライブを全部取り付けた状態でテスト",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "includes_drives": true
+      },
+      "power_max_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "最大の欄がない（アダプターの定格は消費電力ではない）"
+      },
+      "size_mm": {
+        "value": "91.7×157.6×186",
+        "unit": "mm",
+        "condition": "幅×奥行×高さ。フットパッドを含まない",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "原文の並びは H×W×D"
+      },
+      "weight_kg": {
+        "value": 1.69,
+        "unit": "kg",
+        "condition": "正味",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "HW",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様書（英語PDF）に騒音の欄がない"
+      },
+      "warranty": {
+        "value": "標準保証2年",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "bays": {
+        "value": 2,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "cpu": {
+        "value": "ARM 4コア Cortex-A55 2.0GHz",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ram_std_gb": {
+        "value": 2,
+        "unit": "GB",
+        "condition": "オンボード（拡張不可）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "ram_max_gb": {
+        "value": 2,
+        "unit": "GB",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "lan": {
+        "value": "ギガビット×1",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "m2_slots": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様の欄にM.2の項目がない"
+      }
+    }
+  },
+  {
+    "id": "buffalo-ls720d0802",
+    "category": "nas",
+    "maker": "バッファロー",
+    "model": "LS720D0802（LinkStation 8TB：4TB×2）",
+    "sources": {
+      "S1": {
+        "title": "バッファロー LS720D0802 商品ページの仕様",
+        "url": "https://www.buffalo.jp/product/detail/ls720d0802.html",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "power_sleep_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は最大の値だけ"
+      },
+      "power_idle_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は最大の値だけ"
+      },
+      "power_access_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は最大の値だけ"
+      },
+      "power_max_w": {
+        "value": 36,
+        "unit": "W",
+        "condition": "最大消費電力",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "省エネ法のエネルギー消費効率（2023年4月改定）はⅣ区分 0.00141",
+        "includes_drives": true
+      },
+      "size_mm": {
+        "value": "92×207×128",
+        "unit": "mm",
+        "condition": "幅×奥行×高さ。本体のみ（突起部除く）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "原文の並びは幅×高さ×奥行"
+      },
+      "weight_kg": {
+        "value": 2.3,
+        "unit": "kg",
+        "condition": "約・本体質量",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "商品ページの仕様に騒音の欄がない"
+      },
+      "warranty": {
+        "value": "1年",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "bays": {
+        "value": 2,
+        "condition": "4TB×2を搭載",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "cpu": {
+        "checked": "2026-12-25",
+        "status": "ok",
+        "value": "ヘキサコアCPU（型番の記載なし）",
+        "source": "S1"
+      },
+      "ram_std_gb": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様に欄がない"
+      },
+      "ram_max_gb": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様に欄がない"
+      },
+      "lan": {
+        "value": "2.5GbE×1",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "m2_slots": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "仕様に欄がない"
+      }
+    },
+    "name_note": "HDD 4TB×2 内蔵。UPSはUSBでつなぐ"
+  },
+  {
+    "id": "buffalo-hd-le4u3-bb",
+    "category": "exthdd",
+    "maker": "バッファロー",
+    "model": "HD-LE4U3-BB（外付けHDD 4TB）",
+    "sources": {
+      "S1": {
+        "title": "バッファロー HD-LE4U3-BB 商品ページの仕様",
+        "url": "https://www.buffalo.jp/product/detail/hd-le4u3-bb.html",
+        "lang": "ja",
+        "region": "日本向け"
+      }
+    },
+    "values": {
+      "capacity_tb": {
+        "value": 4,
+        "unit": "TB",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "rpm": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "商品ページの仕様に欄がない"
+      },
+      "cache_mb": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "商品ページの仕様に欄がない"
+      },
+      "transfer_mbs": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "商品ページの仕様に欄がない"
+      },
+      "workload_tb_yr": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "商品ページの仕様に欄がない"
+      },
+      "mtbf_h": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "商品ページの仕様に欄がない"
+      },
+      "power_sleep_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は最大の値だけ"
+      },
+      "power_idle_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は最大の値だけ"
+      },
+      "power_access_w": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "消費電力は最大の値だけ"
+      },
+      "power_max_w": {
+        "value": 18,
+        "unit": "W",
+        "condition": "最大消費電力（シリーズ共通の欄）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok",
+        "note": "省エネ法のエネルギー消費効率（2023年4月改定）はⅢ区分 0.00113"
+      },
+      "noise_db": {
+        "value": null,
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "not_published",
+        "note": "商品ページの仕様に騒音の欄がない"
+      },
+      "size_mm": {
+        "value": "114×171×33",
+        "unit": "mm",
+        "condition": "幅×奥行×高さ。本体のみ（突起部除く）",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "weight_kg": {
+        "value": 0.9,
+        "unit": "kg",
+        "condition": "約",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      },
+      "warranty": {
+        "value": "1年",
+        "source": "S1",
+        "checked": "2026-12-25",
+        "status": "ok"
+      }
+    },
+    "name_note": "USB接続の外付けHDD（ACアダプター式）"
+  }
+]

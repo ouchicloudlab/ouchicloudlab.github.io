@@ -104,13 +104,14 @@ UPSは「大きな充電池付きの電源タップ」のようなもの。停�
 | APC BE425M-JP | 30Wで57分、60Wで28分、120Wで11分 | 無負荷の値は公表なし（全負荷の通常時4W） | できない・3〜5年（5〜25℃） | 2.95kg |
 | CyberPower CPJ500 | 半負荷で11.3分、全負荷で3.5分 | 公表なし | 適任者のみ交換可（RBP0053）・寿命の記載なし | 4.1kg |
 | オムロン BW55T | 20Wで105分、50Wで50分、100Wで22分、200Wで8分 | 無負荷で通常10W | できる（BWB55T）・5年（25℃） | 約4.5kg |
+| オムロン BY50S | 20Wで90分、50Wで40分、100Wで15分、200Wで6.5分 | 無負荷で通常12W | できる（BYB50S、希望小売価格19,140円・税込）・4〜5年（20℃） | 約4.5kg |
 | APC BR1000S-JP | 40Wで139分、140Wで36分、300Wで13分 | 通常15W（負荷の条件の記載なし） | できる（APCRBC123J）・4〜5年（5〜25℃） | 11.3kg |
 
 給電できる時間は新品の電池での参考値で、条件が社ごとに違います（APCは力率約0.6の負荷、オムロンは25℃）。ほかの値と出典は[機材のデータ表のUPS](/data/#cat-ups)にあります。
 
-大きさ（幅×奥行×高さ）は、BE425M-JPが253.5×105×140.2mm、CPJ500が92×279.5×166.5mm、BW55Tが90×291×165mm、BR1000S-JPが100×382×250mmです。
+大きさ（幅×奥行×高さ）は、BE425M-JPが253.5×105×140.2mm、CPJ500が92×279.5×166.5mm、BW55Tが90×291×165mm、BY50Sが92×285×165mm、BR1000S-JPが100×382×250mmです。
 
-2026年12月23日にメーカー公式のページで確認しました（[BW55Tの仕様](https://socialsolution.omron.com/jp/ja/products_service/ups/product/bw40-120t/bw40-120t_spec.html)と[データシート](https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/datasheet/DS-013F_BW_250612-S.pdf)、[CPJ500の仕様](https://www.cyberpower.com/jp/ja/product/sku/cpj500)、[APCの寸法の一覧](https://www.se.com/jp/ja/faqs/FAQ000240766/)）。
+2026年12月23日にメーカー公式のページで確認しました（[BW55Tの仕様](https://socialsolution.omron.com/jp/ja/products_service/ups/product/bw40-120t/bw40-120t_spec.html)と[データシート](https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/datasheet/DS-013F_BW_250612-S.pdf)、[CPJ500の仕様](https://www.cyberpower.com/jp/ja/product/sku/cpj500)、[APCの寸法の一覧](https://www.se.com/jp/ja/faqs/FAQ000240766/)）。BY50Sは2026年12月25日に確認しました（[BY50Sの仕様](https://socialsolution.omron.com/jp/ja/products_service/ups/product/by35-120s/by35-120s_spec.html)と[オムロンのバックアップ時間の一覧](https://socialsolution.omron.com/jp/ja/products_service/ups/support/backup.pdf)）。
 
 ## 各機種の詳しい評価
 
@@ -141,7 +142,7 @@ UPSの容量は、ふだんの値ではなく**公式の最大**で数えます�
 
 UPSの容量はVA（皮相電力）とW（有効電力）で表記されます。**重要なのはWの方**です。VAだけが大きく表示されている製品もあるので、必ずW表記を確認してください。
 
-最大の合計（NASのアダプターの定格とルーターなどを含む）の2倍が、UPSの定格のW数に収まるかを見ます（このサイトの目安）。上の4機種の定格は255〜600Wです。差が出るのは、給電できる時間と、UPS自身の電気代です。2倍を見る理由は次の2つです。
+最大の合計（NASのアダプターの定格とルーターなどを含む）の2倍が、UPSの定格のW数に収まるかを見ます（このサイトの目安）。上の表の5機種（おすすめの4機種と、QNAP向けの BY50S）の定格は255〜600Wです。差が出るのは、給電できる時間と、UPS自身の電気代です。2倍を見る理由は次の2つです。
 
 - 起動時の突入電流や、負荷変動に耐えるため
 - **バッテリーが劣化しても、必要な給電時間を確保するため**（ここが本命）

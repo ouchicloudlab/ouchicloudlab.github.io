@@ -224,7 +224,7 @@ RAID1は、ディスク1台の故障に備えるものです。間違えて消�
 
 **ミニPCの内蔵SSDだけに写真をためないでください。** SSDが壊れると、すべて失います。最初の週に、外付けHDDへのバックアップを設定してください。
 
-計算に使った外付けHDD（HD-LE4U3-BB）は、[メーカーの対応機種](https://www.buffalo.jp/product/detail/hd-le4u3-bb.html)がWindowsとMacだけで、[Synologyの互換性リスト](https://www.synology.com/en-us/compatibility?search_by=category&category=usb_3_0_storage_devices)にも載っていません（2026年12月23日確認）。NASやLinuxのミニPCにつなぐのは、自分で動作を確かめる前提の使い方です（Linuxではext4で初期化すると扱いやすく、**初期化すると中身はすべて消えます**）。それが不安な人は、NASならSynologyのリストに載っている機種を選んでください。
+計算に使った外付けHDD（HD-LE4U3-BB）は、[メーカーの対応機種](https://www.buffalo.jp/product/detail/hd-le4u3-bb.html)がWindowsとMacだけで、[Synologyの互換性リスト](https://www.synology.com/en-us/compatibility?search_by=category&category=usb_3_0_storage_devices)にも載っていません（2026年12月23日確認）。NASやLinuxのミニPCにつなぐのは、自分で動作を確かめる前提の使い方です（Linuxではext4で初期化すると扱いやすく、**初期化すると中身はすべて消えます**）。それが不安な人は、NASならSynologyのリストに載っている機種を選んでください。HD-LE4U3-BBの最大消費電力・大きさ・重さ・保証は、[機材のデータ表の外付けHDD](/data/#cat-exthdd)に出典つきで載せています。
 
 ### 手間の違い：家族の写真を預けるならNAS、自分の実験用ならミニPC
 
