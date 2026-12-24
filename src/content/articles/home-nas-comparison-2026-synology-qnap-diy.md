@@ -82,17 +82,18 @@ chart:
   note: "※Synologyは測定方法の案内で、3.5インチ対応の機種はドライブを全部入れて測るとしています。QNAPは仕様書に「ドライブを全部取り付けた状態」とあります。測ったHDDの種類は各社で違います。"
 ---
 
-**保存したいのが4TBまでで、手間をかけたくないなら、2ベイのNAS（例：DS223j）にHDDを2台入れたRAID1で足ります。** 4TBより多いか、あとからHDDを足したいなら4ベイ、動画の変換もさせたいならIntelのCPUの4ベイ（TS-464）です。そもそもNASが要るかは、[診断](/shindan/)で「買わなくてよい」も含めて確かめられます。
+**2ベイのNAS（例：DS223j）にHDDを2台入れたRAID1で使えるのは、HDD 1台分の容量です**（4TB×2台なら4TB、8TB×2台なら8TB）。それより多く保存したいか、あとからHDDを足したいなら4ベイ、動画の変換もさせたいならIntelのCPUの4ベイ（TS-464）です。そもそもNASが要るかは、[診断](/shindan/)で「買わなくてよい」も含めて確かめられます。
 
 ここでの電力と仕様は、各社の公式の仕様書の値です（[DS223j](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/23-year/DS223j/jpn/Product_Spec_DS223j_jpn.pdf)・[DS425+](https://global.download.synology.com/download/Document/Hardware/ProductSpec/DiskStation/25-year/DS425+/jpn/Product_Spec_DS425+_jpn.pdf)・[TS-464](https://www.qnap.com/ja-jp/product/ts-464/specs/hardware)、2026年12月24日確認）。当サイトで機材を動かして測った値ではありません。
 
 ## 2ベイか4ベイか：使える容量で決める
 
-NASは、HDDが1台こわれても止まらないように組むのがふつうです（RAID）。そのぶん、入れたHDDの全部は使えません。4TBのHDDで数えると、こうなります。
+NASは、HDDが1台こわれても止まらないように組むのがふつうです（RAID）。そのぶん、入れたHDDの全部は使えません。4TBと8TBのHDDで数えると、こうなります。
 
 | 組み方 | HDD | 使える容量 | こわれても大丈夫な台数 |
 |---|---|---|---|
 | 2ベイ・RAID1 | 4TB×2台 | 4TB | 1台 |
+| 2ベイ・RAID1 | 8TB×2台 | 8TB | 1台 |
 | 4ベイ・RAID5 | 4TB×4台 | 12TB | 1台 |
 | 4ベイ・RAID6 | 4TB×4台 | 8TB | 2台 |
 
