@@ -9,13 +9,14 @@ export const QUESTIONS = [
   { id: "cap", q: "保存したい量は？", opts: [["s", "1TBまで"], ["m", "1〜4TB"], ["l", "4TBより多い"]] },
   { id: "budget", q: "最初に使えるお金は？", opts: [["low", "3万円まで"], ["mid", "3万〜7万円"], ["high", "7万円より多く出せる"]] },
   { id: "place", q: "置き場所と、つけっぱなしにできるか", opts: [["quiet", "寝室や居間に置く（音が気になる）"], ["room", "別の部屋に置いて、1日中つけておける"], ["off", "1日中はつけておきたくない"]] },
-  { id: "have", q: "いま持っている物は？", opts: [["pc", "使っていないPCかミニPC"], ["ext", "外付けHDDだけ"], ["none", "どちらもない"]] },
+  { id: "have", q: "いま持っている物は？", opts: [["pc", "使っていないPCかミニPC"], ["ext", "外付けHDD（ふだんのPCにつないで使う）"], ["none", "どちらもない"]] },
 ];
 
 // 答えの種類（売りこまない。特定の1機種には決めない）
 export const ANSWERS = {
   cloud: { title: "買わなくてよい：クラウドで足ります", buy: false },
-  ext_own: { title: "買わなくてよい：外付けHDDと手持ちのPCで足ります", buy: false },
+  short: { title: "この予算では足りないことがあります：量を減らす・クラウド・ためてから", buy: false },
+  ext_own: { title: "買わなくてよい：持っている外付けHDDとPCで足ります（大事な物は、もう1か所に控えを）", buy: false },
   ext_buy: { title: "外付けHDDを2台（1台は控え）だけ買う", buy: true },
   pc_reuse: { title: "手持ちのPC・ミニPCを使う（足りなければ外付けHDDを足す）", buy: false },
   nas2: { title: "2ベイのNAS（HDD 2台で、1台こわれても残せる組み方）", buy: true },
@@ -26,6 +27,13 @@ export const ANSWERS = {
 
 // 決め方。a = { use, cap, budget, place, have }。答えのキーと、理由のキーの並びを返す。
 export const DECIDE = `function decide(a){
+  var d=decide0(a);
+  if(d.ans==='ext_own'&&d.why.indexOf('backup')<0) d.why.push('backup');
+  var buy=['ext_buy','nas2','nas4','minipc','used'].indexOf(d.ans)>=0;
+  if(a.cap==='l'&&a.budget!=='high'&&(buy||d.ans==='pc_reuse')) d.why.push('over_budget');
+  return d;
+}
+function decide0(a){
   var r=[];
   if(a.use==='files'){
     if(a.cap==='s'){ r.push('cloud_small'); return {ans:'cloud',why:r}; }
@@ -37,6 +45,7 @@ export const DECIDE = `function decide(a){
       r.push('large_off'); return {ans:'ext_buy',why:r};
     }
     if(a.budget==='low'){
+      if(a.cap==='l'){ r.push('short_large'); return {ans:'short',why:r}; }
       r.push('budget_low');
       if(a.have==='pc'){ r.push('have_pc'); return {ans:'pc_reuse',why:r}; }
       if(a.have==='ext'){ r.push('have_ext'); return {ans:'ext_own',why:r}; }
@@ -53,14 +62,14 @@ export const DECIDE = `function decide(a){
       return {ans:'ext_buy',why:r};
     }
     if(a.have==='pc'){ r.push('have_pc'); return {ans:'pc_reuse',why:r}; }
-    if(a.budget==='low'){ r.push('budget_low_pc'); return {ans:'used',why:r}; }
+    if(a.budget==='low'){ if(a.cap==='l'){ r.push('short_large'); return {ans:'short',why:r}; } r.push('budget_low_pc'); return {ans:'used',why:r}; }
     if(a.cap==='l'){ r.push('large'); return {ans:(a.budget==='high'?'nas4':'nas2'),why:r}; }
     r.push('video_pc'); return {ans:'minipc',why:r};
   }
   // lab
   if(a.place==='off') r.push('lab_off');
   if(a.have==='pc'){ r.push('have_pc'); return {ans:'pc_reuse',why:r}; }
-  if(a.budget==='low'){ r.push('budget_low_pc'); return {ans:'used',why:r}; }
+  if(a.budget==='low'){ if(a.cap==='l'){ r.push('short_large'); return {ans:'short',why:r}; } r.push('budget_low_pc'); return {ans:'used',why:r}; }
   r.push('lab'); return {ans:'minipc',why:r};
 }`;
 
@@ -79,6 +88,9 @@ export const WHY = {
   large_mid: "4TBより多くても、2ベイに大きめのHDDを2台入れれば足ります。予算が増えたら4ベイも比べてください。",
   video_pc: "動画の変換（スマホ向けに小さくするなど）をするなら、CPUに余裕のあるミニPCのほうが向いています。",
   lab: "仮想マシンやいろいろなソフトを試すなら、メモリを増やせるミニPCが向いています。",
+  backup: "外付けHDDが1台だけだと、こわれるとデータが消えます。大事な物は、もう1か所（2台目の外付けHDDかクラウド）に控えを取ってください。",
+  short_large: "4TBより多く保存する分のHDDと本体を、3万円までにそろえるのは難しいことがあります。保存する量を減らす、クラウドの大きいプランにする、予算をためてから買う、のどれかを考えてください。",
+  over_budget: "4TBより多い容量のHDDは値段が高めで、この答えの物をそろえると、予算を超えることがあります。買う日の値段で、5年間の総額の計算に入れて確かめてください。",
   lab_off: "試す時だけつければよいので、1日中つけておかなくても使えます。電気代は、つけている時間を総額の計算に入れて確かめてください。",
 };
 
@@ -89,6 +101,7 @@ export const PLACE_NOTE = {
 // 答えごとの次の一歩（データ表と総額へ）
 export const NEXT = {
   cloud: [["/sogaku/", "5年間の総額で、クラウドと外付けHDD・NASを比べる"]],
+  short: [["/sogaku/", "量や予算を変えて、5年間の総額を比べる"]],
   ext_own: [["/sogaku/", "5年間の総額で、クラウドとも比べる"], ["/data/#cat-hdd", "HDDの公式の値（データ表）"]],
   ext_buy: [["/data/#cat-hdd", "HDDの公式の値（データ表）"], ["/sogaku/", "5年間の総額で、NAS・クラウドと比べる"]],
   pc_reuse: [["/sogaku/", "手持ちのPCの電力を入れて、5年間の電気代を出す"]],
@@ -103,7 +116,7 @@ const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 export function shindanPageBody() {
   const qs = QUESTIONS.map((q, i) => `
   <fieldset class="sd-q"><legend>${i + 1}. ${esc(q.q)}</legend>
-    ${q.opts.map(([v, t], j) => `<label><input type="radio" name="${q.id}" value="${v}"${j === 0 ? " checked" : ""}> ${esc(t)}</label>`).join("\n    ")}
+    ${q.opts.map(([v, t]) => `<label><input type="radio" name="${q.id}" value="${v}"> ${esc(t)}</label>`).join("\n    ")}
   </fieldset>`).join("");
   return `
 <article class="page">
@@ -111,9 +124,9 @@ export function shindanPageBody() {
   <h1>自宅サーバー、どれを買う？（買わなくてよい場合も）</h1>
   <div class="article-body">
   <p>5つの質問に答えると、<strong>買わなくてよい</strong>場合も含めて、向いている形と、そうなる理由を出します。特定の商品はすすめません。答えの下から、<a href="/data/">機材のデータ表</a>と<a href="/sogaku/">5年間の総額</a>で、数字を確かめられます。</p>
-  <div id="sd-out" aria-live="polite"></div>
   <form id="sd" class="sd-form" onsubmit="return false">${qs}
   </form>
+  <div id="sd-out" aria-live="polite"><p class="sd-note">5つの質問に答えると、ここに答えが出ます。</p></div>
   <h2>この診断の決め方</h2>
   <p>答えは、用途・容量・予算・置き場所・持っている物から、決まった順で選びます（下の表）。当サイトで機材を動かして測った結果ではありません。値段や容量の線（1TB・4TB・3万円・7万円）は、当サイトが選ぶための目安です。</p>
   <ul>
@@ -132,14 +145,16 @@ export function shindanPageBody() {
   function val(n){var e=document.querySelector('#sd input[name="'+n+'"]:checked');return e?e.value:null;}
   function show(){
     var a={use:val('use'),cap:val('cap'),budget:val('budget'),place:val('place'),have:val('have')};
+    var left=Object.keys(a).filter(function(k){return !a[k];}).length;
+    if(left){ document.getElementById('sd-out').innerHTML='<p class="sd-note">あと'+left+'つ答えると、ここに答えが出ます。</p>'; return false; }
     var d=decide(a), A=ANS[d.ans];
     var why=d.why.map(function(k){return '<li>'+WHY[k]+'</li>';}).join('');
     var place=(PLACE[a.place]&&A.buy&&d.ans!=='cloud')?'<p class="sd-note">'+PLACE[a.place]+'</p>':'';
     var next=NEXT[d.ans].map(function(x){return '<li><a href="'+x[0]+'">'+x[1]+'</a></li>';}).join('');
-    document.getElementById('sd-out').innerHTML='<div class="sd-answer"><p class="sd-label">答え</p><h2>'+A.title+'</h2><p><strong>なぜ：</strong></p><ul>'+why+'</ul>'+place+'<p><strong>次に確かめること：</strong></p><ul>'+next+'</ul></div>';
+    document.getElementById('sd-out').innerHTML='<div class="sd-answer" tabindex="-1"><p class="sd-label">答え</p><h2>'+A.title+'</h2><p><strong>なぜ：</strong></p><ul>'+why+'</ul>'+place+'<p><strong>次に確かめること：</strong></p><ul>'+next+'</ul></div>';
   }
-  document.querySelectorAll('#sd input').forEach(function(i){i.addEventListener('change',show);});
-  show();
+  var shown=false;
+  document.querySelectorAll('#sd input').forEach(function(i){i.addEventListener('change',function(){ var ok=show(); if(ok!==false&&!shown){ shown=true; document.getElementById('sd-out').scrollIntoView({behavior:'smooth',block:'start'}); } });});
 })();
 </script>`;
 }

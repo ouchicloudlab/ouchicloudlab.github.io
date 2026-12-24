@@ -17,6 +17,13 @@ const RULES = [
   ["1日中つけない人にNASを出さない", (a, d) => a.place !== "off" || !["nas2", "nas4"].includes(d.ans)],
   ["1日中つけない人にミニPCを出すのは「試す」用途だけ", (a, d) => a.place !== "off" || !["minipc", "used"].includes(d.ans) || a.use === "lab"],
   ["外付けHDDを持つ人に、外付けHDDを2台買わせない", (a, d) => !(a.have === "ext" && d.ans === "ext_buy")],
+  ["予算を超えうる組には、超えることがあると書く（または足りないと答える）", (a, d) => {
+    const buy = ["ext_buy", "nas2", "nas4", "minipc", "used", "pc_reuse"].includes(d.ans);
+    const mayExceed = a.cap === "l" && a.budget !== "high" && buy;
+    return !mayExceed || d.why.includes("over_budget");
+  }],
+  ["4TBより多い・3万円までで、1日中つける用途には、足りないと正直に答える", (a, d) => !(a.cap === "l" && a.budget === "low" && a.place !== "off" && a.have !== "ext") || d.ans === "short" || d.ans === "pc_reuse" || d.why.includes("over_budget")],
+  ["外付けHDDで足りる答えには、控えの注意がある", (a, d) => d.ans !== "ext_own" || d.why.includes("backup")],
   ["予算3万円までにNAS・新品ミニPCを出さない", (a, d) => a.budget !== "low" || !["nas2", "nas4", "minipc"].includes(d.ans)],
   ["4ベイは予算7万円より多い時だけ", (a, d) => d.ans !== "nas4" || a.budget === "high"],
   ["動画と試す用途にクラウドを出さない", (a, d) => a.use === "files" || d.ans !== "cloud"],
