@@ -399,3 +399,8 @@ details.more > summary::before { content: "＋ "; }
 details.more[open] > summary::before { content: "－ "; }
 details.more > :not(summary) { margin-left: 16px; margin-right: 16px; }
 details.more[open] { padding-bottom: 6px; }
+
+/* 総額のページ：長い選択肢でスマホの幅を超えないように（2026-12-25） */
+#sg fieldset { min-width: 0; }
+#sg select, #sg input { max-width: 100%; box-sizing: border-box; }
+#sg select { width: 100%; }

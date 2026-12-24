@@ -312,7 +312,7 @@ function buildArticlePage(article) {
       }
     </div>
     <h1>${article.title}</h1>
-    <p class="pr-note">【PR】本記事にはアフィリエイト広告（Amazonアソシエイト等）が含まれています。</p>
+    <p class="pr-note">【PR】本記事にはアフィリエイト広告（Amazonアソシエイト）が含まれています。</p>
     <p class="lead">${article.description || ""}</p>
   </header>
   <div class="article-body">
@@ -355,6 +355,14 @@ function buildHome(articles) {
 <section class="hero">
   <h1>${site.tagline}</h1>
   <p>${site.description}</p>
+</section>
+<section class="tools-entry">
+  <h2>まず、何を買うか（買わなくてよいか）を決める</h2>
+  <div class="card-grid">
+    <a class="card" href="/shindan/"><div class="card-body"><h3>診断：5つの質問で決める</h3><p>何をしたいか・データの量・予算などに答えると、クラウド・外付けHDD・NAS・ミニPCのどれが合うかを出します。</p></div></a>
+    <a class="card" href="/data/"><div class="card-body"><h3>機材のデータ表</h3><p>NAS・HDD・ミニPC・スイッチ・UPSの消費電力・騒音・容量などを、メーカーの公式の値と出典つきで並べています。</p></div></a>
+    <a class="card" href="/sogaku/"><div class="card-body"><h3>5年間の総額</h3><p>本体・HDD・電気代・クラウドの料金を足して、NAS・ミニPC＋外付けHDD・クラウドを5年で比べます。</p></div></a>
+  </div>
 </section>
 <section class="latest">
   <h2>新着・注目の比較記事</h2>
@@ -436,6 +444,7 @@ function buildSitemap(articles, pages) {
       lastmod: iso(a.updated || a.date),
     })),
     ...pages.map((p) => ({ loc: absUrl(`/${p.slug}/`), lastmod: null })),
+    ...["data", "sogaku", "shindan"].map((s) => ({ loc: absUrl(`/${s}/`), lastmod: null })),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
