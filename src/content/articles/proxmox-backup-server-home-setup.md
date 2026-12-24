@@ -3,7 +3,7 @@ title: Proxmox Backup Serverの構築手順｜自宅のVMをバックアップ�
 slug: proxmox-backup-server-home-setup
 description: Proxmox VEのVM・LXCを、Proxmox Backup Server（PBS）で自宅にバックアップする手順を解説。標準のvzdumpとの違い、どの機材に入れるか、必要容量の計算、データストア作成からprune・GC・verifyの設定まで、つまずきやすい点も含めてまとめます。
 date: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 category: guide
 type: guide
 priceCheckedOn: "2026年11月28日"
@@ -332,7 +332,7 @@ PBSの管理画面でデータストアを選び、「Prune & GC Jobs」タブ�
 
 ### 8. 復元を試す
 
-Proxmox VEで追加したPBSのストレージを選ぶと、バックアップの一覧が表示されます。VM全体を戻す「復元」のほかに、「File Restore」でバックアップの中のファイルを開いて、必要なものだけダウンロードできます。**一度はテスト用のVMを別のIDに復元し、起動するところまで確認**してください。
+Proxmox VEで追加したPBSのストレージを選ぶと、バックアップの一覧が表示されます。VM全体を戻す「復元」のほかに、「File Restore」でバックアップの中のファイルを開いて、必要なものだけダウンロードできます。**一度はテスト用のVMを別のIDに復元し、起動するところまで確認**してください。試しに復元したVMを、元のVMが動いたままそのまま起動すると、IPアドレスやMACアドレスが重なったり、本番の共有先に書きこんだりすることがあります。復元するときは別のMACアドレスにし（[qmrestore の unique](https://pve.proxmox.com/pve-docs/qmrestore.1.html)、英語）、ネットワークを切ってから起動してください。
 
 ## つまずきポイント
 

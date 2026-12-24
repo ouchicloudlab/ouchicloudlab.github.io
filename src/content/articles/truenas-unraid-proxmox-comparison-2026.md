@@ -3,7 +3,7 @@ title: "TrueNAS・Unraid・Proxmox比較2026｜自宅サーバーOSの選び方�
 slug: truenas-unraid-proxmox-comparison-2026
 description: "TrueNAS・Unraid・Proxmox VEの違いを費用・用途・必要スペックで比較。NAS用途かVM/コンテナ用途かで選び方が変わる理由を具体的な数字で解説する。"
 date: 2026-10-19
-updated: 2026-12-24
+updated: 2026-12-25
 category: guide
 type: comparison
 tags: [TrueNAS, Unraid, Proxmox, 自宅サーバー, NAS]
@@ -92,6 +92,8 @@ chart:
 | Jellyfin/Immichなど自宅サービスをDockerで量産したい | Unraid or TrueNAS Community Edition（旧SCALE） | どちらもCommunity Apps的な仕組みでワンクリック導入しやすい |
 | Windows VM・Linux VMを複数同時に動かしたい | Proxmox VE | KVMベースでVM・LXCを多数同時運用でき、クラスタ構成にも対応 |
 | 自宅の検証環境（ラボ）を本格的に作りたい | Proxmox VE | スナップショット・バックアップ・ネットワーク仮想化が一通り揃う |
+
+**最初にプールやアレイを作る前に、使うHDDの中身を全部別の場所へ写してください。** Unraid は、新しく足すデータ用のディスクを0で埋めてからフォーマットし、フォーマットでそのディスクの中身はすべて消えます（[Unraid の公式](https://docs.unraid.net/unraid-os/using-unraid-to/manage-storage/array/adding-disks-to-array/)、英語）。パリティ用に回すディスクにも、残したいデータを入れたままにしないでください。TrueNAS の[プールを作る手順](https://www.truenas.com/docs/scale/25.04/scaletutorials/storage/createpoolwizard/)（英語）にも、ディスクの中身を残したまま作る方法は書かれていません。使うディスクの中身はなくなるものとして準備します。
 
 <!-- FIGURE -->
 
