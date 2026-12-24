@@ -1,7 +1,7 @@
 ---
-title: "ホームラボ向けPoEスイッチおすすめ比較2026｜台数別の選び方と電気代"
+title: PoEスイッチは何台つなげる？給電の合計Wで選ぶ4機種
 slug: poe-switch-home-network-guide
-description: "給電が4台までで設定が要らないなら、TP-Link TL-SG1005P（約5,500円、2026年11月28日確認）が候補。ホームラボや自宅ネットワークのPoEスイッチを、給電する台数とVLANの要否で比べ、PoE予算の計算と常時稼働の電気代もまとめました。"
+description: PoEスイッチでつなげる台数は、電力の大きい機器なら給電の合計W、小さい機器（1台7Wまで）なら口の数で決まります。TL-SG1005P・GS305P・TL-SG1210P・USW-Lite-8-PoEの公式の値で、台数と電気代を計算しました。
 date: 2026-09-28
 updated: 2026-12-24
 category: network

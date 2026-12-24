@@ -1,7 +1,7 @@
 ---
-title: アイドル10W前後を狙える省電力ミニPC4選｜おうちサーバーの電気代を徹底比較
+title: 省電力ミニPCの電気代は、本体よりHDDとUPSで決まる｜アイドル電力の出どころつき
 slug: low-power-mini-pc-idle-under-10w-home-server
-description: 24時間稼働のおうちサーバー向けに、アイドル時消費電力10W前後を狙える省電力ミニPCを4機種厳選。電気代シミュレーションと選び方も解説。
+description: 比べた4機種のミニPCどうしのアイドルの電気代の差は、最大で年約2,200円。HDD 2台とUPSを公式の値で積み上げると、UPSだけで年約2,716円かかります。誰が測った値かも書きました。
 date: 2026-07-13
 updated: 2026-12-24
 category: mini-pc

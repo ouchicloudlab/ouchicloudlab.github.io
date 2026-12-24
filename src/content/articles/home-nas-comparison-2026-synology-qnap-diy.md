@@ -1,7 +1,7 @@
 ---
-title: 自宅NASおすすめ比較2026｜Synology・QNAP・自作の選び方
+title: 自宅NASは2ベイか4ベイか｜Synology・QNAP・自作を容量と電気代で比べる
 slug: home-nas-comparison-2026-synology-qnap-diy
-description: 2026年版の自宅NAS比較。Synology・QNAPの完成品モデルと自作NASのメリット・デメリットを整理し、用途別に最適な1台を提案します。
+description: 2ベイのRAID1で使えるのはHDD 1台分です。容量の式と、DS223j・DS425+・TS-464など5機種の公式の電力から出した1年の電気代で、Synology・QNAP・自作の選び方を整理します。
 date: 2026-07-07
 updated: 2026-12-24
 category: nas
