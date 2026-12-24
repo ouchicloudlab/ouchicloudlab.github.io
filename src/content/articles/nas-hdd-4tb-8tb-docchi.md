@@ -106,7 +106,7 @@ chart:
 - **スマートフォン・PCの場合**：今年撮った写真と動画だけを選び、合計サイズを見る
 - **すでにNASやサーバーがある場合**：1か月おきに使用量を記録し、差を12倍する
 
-Linuxのサーバーなら、次のコマンドで確認できます。パスは自分の環境に合わせてください（どちらも見るだけのコマンドで、当サイトで動かして確かめたコマンドではありません）。
+Linuxのサーバーなら、次のコマンドで確認できます。パスは自分の環境に合わせてください（どちらも見るだけのコマンドです。この記事のコマンドは、どれも当サイトで動かして確かめた物ではありません）。
 
 ```bash
 # 保存先全体の使用量と空き（-H は1TB＝10の12乗バイトで表示）
@@ -214,7 +214,7 @@ WD Red Plus 4TBとIronWolf Pro 8TBの差は、5年で約1.3万円、東芝 N300 
 
 ### 寝室に置くなら、5,640rpmのWD Red Plus 8TBも候補
 
-今回の8TBはどちらも7,200rpmです。音が気になる場所に置くなら、8TBでも回転数の低い製品を探す方法があります。たとえばWD Red Plusの8TB（WD80EFPX）は、[仕様書](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)では5,640rpm、アイドル時3.4W・24dBAで、4TBモデルに近い値です。当サイトでは販売ページの内容を確認できていないため、商品リンクは載せていません。購入するときは、型番と記録方式（CMR）を販売ページで確かめてください。
+今回の8TBはどちらも7,200rpmです。音が気になる場所に置くなら、8TBでも回転数の低い製品を探す方法があります。たとえばWD Red Plusの8TB（WD80EFPX）は、[仕様書](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf)では5,640rpm、アイドル時3.4W・24dBAで、4TBモデルに近い値です。商品リンクは載せていません。購入するときは、型番と記録方式（CMR）を販売ページで確かめてください。
 
 寝室や居間に置く場合に、NASとHDDの騒音の公式の値をどう見るかは、[機材のデータ表の「寝室に置くなら」](/data/#noise)にまとめています。
 
@@ -262,7 +262,7 @@ HDDはディスクの内側ほど遅くなり、再構築中も普段の読み�
 
 **同じ日に買った2台が同時期に弱る。** 同じ製造時期のHDDは、劣化の進み方が似ることがあります。気になる場合は、購入時期や販売店を分ける方法があります。
 
-**届いてすぐデータを入れる。** 初期不良を早めに見つけるため、データを入れる前に検査をしておくと安心です。Linuxなら `smartctl` の長時間テストが使えます。デバイス名は `lsblk` で確認し、ほかのディスクと取り違えないでください（当サイトで動かして確かめたコマンドではありません）。
+**届いてすぐデータを入れる。** 初期不良を早めに見つけるため、データを入れる前に検査をしておくと安心です。Linuxなら `smartctl` の長時間テストが使えます。デバイス名は `lsblk` で確認し、ほかのディスクと取り違えないでください。
 
 ```bash
 # 先に sudo apt install smartmontools
