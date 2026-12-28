@@ -347,7 +347,7 @@ Wi-Fi 7の6GHz帯・320MHz幅は、5機種のうちWXR9300BE6PとRT-BE92Uだけ�
 合計の値は各社の公式の仕様（2026年12月24日確認）で、機種ごとの値・消費電力と出典は [機材のデータ表のスイッチ](/data/#cat-switch) にまとめています。PoE+の機器を3台以上つなぐなら、表の5ポート・8ポートの機種は合計が足りなくなることがあり、合計の大きい機種を選ぶか、2台に分けます。VLANで分けたいなら管理型が要り、表の5ポート・8ポートの4機種のうち管理型はUSW-Lite-8-PoEだけです。
 
 - **合計を超えた時の動きは機種で違う**：TL-SG1005Pは、65Wを超えると優先度の低いポートから給電を止めると公式に書いています（[TP-Link の製品ページ](https://www.tp-link.com/jp/business-networking/poe-switch/tl-sg1005p/)）。給電が止まった機器は動かなくなります。
-- **同じ型番でも規格が違うことがある**：GS305Pは、初代がPoE（802.3af、1ポート15.4Wまで）だけで合計55.5W（[初代の取付ガイド](https://www.downloads.netgear.com/files/GDC/GS305P/GS305P_GS305PP_IG_EN.pdf)、英語）、v3はPoE+で合計63Wです（[NETGEAR の製品ページ](https://www.netgear.com/jp/business/wired/switches/unmanaged/gs305p/)）。PoE+の機器を使うなら、型番が GS305P-300系かを確かめてください。
+- **同じ型番でも規格が違うことがある**：GS305Pは、世代によって規格が違います。v3はPoE+で合計63Wです（[NETGEAR の製品ページ](https://www.netgear.com/jp/business/wired/switches/unmanaged/gs305p/)）。PoE+の機器を使うなら、型番が GS305P-300系かを確かめてください。
 - **ファンの有無**：BS-GS2016Pはファンを搭載しています（2014年発売で、メーカーは後継機を案内しています。[バッファローの製品ページ](https://www.buffalo.jp/product/detail/bs-gs2016p.html)）。TL-SG1005P・GS305P・TL-SG1210Pはファンレスです（各社の公式の仕様）。USW-Lite-8-PoE のファンの有無は、データ表では「公表なし」です。
 - **ケーブルの長さ**：LANの伝送距離は100mまでです（[BS-GS2016P の仕様](https://www.buffalo.jp/product/detail/bs-gs2016p.html)）。TL-SG1210Pには、ポート1〜4を最大250m（10Mbps）にする拡張モードがあります。
 - **管理型は最初の設定が要る**：方法は機種で違います。USW-Lite-8-PoE は UniFi Network で登録します。
