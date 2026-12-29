@@ -86,7 +86,7 @@ chart:
 | 写真や書類を保存して、家族と共有する | NASのメーカーのアプリ、Immich | クラウド・外付けHDD（持っている物・2台買う）・手持ちのPC・2ベイ／4ベイのNAS・予算では足りない | この記事の[ミニPCとNASのどっち](#minipc-or-nas)、[家庭用NASの比較](/articles/home-nas-comparison-2026-synology-qnap-diy/) |
 | 録画や動画を、家のテレビやスマホで見る | Jellyfin | ミニPC・中古のミニPC・2ベイ／4ベイのNAS・手持ちのPC・外付けHDD（持っている物・2台買う）・予算では足りない | [JellyfinとPlexの比較](/articles/jellyfin-vs-plex-comparison/) |
 | 仮想マシンやいろいろなソフトを試す | Proxmox VE、Docker | ミニPC・中古のミニPC・手持ちのPC・予算では足りない | [TrueNAS・Unraid・Proxmoxの比較](/articles/truenas-unraid-proxmox-comparison-2026/)、[ミニPCの比較](/articles/mini-pc-osusume-2026/) |
-| 広告ブロックや家電の連携など、軽い用途だけ | Pi-hole、Home Assistant | 診断には入っていない | [機材のデータ表のミニPC](/data/#cat-minipc)（Raspberry Pi 5 の公式の値） |
+| 広告ブロックや家電の連携など、軽い用途だけ | Pi-hole、Home Assistant | 診断には入っていない | [Home Assistantの始め方と機材](/articles/home-assistant-home-server-guide/)、[機材のデータ表のミニPC](/data/#cat-minipc)（Raspberry Pi 5 の公式の値） |
 
 **持っている物で答えが変わることがあります。** 動画や実験で使っていないPCがあれば、まずそれを使うのが診断の答えです。写真・書類は、量・予算・置き場所でも変わります（1TBまではクラウド）。持っている外付けHDDを使う答えになるのは、写真・書類で1TBより多く1日中つけておかない場合か、量が1〜4TBで予算が3万円までの場合と、動画で1日中つけておかない場合です。NASをもう持っている場合は診断の選択肢にないので、まずそのNASで足りるかを確かめてください。
 
